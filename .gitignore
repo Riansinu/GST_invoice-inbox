@@ -1,0 +1,10 @@
+.env
+*.sqlite3
+data/
+uploads/
+watch/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/

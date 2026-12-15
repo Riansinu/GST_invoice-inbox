@@ -1,0 +1,41 @@
+# Project decisions
+
+Decisions accepted before implementation. Apply these consistently in code, tests, fixtures, and documentation.
+
+## D1 — Mixed tax split
+
+If IGST and either CGST or SGST are both present, emit only `TAX_SPLIT_MIXED`. Do not also emit `TAX_SPLIT_INTRA` or `TAX_SPLIT_INTER` for that mixed condition.
+
+## D2 — Place of supply and tax split
+
+Expected supply type is intra-state when supplier state equals POS, otherwise inter-state. `TAX_SPLIT_INTRA` and `TAX_SPLIT_INTER` compare actual tax heads with this expectation. If POS is missing, fall back to buyer GSTIN state. If both are missing, emit error `MISSING_FIELD` for `place_of_supply`. `STATE_POS_MISMATCH` is a warning only when buyer GSTIN is present and its state differs from POS; the message names both states. If a tax split error occurs with that warning, its message must explain the distinct cause rather than implying the same root cause.
+
+## D3 — Tax rate slab calculation
+
+With line items, check each line using `(CGST + SGST + IGST) / taxable value * 100`; exclude cess and use taxable value after discount. A zero-taxable line is skipped and gets an info `ZERO_TAXABLE_LINE` result. Without line items, check at invoice level only when `taxable_total > 0`. Tolerance is 0.05 percentage points. Different rates on different lines are valid when each is in the configured slab list.
+
+## D4 — Rejected status
+
+Add `rejected` to invoice statuses. Reject requires a reason and is audit-logged in the same transaction. Rejected invoices are excluded from exports and the monthly register. A rejected invoice can be reopened to `needs_review`. Keep the allowed transition graph, dashboard counts, and tests aligned with this behavior.
+
+## D5 — Secret key setup
+
+`.env.example` represents secrets as empty assignments with comments, such as `SECRET_KEY=` and `ANTHROPIC_API_KEY=`. `APP_ENV` selects development mode; the application refuses to start outside development mode when `SECRET_KEY` is empty. Docker generates a strong key on first run, stores it in the persistent data volume, and reuses it on subsequent runs.
+
+## D6 — Synthetic dataset
+
+Generate exactly 150 invoices: 130 in FY 2026-27 and 20 in FY 2025-26, across 3 clients. There are 110 clean invoices and 40 planted-error invoice copies: bad checksum 5; tax split mismatch 6 (3 IGST-used-intra and 3 CGST/SGST-used-inter); wrong grand total 5; wrong line math 4; unknown state code 4; date outside FY 4; exact duplicate file 4; same invoice number re-issued as a different file 4; soft duplicate 4. Duplicate counts include only the duplicate copy; each original is clean.
+
+FY 2026-27 rates are 0, 5, 18, and 40, with 3 or 0.25 used rarely. Rates 12 and 28 appear only in FY 2025-26 invoices dated before 22 Sep 2025. The default `GST_SLABS` configuration still includes all rates. Source mix is approximately 60% text PDF, 15% image-only PDF, and 25% photo-style JPEG. The first 40 invoices in fixed seeded order are the dev split; the remaining 110 are held out. Record the split in `ground_truth.json`.
+
+## Documentation path correction
+
+The architecture document is `docs/ARCHITECTURE.md`; the prior accidental `(1)` suffix was removed so paths in prompts and docs resolve consistently.
+
+## T1 foundation note
+
+`APP_ENV` is the explicit environment selector used to enforce D5's production secret requirement. Development, local, and test values permit an empty key; other values require one. T1's tests and lint checks were run with `python -m pytest` and `python -m ruff` because the environment's script entry points are not on PATH.
+
+## D7 — Repository and artifact naming
+
+The public GitHub repository name is `GST_invoice-inbox` and must remain unchanged. The local folder, Docker image and Compose project, and release zip use the lowercase name `gst-invoice-inbox`. The README title is `GST Invoice Inbox`.
