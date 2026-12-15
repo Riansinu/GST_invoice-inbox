@@ -39,3 +39,7 @@ The architecture document is `docs/ARCHITECTURE.md`; the prior accidental `(1)` 
 ## D7 — Repository and artifact naming
 
 The public GitHub repository name is `GST_invoice-inbox` and must remain unchanged. The local folder, Docker image and Compose project, and release zip use the lowercase name `gst-invoice-inbox`. The README title is `GST Invoice Inbox`.
+
+## D8 — Windows development environment
+
+Run lint and tests as `python -m ruff check .` and `python -m pytest -q`. The Makefile requires `make`, which is not available in the current Windows PowerShell 5.1 environment, so provide `scripts/install.ps1`, `scripts/run.ps1`, and `scripts/test.ps1`; retain the Makefile for Linux/macOS and Docker. Use `pathlib.Path` for filesystem paths and avoid hard-coded POSIX paths. Configure `TESSERACT_CMD` as empty by default; on Windows the usual executable path is `C:\Program Files\Tesseract-OCR\tesseract.exe`. The current project path is `C:\dev\gst-invoice-inbox`.

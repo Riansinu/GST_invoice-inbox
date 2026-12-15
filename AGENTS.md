@@ -51,7 +51,9 @@ docs/                SPEC, ARCHITECTURE, VALIDATION_RULES, TASKS, README pieces
 12. Do not use real client data. Only synthetic data with valid-format fake GSTINs.
 
 ## Working method
-- Work on ONE task from `docs/TASKS.md` at a time. Before coding, state a short plan. After coding, run `ruff check .` and `pytest -q`, then tick the task and note decisions in `docs/DECISIONS.md`.
+- Work on ONE task from `docs/TASKS.md` at a time. Before coding, state a short plan. After coding, run `python -m ruff check .` and `python -m pytest -q`, then tick the task and note decisions in `docs/DECISIONS.md`.
+- On Windows PowerShell, use `scripts/install.ps1`, `scripts/run.ps1`, and `scripts/test.ps1` because `make` may not be installed. Keep the Makefile for Linux/macOS and Docker workflows.
+- Use `pathlib.Path` for filesystem paths and path operations; do not hard-code POSIX paths.
 - Prefer small commits with clear messages. Do not refactor unrelated code.
 - If the spec is ambiguous, choose the simplest option consistent with this file, record it in `docs/DECISIONS.md`, and continue. Ask only when a choice is expensive to reverse.
 - Keep functions small, typed, and documented where the "why" is non-obvious (especially GST rules).

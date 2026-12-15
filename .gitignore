@@ -1,5 +1,6 @@
 .env
 *.sqlite3
+*.db
 data/
 uploads/
 watch/

@@ -1,0 +1,48 @@
+"""Application settings loaded from the environment."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Runtime configuration for the web application and workers."""
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    app_env: str = "development"
+    secret_key: str = ""
+    database_url: str = f"sqlite:///{Path('gst_inbox.db').resolve().as_posix()}"
+    data_dir: Path = Path("data")
+    max_upload_mb: int = Field(default=20, ge=1)
+    extractor: str = "regex"
+    llm_provider: str = "ollama"
+    ollama_url: str = "http://localhost:11434"
+    ollama_model: str = ""
+    anthropic_api_key: str = ""
+    anthropic_model: str = ""
+    ocr_lang: str = "eng"
+    watch_dir: Path = Path("watch")
+    tesseract_cmd: str = ""
+    gst_slabs: str = "0,0.25,3,5,12,18,28,40"
+    amount_tolerance: str = "1.00"
+    tally_purchase_ledger: str = "Purchase"
+    tally_cgst_ledger: str = "Input CGST"
+    tally_sgst_ledger: str = "Input SGST"
+    tally_igst_ledger: str = "Input IGST"
+    tally_roundoff_ledger: str = "Round Off"
+
+    @model_validator(mode="after")
+    def require_secret_outside_development(self) -> "Settings":
+        """Reject insecure empty signing keys in non-development environments."""
+        if self.app_env.lower() != "dev" and not self.secret_key.strip():
+            raise ValueError("SECRET_KEY must be set outside development mode")
+        return self
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return cached process settings."""
+    return Settings()
