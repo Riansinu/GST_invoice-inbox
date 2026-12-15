@@ -43,3 +43,7 @@ The public GitHub repository name is `GST_invoice-inbox` and must remain unchang
 ## D8 — Windows development environment
 
 Run lint and tests as `python -m ruff check .` and `python -m pytest -q`. The Makefile requires `make`, which is not available in the current Windows PowerShell 5.1 environment, so provide `scripts/install.ps1`, `scripts/run.ps1`, and `scripts/test.ps1`; retain the Makefile for Linux/macOS and Docker. Use `pathlib.Path` for filesystem paths and avoid hard-coded POSIX paths. Configure `TESSERACT_CMD` as empty by default; on Windows the usual executable path is `C:\Program Files\Tesseract-OCR\tesseract.exe`. The current project path is `C:\dev\gst-invoice-inbox`.
+
+## T2 — Database fixture strategy
+
+The per-test in-memory SQLite fixture creates its schema from SQLAlchemy metadata for isolation and speed. A separate test migrates a temporary SQLite file up to `head`, checks that the migrated schema matches metadata, and downgrades it to `base`.

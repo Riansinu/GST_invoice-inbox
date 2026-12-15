@@ -1,1 +1,1 @@
-"""Package scaffold."""
+"""Versioned Alembic revision modules."""

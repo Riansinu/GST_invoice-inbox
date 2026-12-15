@@ -1,1 +1,1 @@
-"""Package scaffold."""
+"""Database models, sessions, and migration infrastructure."""

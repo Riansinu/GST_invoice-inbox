@@ -1,13 +1,15 @@
 """Smoke test for the initial health endpoint."""
 
+import json
 import logging
+from io import StringIO
 
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from app.config import Settings
-from app.main import create_app
+from app.main import JsonFormatter, create_app
 
 
 def test_health_returns_ok() -> None:
@@ -18,13 +20,20 @@ def test_health_returns_ok() -> None:
     assert response.headers["X-Request-ID"]
 
 
-def test_request_id_is_returned_and_logged(caplog: pytest.LogCaptureFixture) -> None:
-    with caplog.at_level(logging.INFO, logger="gst_inbox.request"):
+def test_request_id_is_returned_and_logged() -> None:
+    stream = StringIO()
+    handler = logging.StreamHandler(stream)
+    handler.setFormatter(JsonFormatter())
+    request_logger = logging.getLogger("gst_inbox.request")
+    request_logger.addHandler(handler)
+    try:
         response = TestClient(create_app()).get("/health", headers={"X-Request-ID": "trace-123"})
+    finally:
+        request_logger.removeHandler(handler)
 
     assert response.headers["X-Request-ID"] == "trace-123"
-    request_log = next(record for record in caplog.records if record.name == "gst_inbox.request")
-    assert request_log.request_id == "trace-123"
+    request_log = json.loads(stream.getvalue())
+    assert request_log["request_id"] == "trace-123"
 
 
 def test_empty_secret_is_allowed_in_development() -> None:
