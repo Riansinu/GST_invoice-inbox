@@ -4,7 +4,7 @@
 - [x] T1 Scaffold repo, config, logging, ruff/pytest, `.env.example`
 - [x] T2 DB models + Alembic initial migration
 - [x] T3 Auth: users, argon2, sessions, CSRF, login page, roles
-- [ ] T4 Synthetic generator: 150 invoices (PDF + image variants), `ground_truth.json`, planted errors
+- [x] T4 Synthetic generator: 150 invoices (PDF + image variants), `ground_truth.json`, planted errors
 - [ ] T5 Thin slice: upload one PDF, extract text, show on a page
 
 ## Day 2: Extraction + validation

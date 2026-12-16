@@ -63,3 +63,9 @@ Sessions use signed `itsdangerous` cookies with a cookie-bound CSRF token. HTMX 
 Login failure counters and block deadlines live in a lock-protected in-process sliding-window store keyed by normalized username and client IP. This keeps T3 independent of a schema migration; counters reset on successful login, expiry, process restart, or test fixture teardown. Multi-process deployments will need shared storage before scaling web workers.
 
 The browser uses signed `itsdangerous` cookies with a cookie-bound CSRF token. HTMX 2.0.11 is vendored in `app/web/static/` and loaded same-origin so the CSP does not permit a CDN.
+
+## T4 — GSTIN state table and generated sample set
+
+The GST state/territory codes in `app/validation/states.py` were checked against the GSTN-powered [IRIS IRP General Master](https://einvoice6.gst.gov.in/content/general-master/) state-code master and the GST Portal's [Other Territory (97) guidance](https://tutorial.gst.gov.in/userguide/registration/Apply_for_Registration_Normal_Taxpayer.htm). Legacy codes 25 and 28 are retained alongside current codes, as the validation range in `docs/VALIDATION_RULES.md` requires.
+
+The seeded generator writes a 3.3 MB synthetic `sample_data/` corpus, below the 50 MB tracking limit, so the generated corpus and `ground_truth.json` are committed. Ground truth records true source fields separately from observed invoice fields for planted errors, with the first 40 ordered invoices assigned to `dev` and the remaining 110 to `held_out`.
