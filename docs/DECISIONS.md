@@ -73,3 +73,7 @@ The seeded generator writes a 3.3 MB synthetic `sample_data/` corpus, below the 
 ## T5 — Upload storage and extraction boundary
 
 Uploads are stored below `Settings.data_dir/uploads/` under a generated UUID filename with an extension selected from the detected magic bytes. The original basename is sanitized and kept only as metadata. PDF text extraction uses pdfplumber; image uploads are stored and audited for a later OCR task. An unreadable PDF remains stored with `failed` status and a visible reason. The upload record and its audit event commit in one database transaction. Request `Content-Length` is checked before multipart parsing, and the file itself is read with a one-byte-over-limit cap.
+
+## T6 — GSTIN normalization and lookups
+
+GSTIN normalization removes all Unicode whitespace and uppercases letters; a missing GSTIN normalizes to `None`. PAN extraction returns the embedded PAN only when the GSTIN has a valid structural format. State lookup accepts whitespace around codes and compares names case-insensitively with repeated whitespace collapsed; unknown and reserved codes return `None`.

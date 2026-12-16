@@ -42,3 +42,22 @@ STATE_CODES: dict[str, str] = {
     "97": "Other Territory",
     "99": "Centre",
 }
+
+
+def state_name_for_code(code: str | None) -> str | None:
+    """Look up a GST state or territory name by a whitespace-tolerant code."""
+    if code is None:
+        return None
+    return STATE_CODES.get("".join(code.split()))
+
+
+def state_code_for_name(name: str | None) -> str | None:
+    """Look up a GST code by a case-insensitive, whitespace-normalized name."""
+    if name is None:
+        return None
+    normalized = " ".join(name.split()).casefold()
+    return next(
+        (code for code, state_name in STATE_CODES.items()
+         if " ".join(state_name.split()).casefold() == normalized),
+        None,
+    )

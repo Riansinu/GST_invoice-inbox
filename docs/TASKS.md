@@ -8,7 +8,7 @@
 - [x] T5 Thin slice: upload one PDF, extract text, show on a page
 
 ## Day 2: Extraction + validation
-- [ ] T6 GSTIN + states modules with tests
+- [x] T6 GSTIN + states modules with tests
 - [ ] T7 Regex parser + Pydantic schema
 - [ ] T8 OCR pipeline with preprocessing
 - [ ] T9 Optional LLM extractor (Ollama/Anthropic) with retry and fallback
