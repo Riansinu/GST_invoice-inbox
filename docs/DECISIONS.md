@@ -51,3 +51,15 @@ The per-test in-memory SQLite fixture creates its schema from SQLAlchemy metadat
 ## D9 — Test settings and app factory
 
 Tests set `APP_ENV=test` and a fixed dummy `SECRET_KEY` in the root pytest configuration before collection. `get_settings()` disables `.env` loading during pytest, direct settings tests pass `_env_file=None`, and the cached settings getter is cleared around each test. The ASGI app is created only by `create_app`; Uvicorn uses its `--factory` mode.
+
+## T3 — Authentication rate-limit storage
+
+Login failure counters and block deadlines live in a lock-protected in-process sliding-window store keyed by normalized username and client IP. This avoids a schema migration for T3; counters reset on successful login, expiry, process restart, or test fixture teardown. Multi-process deployments need shared storage before scaling web workers.
+
+Sessions use signed `itsdangerous` cookies with a cookie-bound CSRF token. HTMX 2.0.11 is vendored in `app/web/static/` and loaded same-origin; its version, hash, and license source are recorded in `HTMX_VERSION.txt`.
+
+## T3 — Authentication rate-limit storage
+
+Login failure counters and block deadlines live in a lock-protected in-process sliding-window store keyed by normalized username and client IP. This keeps T3 independent of a schema migration; counters reset on successful login, expiry, process restart, or test fixture teardown. Multi-process deployments will need shared storage before scaling web workers.
+
+The browser uses signed `itsdangerous` cookies with a cookie-bound CSRF token. HTMX 2.0.11 is vendored in `app/web/static/` and loaded same-origin so the CSP does not permit a CDN.

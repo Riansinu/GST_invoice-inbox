@@ -1,1 +1,1 @@
-"""Package scaffold."""
+"""Jinja templates, static assets, and authenticated pages."""

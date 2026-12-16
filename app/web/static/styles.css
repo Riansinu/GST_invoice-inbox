@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1d2939;
+  background: #f4f7fa;
+}
+
+body { margin: 0; }
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem max(1rem, calc((100% - 70rem) / 2)); background: #123b55; color: white; }
+.site-header a { color: white; }
+.brand { font-weight: 700; text-decoration: none; }
+nav { display: flex; align-items: center; gap: 1rem; }
+main { max-width: 70rem; margin: 2rem auto; padding: 0 1rem; }
+.card { max-width: 38rem; padding: 1.5rem; border: 1px solid #d6e0e8; border-radius: .5rem; background: white; }
+.login-card { margin: 2rem auto; }
+form:not(.inline-form) { display: grid; gap: .6rem; }
+input { box-sizing: border-box; width: 100%; padding: .65rem; border: 1px solid #8798a7; border-radius: .25rem; font: inherit; }
+button { width: fit-content; padding: .65rem 1rem; border: 0; border-radius: .25rem; background: #145d78; color: white; font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #f3b545; outline-offset: 2px; }
+.inline-form { display: inline; margin: 0; }
+.link-button { padding: 0; background: transparent; color: white; text-decoration: underline; }
+.error { padding: .75rem; border-left: 4px solid #b42318; background: #fff1f0; color: #7a271a; }
+.flash { padding: .75rem; background: #e7f5ec; color: #14532d; }

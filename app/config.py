@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{Path('gst_inbox.db').resolve().as_posix()}"
     data_dir: Path = Path("data")
     max_upload_mb: int = Field(default=20, ge=1)
+    session_ttl_seconds: int = Field(default=28_800, ge=60)
+    cookie_secure: bool = False
     extractor: str = "regex"
     llm_provider: str = "ollama"
     ollama_url: str = "http://localhost:11434"

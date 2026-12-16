@@ -14,6 +14,8 @@ Job queue: a `jobs`-style status on `documents` plus one background worker threa
 
 Run the app factory with Uvicorn: `python -m uvicorn app.main:create_app --factory`. Importing `app.main` does not instantiate an application or load settings.
 
+HTMX is pinned at htmx.org 2.0.11 and served from `app/web/static/htmx.min.js`; pages do not load JavaScript from a CDN. `SESSION_TTL_SECONDS` controls signed-cookie expiry and `COOKIE_SECURE` enables the cookie's Secure flag for HTTPS deployments.
+
 ## Data model (SQLAlchemy)
 - `users(id, username, password_hash, role, is_active)`
 - `clients(id, code, name, gstin, state_code)`
@@ -39,7 +41,7 @@ Invoice statuses include `queued`, `processing`, `failed`, `needs_review`, `read
 - Record per-field confidence where available; low OCR confidence pushes status to `needs_review`.
 
 ## Config (env, `.env.example`)
-`APP_ENV`, `SECRET_KEY`, `DATABASE_URL`, `DATA_DIR`, `MAX_UPLOAD_MB`, `EXTRACTOR`, `LLM_PROVIDER`, `OLLAMA_URL`, `OLLAMA_MODEL`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `OCR_LANG`, `TESSERACT_CMD`, `WATCH_DIR`, `GST_SLABS`, `AMOUNT_TOLERANCE`, Tally ledger names (`TALLY_PURCHASE_LEDGER`, `TALLY_CGST_LEDGER`, `TALLY_SGST_LEDGER`, `TALLY_IGST_LEDGER`, `TALLY_ROUNDOFF_LEDGER`).
+`APP_ENV`, `SECRET_KEY`, `DATABASE_URL`, `DATA_DIR`, `MAX_UPLOAD_MB`, `SESSION_TTL_SECONDS`, `COOKIE_SECURE`, `EXTRACTOR`, `LLM_PROVIDER`, `OLLAMA_URL`, `OLLAMA_MODEL`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `OCR_LANG`, `TESSERACT_CMD`, `WATCH_DIR`, `GST_SLABS`, `AMOUNT_TOLERANCE`, Tally ledger names (`TALLY_PURCHASE_LEDGER`, `TALLY_CGST_LEDGER`, `TALLY_SGST_LEDGER`, `TALLY_IGST_LEDGER`, `TALLY_ROUNDOFF_LEDGER`).
 Secret values in `.env.example` are empty assignments with comments explaining their purpose. Outside development mode, startup must refuse an empty `SECRET_KEY`. Docker generates a strong key on first run, stores it in the persistent `DATA_DIR` volume, and reuses it on later runs.
 
 Validation decisions: POS is supplier state when present; otherwise derive it from buyer GSTIN state. If neither is available, emit `MISSING_FIELD` for `place_of_supply`. Expected supply is intra-state when supplier state equals POS and inter-state otherwise. A mixed IGST plus CGST/SGST split emits only `TAX_SPLIT_MIXED`. `STATE_POS_MISMATCH` is emitted only when buyer GSTIN state differs from POS and names both states. Any concurrent tax split message must describe its separate cause. Tax slab checks use each line's (CGST + SGST + IGST) / taxable value, excluding cess; zero-taxable lines produce an info result. Without line items, check the invoice rate only when taxable total is positive. Tolerance is 0.05 percentage points.

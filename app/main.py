@@ -4,13 +4,25 @@ import json
 import logging
 import time
 import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from contextvars import ContextVar
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import Session, sessionmaker
+from starlette.templating import Jinja2Templates
 
+from app.auth.middleware import csrf_and_security_headers
+from app.auth.passwords import dummy_password_hash
+from app.auth.routes import router as auth_router
 from app.config import Settings, get_settings
+from app.db.session import make_engine, make_session_factory
+from app.web.routes import router as web_router
 
 request_id_context: ContextVar[str] = ContextVar("request_id", default="-")
 
@@ -42,11 +54,40 @@ def configure_logging() -> None:
     root.setLevel(logging.INFO)
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
-    """Build the FastAPI app with its initial health endpoint."""
+def create_app(
+    settings: Settings | None = None,
+    session_factory: sessionmaker[Session] | None = None,
+) -> FastAPI:
+    """Build the FastAPI app, authentication pages, and health endpoint."""
     configure_logging()
-    app = FastAPI(title="GST Invoice Inbox")
-    app.state.settings = settings or get_settings()
+    runtime_settings = settings or get_settings()
+    # Do the dummy Argon2 work at startup so unknown-user requests pay only verify cost.
+    dummy_password_hash()
+    engine: Engine | None = None
+    if session_factory is None:
+        engine = make_engine(runtime_settings.database_url)
+        session_factory = make_session_factory(engine)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        """Dispose the app-owned engine on shutdown when one was created."""
+        try:
+            yield
+        finally:
+            if engine is not None:
+                engine.dispose()
+
+    app = FastAPI(title="GST Invoice Inbox", lifespan=lifespan)
+    app.state.settings = runtime_settings
+    app.state.engine = engine
+    app.state.session_factory = session_factory
+    web_dir = Path(__file__).resolve().parent / "web"
+    app.state.templates = Jinja2Templates(directory=str(web_dir / "templates"))
+    app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
+    app.include_router(auth_router)
+    app.include_router(web_router)
+    app.middleware("http")(csrf_and_security_headers)
+
     logger = logging.getLogger("gst_inbox.request")
 
     @app.middleware("http")
