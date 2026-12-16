@@ -7,7 +7,7 @@ from pathlib import Path, PureWindowsPath
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from sqlalchemy.orm import Session
 from starlette.responses import Response
 
@@ -17,7 +17,7 @@ from app.auth.sessions import load_session_cookie
 from app.clients.scoped import ScopedData, get_scoped_data
 from app.db.documents import Document
 from app.db.enums import DocumentStatus
-from app.extraction.ocr import extract_document_text
+from app.ingest.status import transition_status
 
 router = APIRouter()
 MAX_MULTIPART_OVERHEAD = 64 * 1024
@@ -99,7 +99,7 @@ async def upload_document(
     fy_id: Annotated[int, Form()],
     upload: Annotated[UploadFile, File()],
 ) -> HTMLResponse:
-    """Validate, persist, audit, and extract one uploaded invoice document."""
+    """Validate, persist, and enqueue one uploaded invoice document."""
     client = scoped.client(client_id)
     financial_year = scoped.financial_year(client_id, fy_id)
     max_bytes = request.app.state.settings.max_upload_mb * 1024 * 1024
@@ -126,10 +126,6 @@ async def upload_document(
     upload_dir.mkdir(parents=True, exist_ok=True)
     stored_path = upload_dir / stored_name
     stored_path.write_bytes(content)
-    extraction = extract_document_text(content, mime, request.app.state.settings)
-    extracted_text = extraction.text or None
-    extraction_error = extraction.error
-
     document = Document(
         client_id=client.id,
         fy_id=financial_year.id,
@@ -138,10 +134,7 @@ async def upload_document(
         sha256=hashlib.sha256(content).hexdigest(),
         mime=mime,
         size=len(content),
-        status=DocumentStatus.FAILED if extraction_error else DocumentStatus.QUEUED,
-        error=extraction_error,
-        ocr_text=extracted_text,
-        extraction_method=extraction.method,
+        status=DocumentStatus.QUEUED,
         uploaded_by=scoped.user.id,
     )
     session.add(document)
@@ -168,6 +161,29 @@ async def upload_document(
                  "csrf_token": _csrf_token(request)},
         status_code=200,
     )
+
+
+@router.post(
+    "/clients/{client_id}/documents/{document_id}/retry",
+    name="retry_document",
+)
+async def retry_document(
+    client_id: int,
+    document_id: int,
+    request: Request,
+    scoped: Annotated[ScopedData, Depends(get_scoped_data)],
+    session: Annotated[Session, Depends(get_db)],
+    csrf_token: Annotated[str, Form()],
+) -> RedirectResponse:
+    """Requeue a failed document for another background processing attempt."""
+    del csrf_token
+    document = scoped.document(client_id, document_id)
+    if document.status is not DocumentStatus.FAILED:
+        raise HTTPException(status_code=409, detail="Only failed documents can be retried.")
+    document.error = None
+    transition_status(session, document, DocumentStatus.QUEUED, user_id=scoped.user.id)
+    session.commit()
+    return RedirectResponse(f"/clients/{client_id}", status_code=303)
 
 
 @router.get(

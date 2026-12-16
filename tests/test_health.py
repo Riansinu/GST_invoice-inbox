@@ -13,7 +13,7 @@ from app.main import JsonFormatter, create_app
 
 
 def test_health_returns_ok() -> None:
-    response = TestClient(create_app()).get("/health")
+    response = TestClient(create_app(start_worker=False)).get("/health")
 
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
@@ -30,7 +30,7 @@ def test_request_id_is_returned_and_logged() -> None:
     request_logger = logging.getLogger("gst_inbox.request")
     request_logger.addHandler(handler)
     try:
-        response = TestClient(create_app()).get("/health", headers={"X-Request-ID": "trace-123"})
+        response = TestClient(create_app(start_worker=False)).get("/health", headers={"X-Request-ID": "trace-123"})
     finally:
         request_logger.removeHandler(handler)
 

@@ -95,3 +95,7 @@ The validation engine receives `Settings` explicitly and flushes findings into t
 For duplicate lookup, `invoice_no_norm` is the uppercase invoice number with all non-ASCII-alphanumeric separators removed. Thus `INV/001` and `inv-001` both normalize to `INV001`; leading zeros are preserved. The original invoice number remains unchanged for display and audit.
 
 The T11 engine populates indexed duplicate lookup context only from the same client. Exact file hashes are client-scoped; invoice-number matches also require the same FY and supplier GSTIN. A target must precede the current invoice by document upload timestamp then invoice ID; rejected invoices are excluded.
+
+## T12 — Background processing and recovery
+
+Uploads persist and enqueue only; the app factory starts one polling worker during lifespan startup. A conditional status update claims each queued document and audits the transition. `processing_started_at` is persisted for timeout recovery and is cleared when processing ends. Startup recovery requeues stale processing documents through an explicit recovery-only exception to the normal transition graph. Extraction, invoice persistence, validation results, and final document status share one database transaction; a processing failure rolls that transaction back, then stores a readable reason and audited failed status. Text-layer pages with no OCR confidence are not treated as low-confidence; OCR confidence below `LOW_OCR_CONFIDENCE` forces review.

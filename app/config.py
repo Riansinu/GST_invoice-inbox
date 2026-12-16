@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     amount_tolerance: str = "1.00"
     line_amount_tolerance: str = "0.05"
     tax_rate_tolerance: str = "0.05"
+    low_ocr_confidence: float = Field(default=50.0, ge=0, le=100)
+    worker_poll_seconds: float = Field(default=1.0, gt=0)
+    processing_timeout_seconds: int = Field(default=900, ge=1)
     tally_purchase_ledger: str = "Purchase"
     tally_cgst_ledger: str = "Input CGST"
     tally_sgst_ledger: str = "Input SGST"

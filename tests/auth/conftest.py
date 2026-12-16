@@ -64,7 +64,7 @@ def auth_context() -> Iterator[AuthContext]:
         secret_key="test-only-auth-signing-key",
         session_ttl_seconds=1800,
     )
-    app: FastAPI = create_app(settings=settings, session_factory=factory)
+    app: FastAPI = create_app(settings=settings, session_factory=factory, start_worker=False)
     client = TestClient(app, follow_redirects=False)
     yield AuthContext(client, factory, *ids)
     client.close()

@@ -5,12 +5,12 @@ from collections.abc import Callable
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
-from app.audit.writer import write_audit
 from app.config import Settings
 from app.db.clients import Client, FinancialYear
 from app.db.enums import InvoiceStatus, ValidationSeverity
 from app.db.invoices import Invoice
 from app.db.validation import ValidationResult
+from app.ingest.status import transition_status
 from app.validation.duplicates import duplicate_targets
 from app.validation.results import RuleResult, ValidationContext
 from app.validation.rules.buyer_gstin_mismatch import check_buyer_gstin_mismatch
@@ -113,11 +113,6 @@ def validate_invoice(
     next_status = InvoiceStatus.NEEDS_REVIEW if blocks_ready else InvoiceStatus.READY
     previous_status = invoice.status
     if previous_status != next_status:
-        write_audit(
-            session, user_id=None, client_id=invoice.client_id,
-            entity="invoice", entity_id=str(invoice.id), action="validation_status",
-            field="status", old=previous_status.value, new=next_status.value,
-        )
-        invoice.status = next_status
+        transition_status(session, invoice, next_status)
     session.flush()
     return results

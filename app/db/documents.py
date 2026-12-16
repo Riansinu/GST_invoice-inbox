@@ -43,6 +43,7 @@ class Document(Base):
         server_default=DocumentStatus.QUEUED.value,
     )
     error: Mapped[str | None] = mapped_column(Text)
+    processing_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ocr_text: Mapped[str | None] = mapped_column(Text)
     extraction_method: Mapped[str | None] = mapped_column(String(50))
     confidence: Mapped[float | None] = mapped_column()

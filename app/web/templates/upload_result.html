@@ -7,11 +7,16 @@
 <p>Status: {{ document.status.value }}</p>
 {% if document.error %}<p class="flash" role="alert">{{ document.error }}</p>{% endif %}
 <p><a href="/clients/{{ client.id }}/documents/{{ document.id }}/file">View uploaded file</a></p>
-{% if document.mime == "application/pdf" %}
-  <h2>Extracted PDF text</h2>
-{% else %}
-  <h2>Extracted image text</h2>
+{% if document.status.value in ["queued", "processing"] %}
+  <p>The document is queued for extraction and validation.</p>
+{% elif document.ocr_text %}
+  <h2>Extracted text</h2><pre>{{ document.ocr_text }}</pre>
 {% endif %}
-{% if document.ocr_text %}<pre>{{ document.ocr_text }}</pre>{% elif not document.error %}<p>No readable text was found.</p>{% endif %}
+{% if document.status.value == "failed" %}
+  <form method="post" action="/clients/{{ client.id }}/documents/{{ document.id }}/retry">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit">Retry processing</button>
+  </form>
+{% endif %}
 <p><a href="/clients/{{ client.id }}">Upload another invoice</a></p>
 {% endblock %}

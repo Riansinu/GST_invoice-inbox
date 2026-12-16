@@ -23,6 +23,7 @@ from app.auth.routes import router as auth_router
 from app.config import Settings, get_settings
 from app.db.session import make_engine, make_session_factory
 from app.extraction.ocr import check_tesseract
+from app.ingest.pipeline import BackgroundWorker
 from app.ingest.routes import router as ingest_router
 from app.web.routes import router as web_router
 
@@ -62,6 +63,8 @@ def configure_logging() -> None:
 def create_app(
     settings: Settings | None = None,
     session_factory: sessionmaker[Session] | None = None,
+    *,
+    start_worker: bool = True,
 ) -> FastAPI:
     """Build the FastAPI app, authentication pages, and health endpoint."""
     configure_logging()
@@ -77,13 +80,18 @@ def create_app(
     if session_factory is None:
         engine = make_engine(runtime_settings.database_url)
         session_factory = make_session_factory(engine)
+    worker = BackgroundWorker(session_factory, runtime_settings) if start_worker else None
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        """Dispose the app-owned engine on shutdown when one was created."""
+        """Start/stop the background worker and dispose owned resources."""
+        if worker is not None:
+            worker.start()
         try:
             yield
         finally:
+            if worker is not None:
+                worker.stop()
             if engine is not None:
                 engine.dispose()
 
@@ -92,6 +100,7 @@ def create_app(
     app.state.engine = engine
     app.state.session_factory = session_factory
     app.state.tesseract_status = tesseract_status
+    app.state.worker = worker
     web_dir = Path(__file__).resolve().parent / "web"
     app.state.templates = Jinja2Templates(directory=str(web_dir / "templates"))
     app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
@@ -147,12 +156,20 @@ def create_app(
     @app.get("/health")
     async def health() -> JSONResponse:
         status = app.state.tesseract_status
+        worker_state = app.state.worker
         return JSONResponse({
             "status": "ok",
             "tesseract": {
                 "available": status.available,
                 "version": status.version,
                 "message": status.message,
+            },
+            "worker": {
+                "running": worker_state.alive if worker_state is not None else False,
+                "heartbeat_at": (
+                    worker_state.heartbeat_at.isoformat()
+                    if worker_state is not None and worker_state.heartbeat_at else None
+                ),
             },
         })
 

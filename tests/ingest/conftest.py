@@ -89,7 +89,7 @@ def upload_context(tmp_path: Path) -> Iterator[UploadContext]:
         data_dir=tmp_path / "data",
         max_upload_mb=1,
     )
-    app: FastAPI = create_app(settings=settings, session_factory=factory)
+    app: FastAPI = create_app(settings=settings, session_factory=factory, start_worker=False)
     client = TestClient(app, follow_redirects=False)
     csrf_token = "known-test-csrf-token"
     client.cookies.set(

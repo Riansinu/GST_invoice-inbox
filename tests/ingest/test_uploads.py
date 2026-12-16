@@ -9,11 +9,9 @@ from reportlab.pdfgen import canvas
 from sqlalchemy import select
 from starlette.responses import Response
 
-import app.ingest.routes as ingest_routes
 from app.db.audit import AuditLog
 from app.db.documents import Document
 from app.db.enums import DocumentStatus
-from app.extraction.ocr import OCRPage, OCRResult
 from app.ingest.routes import _detect_mime
 from tests.ingest.conftest import UploadContext
 
@@ -47,18 +45,18 @@ def test_allowed_image_magic_signatures() -> None:
     assert _detect_mime(b"MZ executable") is None
 
 
-def test_valid_pdf_extracts_text_and_writes_audit(upload_context: UploadContext) -> None:
+def test_valid_pdf_is_queued_without_inline_extraction_and_writes_audit(upload_context: UploadContext) -> None:
     response = _upload(upload_context, _pdf_bytes(), "..\\client-invoice.pdf")
     assert response.status_code == 200
-    assert "Synthetic invoice text for extraction" in response.text
+    assert "queued" in response.text
     with upload_context.factory() as session:
         document = session.scalar(select(Document).where(Document.client_id == upload_context.client_id))
         audit = session.scalar(select(AuditLog).where(AuditLog.action == "upload"))
         assert document is not None
         assert document.status is DocumentStatus.QUEUED
         assert document.original_name == "client-invoice.pdf"
-        assert document.extraction_method == "text_layer"
-        assert document.ocr_text and "Synthetic invoice text" in document.ocr_text
+        assert document.extraction_method is None
+        assert document.ocr_text is None
         assert Path(document.stored_path).is_file()
         assert audit is not None and audit.entity_id == str(document.id)
         stored_bytes = Path(document.stored_path).read_bytes()
@@ -68,47 +66,36 @@ def test_valid_pdf_extracts_text_and_writes_audit(upload_context: UploadContext)
     assert file_response.content == stored_bytes
 
 
-def test_image_upload_is_ocr_processed_or_retained_with_setup_error(
+def test_image_upload_is_queued_for_background_ocr(
     upload_context: UploadContext,
 ) -> None:
     image_data = BytesIO()
     Image.new("RGB", (8, 8), "white").save(image_data, format="JPEG")
     response = _upload(upload_context, image_data.getvalue(), "scan.jpg")
     assert response.status_code == 200
-    assert "Extracted image text" in response.text
+    assert "queued" in response.text
     with upload_context.factory() as session:
         document = session.scalar(select(Document).where(Document.client_id == upload_context.client_id))
         assert document is not None
         assert document.mime == "image/jpeg"
-        assert document.extraction_method in {"tesseract", "ocr_unavailable"}
-        if document.extraction_method == "ocr_unavailable":
-            assert document.status is DocumentStatus.FAILED
-            assert "Tesseract not found at" in (document.error or "")
-        else:
-            assert document.status is DocumentStatus.QUEUED
+        assert document.extraction_method is None
+        assert document.status is DocumentStatus.QUEUED
         assert Path(document.stored_path).is_file()
 
 
-def test_image_upload_result_shows_ocr_text(upload_context: UploadContext,
-                                           monkeypatch: pytest.MonkeyPatch) -> None:
+def test_image_upload_does_not_run_ocr_inline(upload_context: UploadContext,
+                                             monkeypatch: pytest.MonkeyPatch) -> None:
     image_data = BytesIO()
     Image.new("RGB", (8, 8), "white").save(image_data, format="JPEG")
-    page = OCRPage(1, "INVOICE TOTAL 123.45", "tesseract", 90.0, 12.0)
-    monkeypatch.setattr(
-        ingest_routes,
-        "extract_document_text",
-        lambda content, mime, settings: OCRResult(
-            page.text, page.mean_word_confidence, "tesseract", (page,)
-        ),
-    )
+    monkeypatch.setattr("app.ingest.pipeline.extract_document_text", lambda *args: pytest.fail("OCR must run in the worker"))
     response = _upload(upload_context, image_data.getvalue(), "scan.jpg")
     assert response.status_code == 200
-    assert "INVOICE TOTAL 123.45" in response.text
+    assert "queued" in response.text
     with upload_context.factory() as session:
         document = session.scalar(select(Document).where(Document.client_id == upload_context.client_id))
         assert document is not None
-        assert document.ocr_text == page.text
-        assert document.extraction_method == "tesseract"
+        assert document.ocr_text is None
+        assert document.extraction_method is None
 
 
 def test_executable_renamed_pdf_is_rejected(upload_context: UploadContext) -> None:
@@ -125,15 +112,15 @@ def test_oversize_request_is_rejected_before_upload_processing(upload_context: U
     assert "exceeds the configured size limit" in response.text
 
 
-def test_corrupt_pdf_is_saved_with_readable_failure(upload_context: UploadContext) -> None:
+def test_corrupt_pdf_is_saved_queued_for_worker_failure_handling(upload_context: UploadContext) -> None:
     response = _upload(upload_context, b"%PDF-1.4\ncorrupt body")
     assert response.status_code == 200
-    assert "damaged or could not be read" in response.text
+    assert "queued" in response.text
     with upload_context.factory() as session:
         document = session.scalar(select(Document).where(Document.client_id == upload_context.client_id))
         assert document is not None
-        assert document.status is DocumentStatus.FAILED
-        assert document.error and "could not be read" in document.error
+        assert document.status is DocumentStatus.QUEUED
+        assert document.error is None
         assert Path(document.stored_path).is_file()
 
 

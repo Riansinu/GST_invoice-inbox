@@ -3,13 +3,16 @@
 from datetime import date, datetime
 from decimal import Decimal
 
+import pytest
 from sqlalchemy import select
 
+from app.db.audit import AuditLog
 from app.db.clients import Client, FinancialYear
 from app.db.documents import Document
 from app.db.enums import DocumentStatus, InvoiceStatus, ValidationSeverity
 from app.db.invoices import Invoice, LineItem
 from app.db.validation import ValidationResult
+from app.ingest.status import transition_status
 from app.validation.engine import validate_invoice
 from tests.validation.conftest import seed_invoice
 
@@ -207,3 +210,17 @@ def test_rejected_invoice_is_not_a_duplicate_target(validation_session, validati
     assert not {"DUPLICATE_HASH", "DUPLICATE_INVOICE", "DUPLICATE_SOFT"} & {
         result.code for result in results
     }
+
+
+def test_rejection_requires_reason_and_reopen_is_audited(validation_session) -> None:
+    invoice = seed_invoice(validation_session, status=InvoiceStatus.READY)
+    with pytest.raises(ValueError, match="rejection reason is required"):
+        transition_status(validation_session, invoice, InvoiceStatus.REJECTED)
+    transition_status(validation_session, invoice, InvoiceStatus.REJECTED, reason="Not a purchase")
+    assert invoice.rejection_reason == "Not a purchase"
+    transition_status(validation_session, invoice, InvoiceStatus.NEEDS_REVIEW)
+    assert invoice.rejection_reason is None
+    records = list(validation_session.scalars(select(AuditLog).where(
+        AuditLog.entity_id == str(invoice.id), AuditLog.entity == "invoice"
+    )))
+    assert [record.new_value for record in records[-2:]] == ["rejected", "needs_review"]
