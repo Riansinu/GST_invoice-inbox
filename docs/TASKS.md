@@ -9,7 +9,7 @@
 
 ## Day 2: Extraction + validation
 - [x] T6 GSTIN + states modules with tests
-- [ ] T7 Regex parser + Pydantic schema
+- [x] T7 Regex parser + Pydantic schema
 - [ ] T8 OCR pipeline with preprocessing
 - [ ] T9 Optional LLM extractor (Ollama/Anthropic) with retry and fallback
 - [ ] T10 All validation rules + engine + unit tests (pass and fail case each)

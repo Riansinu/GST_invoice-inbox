@@ -1,0 +1,111 @@
+"""Deterministic regular-expression parser for generated and user invoice text."""
+
+import re
+from decimal import Decimal
+
+from app.extraction.schema import ExtractedInvoice, ExtractedLine, ParsedInvoice
+from app.validation.gstin import normalize_gstin
+
+_NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?"
+_AMOUNT = rf"(?:₹|Rs\.?|INR\s*)?\s*({_NUMBER})"
+_LABELS: dict[str, tuple[str, ...]] = {
+    "supplier_gstin": (r"Supplier\s+GSTIN",),
+    "invoice_no": (r"Invoice\s+No\.?", r"Bill\s*#", r"Document\s+Ref"),
+    "invoice_date": (r"Invoice\s+Date", r"Dated", r"Issue\s+Date"),
+    "place_of_supply": (r"Place\s+of\s+Supply",),
+    "taxable_total": (r"Taxable\s+Value", r"Net\s+Amount", r"Assessable\s+Value"),
+    "cgst": (r"CGST(?:\s+Total)?",),
+    "sgst": (r"SGST(?:\s+Total)?",),
+    "igst": (r"IGST(?:\s+Total)?",),
+    "grand_total": (r"Grand\s+Total",),
+}
+_LINE_START = re.compile(r"(?im)^\s*Item\s+(\d+)\b")
+_TOTAL_START = re.compile(
+    r"(?im)^\s*(?:Taxable\s+Value|Net\s+Amount|Assessable\s+Value|CGST|SGST|IGST|Grand\s+Total)\s*:"
+)
+
+
+def _capture(text: str, labels: tuple[str, ...]) -> str | None:
+    for label in labels:
+        match = re.search(rf"(?im)^\s*(?:{label})\s*[:#]?\s*(.*?)\s*$", text)
+        if match:
+            return match.group(1).strip()
+    return None
+
+
+def _amount(value: str | None) -> Decimal | None:
+    if value is None:
+        return None
+    match = re.search(_AMOUNT, value)
+    if not match:
+        return None
+    try:
+        return Decimal(match.group(1).replace(",", ""))
+    except ArithmeticError:
+        return None
+
+
+def _parse_lines(text: str) -> list[ExtractedLine]:
+    starts = list(_LINE_START.finditer(text))
+    result: list[ExtractedLine] = []
+    for index, match in enumerate(starts):
+        end = starts[index + 1].start() if index + 1 < len(starts) else len(text)
+        block = text[match.end() : end]
+        total = _TOTAL_START.search(block)
+        if total:
+            block = block[: total.start()]
+        qty = re.search(rf"(?i)\bQty\s*[:=]?\s*({_NUMBER})", block)
+        rate = re.search(rf"(?i)\bRate\s*[:=]?\s*({_NUMBER})\s*%", block)
+        taxable = re.search(rf"(?i)\bTaxable\s*[:=]?\s*{_AMOUNT}", block)
+        unit_price = re.search(rf"(?i)\b(?:Unit\s+Price|Price\s+Each)\s*[:=]?\s*{_AMOUNT}", block)
+        discount = re.search(rf"(?i)\bDiscount\s*[:=]?\s*{_AMOUNT}", block)
+        description = re.search(r"(?im)^\s*Description\s*[:=]\s*(.+?)\s*$", block)
+        result.append(
+            ExtractedLine(
+                description=description.group(1).strip() if description else None,
+                quantity=Decimal(qty.group(1).replace(",", "")) if qty else None,
+                unit_price=_amount(unit_price.group(0).split(":", 1)[-1]) if unit_price else None,
+                discount=_amount(discount.group(0).split(":", 1)[-1]) if discount else None,
+                taxable_value=Decimal(taxable.group(1).replace(",", "")) if taxable else None,
+                tax_rate=Decimal(rate.group(1).replace(",", "")) if rate else None,
+            )
+        )
+    return result
+
+
+def parse_invoice_text(text: str) -> ParsedInvoice:
+    """Parse labeled invoice text, returning missing values as None and flags."""
+    raw: dict[str, str | None] = {
+        field: _capture(text, labels) for field, labels in _LABELS.items()
+    }
+    supplier_gstin = normalize_gstin(raw["supplier_gstin"])
+    invoice = ExtractedInvoice(
+        supplier_gstin=supplier_gstin,
+        invoice_no=raw["invoice_no"] or None,
+        invoice_date=raw["invoice_date"],
+        place_of_supply=raw["place_of_supply"] or None,
+        line_items=_parse_lines(text),
+        taxable_total=_amount(raw["taxable_total"]),
+        cgst=_amount(raw["cgst"]),
+        sgst=_amount(raw["sgst"]),
+        igst=_amount(raw["igst"]),
+        grand_total=_amount(raw["grand_total"]),
+    )
+    found = {
+        "supplier_name": False,
+        "supplier_gstin": supplier_gstin is not None,
+        "buyer_gstin": False,
+        "invoice_no": invoice.invoice_no is not None,
+        "invoice_date": invoice.invoice_date is not None,
+        "place_of_supply": invoice.place_of_supply is not None,
+        "line_items": bool(invoice.line_items),
+        "taxable_total": invoice.taxable_total is not None,
+        "cgst": invoice.cgst is not None,
+        "sgst": invoice.sgst is not None,
+        "igst": invoice.igst is not None,
+        "grand_total": invoice.grand_total is not None,
+    }
+    for index, line in enumerate(invoice.line_items):
+        for field_name in ExtractedLine.model_fields:
+            found[f"line_items.{index}.{field_name}"] = getattr(line, field_name) is not None
+    return ParsedInvoice(invoice=invoice, fields_found=found)

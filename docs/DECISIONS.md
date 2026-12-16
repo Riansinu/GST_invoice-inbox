@@ -77,3 +77,7 @@ Uploads are stored below `Settings.data_dir/uploads/` under a generated UUID fil
 ## T6 — GSTIN normalization and lookups
 
 GSTIN normalization removes all Unicode whitespace and uppercases letters; a missing GSTIN normalizes to `None`. PAN extraction returns the embedded PAN only when the GSTIN has a valid structural format. State lookup accepts whitespace around codes and compares names case-insensitively with repeated whitespace collapsed; unknown and reserved codes return `None`.
+
+## T7 — Strict extraction schema and parser evaluation split
+
+The regex parser returns `ParsedInvoice`, with a strict `ExtractedInvoice` plus field-presence flags (including nested line fields). Missing values remain `None`; no fields are inferred. Parser tuning and file-based regression tests read only the 40 `dev` invoices at the start of `ground_truth.json`. Regex parsing targets selectable PDF text; image-only inputs are routed to OCR in T8.
