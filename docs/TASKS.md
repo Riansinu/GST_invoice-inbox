@@ -5,7 +5,7 @@
 - [x] T2 DB models + Alembic initial migration
 - [x] T3 Auth: users, argon2, sessions, CSRF, login page, roles
 - [x] T4 Synthetic generator: 150 invoices (PDF + image variants), `ground_truth.json`, planted errors
-- [ ] T5 Thin slice: upload one PDF, extract text, show on a page
+- [x] T5 Thin slice: upload one PDF, extract text, show on a page
 
 ## Day 2: Extraction + validation
 - [ ] T6 GSTIN + states modules with tests

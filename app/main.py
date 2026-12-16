@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -22,6 +22,7 @@ from app.auth.passwords import dummy_password_hash
 from app.auth.routes import router as auth_router
 from app.config import Settings, get_settings
 from app.db.session import make_engine, make_session_factory
+from app.ingest.routes import router as ingest_router
 from app.web.routes import router as web_router
 
 request_id_context: ContextVar[str] = ContextVar("request_id", default="-")
@@ -86,7 +87,32 @@ def create_app(
     app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
     app.include_router(auth_router)
     app.include_router(web_router)
+    app.include_router(ingest_router)
     app.middleware("http")(csrf_and_security_headers)
+
+    @app.middleware("http")
+    async def enforce_upload_request_limit(request: Request, call_next: Any) -> Any:
+        """Reject oversized upload requests before multipart parsing reads the body."""
+        if (
+            request.method == "POST"
+            and request.url.path.startswith("/clients/")
+            and request.url.path.endswith("/upload")
+        ):
+            content_length = request.headers.get("content-length")
+            if content_length and content_length.isdigit():
+                limit = runtime_settings.max_upload_mb * 1024 * 1024 + 64 * 1024
+                if int(content_length) > limit:
+                    response = HTMLResponse(
+                        "<!doctype html><title>Upload too large</title>"
+                        "<h1>Upload too large</h1><p>The upload exceeds the configured size limit.</p>",
+                        status_code=413,
+                    )
+                    response.headers["X-Content-Type-Options"] = "nosniff"
+                    response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
+                    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+                    response.headers["X-Frame-Options"] = "DENY"
+                    return response
+        return await call_next(request)
 
     logger = logging.getLogger("gst_inbox.request")
 

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Clients · GST Invoice Inbox{% endblock %}
+{% block content %}
+<h1>Your clients</h1>
+{% if clients %}
+  <ul>
+  {% for client in clients %}<li><a href="/clients/{{ client.id }}">{{ client.name }}</a></li>{% endfor %}
+  </ul>
+{% else %}
+  <p>No client workspaces are assigned to your account.</p>
+{% endif %}
+{% endblock %}
