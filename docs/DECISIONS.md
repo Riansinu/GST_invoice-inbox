@@ -81,3 +81,7 @@ GSTIN normalization removes all Unicode whitespace and uppercases letters; a mis
 ## T7 — Strict extraction schema and parser evaluation split
 
 The regex parser returns `ParsedInvoice`, with a strict `ExtractedInvoice` plus field-presence flags (including nested line fields). Missing values remain `None`; no fields are inferred. Parser tuning and file-based regression tests read only the 40 `dev` invoices at the start of `ground_truth.json`. Regex parsing targets selectable PDF text; image-only inputs are routed to OCR in T8.
+
+## T8 — OCR threshold and unavailable dependency behavior
+
+PDF pages use selectable text when it contains at least 20 characters; shorter pages are rasterized at 300 DPI and OCR'd, retaining any short text already found. Images and scan pages share grayscale, perspective correction, denoising, adaptive-threshold, and deskew preprocessing before Tesseract PSM 6 with PSM 4 fallback. Missing Tesseract is reported at app creation and in `/health`; an image or scan that needs OCR remains stored with `failed` status and the actionable executable-path message. The current Windows test environment has no Tesseract binary, so its two real-image recognition tests skip with that message; text-layer, preprocessing, mocked routing, and diagnostic tests still run.

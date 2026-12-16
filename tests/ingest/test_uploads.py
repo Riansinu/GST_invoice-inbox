@@ -3,14 +3,17 @@
 from io import BytesIO
 from pathlib import Path
 
+import pytest
 from PIL import Image
 from reportlab.pdfgen import canvas
 from sqlalchemy import select
 from starlette.responses import Response
 
+import app.ingest.routes as ingest_routes
 from app.db.audit import AuditLog
 from app.db.documents import Document
 from app.db.enums import DocumentStatus
+from app.extraction.ocr import OCRPage, OCRResult
 from app.ingest.routes import _detect_mime
 from tests.ingest.conftest import UploadContext
 
@@ -54,7 +57,7 @@ def test_valid_pdf_extracts_text_and_writes_audit(upload_context: UploadContext)
         assert document is not None
         assert document.status is DocumentStatus.QUEUED
         assert document.original_name == "client-invoice.pdf"
-        assert document.extraction_method == "pdfplumber"
+        assert document.extraction_method == "text_layer"
         assert document.ocr_text and "Synthetic invoice text" in document.ocr_text
         assert Path(document.stored_path).is_file()
         assert audit is not None and audit.entity_id == str(document.id)
@@ -65,18 +68,47 @@ def test_valid_pdf_extracts_text_and_writes_audit(upload_context: UploadContext)
     assert file_response.content == stored_bytes
 
 
-def test_image_upload_is_stored_for_later_ocr(upload_context: UploadContext) -> None:
+def test_image_upload_is_ocr_processed_or_retained_with_setup_error(
+    upload_context: UploadContext,
+) -> None:
     image_data = BytesIO()
     Image.new("RGB", (8, 8), "white").save(image_data, format="JPEG")
     response = _upload(upload_context, image_data.getvalue(), "scan.jpg")
     assert response.status_code == 200
-    assert "saved for later OCR processing" in response.text
+    assert "Extracted image text" in response.text
     with upload_context.factory() as session:
         document = session.scalar(select(Document).where(Document.client_id == upload_context.client_id))
         assert document is not None
         assert document.mime == "image/jpeg"
-        assert document.extraction_method is None
+        assert document.extraction_method in {"tesseract", "ocr_unavailable"}
+        if document.extraction_method == "ocr_unavailable":
+            assert document.status is DocumentStatus.FAILED
+            assert "Tesseract not found at" in (document.error or "")
+        else:
+            assert document.status is DocumentStatus.QUEUED
         assert Path(document.stored_path).is_file()
+
+
+def test_image_upload_result_shows_ocr_text(upload_context: UploadContext,
+                                           monkeypatch: pytest.MonkeyPatch) -> None:
+    image_data = BytesIO()
+    Image.new("RGB", (8, 8), "white").save(image_data, format="JPEG")
+    page = OCRPage(1, "INVOICE TOTAL 123.45", "tesseract", 90.0, 12.0)
+    monkeypatch.setattr(
+        ingest_routes,
+        "extract_document_text",
+        lambda content, mime, settings: OCRResult(
+            page.text, page.mean_word_confidence, "tesseract", (page,)
+        ),
+    )
+    response = _upload(upload_context, image_data.getvalue(), "scan.jpg")
+    assert response.status_code == 200
+    assert "INVOICE TOTAL 123.45" in response.text
+    with upload_context.factory() as session:
+        document = session.scalar(select(Document).where(Document.client_id == upload_context.client_id))
+        assert document is not None
+        assert document.ocr_text == page.text
+        assert document.extraction_method == "tesseract"
 
 
 def test_executable_renamed_pdf_is_rejected(upload_context: UploadContext) -> None:

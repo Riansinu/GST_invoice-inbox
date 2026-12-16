@@ -9,9 +9,9 @@
 <p><a href="/clients/{{ client.id }}/documents/{{ document.id }}/file">View uploaded file</a></p>
 {% if document.mime == "application/pdf" %}
   <h2>Extracted PDF text</h2>
-  {% if document.ocr_text %}<pre>{{ document.ocr_text }}</pre>{% else %}<p>No selectable text was found in this PDF.</p>{% endif %}
 {% else %}
-  <p>The image is saved for later OCR processing.</p>
+  <h2>Extracted image text</h2>
 {% endif %}
+{% if document.ocr_text %}<pre>{{ document.ocr_text }}</pre>{% elif not document.error %}<p>No readable text was found.</p>{% endif %}
 <p><a href="/clients/{{ client.id }}">Upload another invoice</a></p>
 {% endblock %}

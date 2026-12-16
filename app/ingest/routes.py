@@ -1,17 +1,13 @@
 """Authenticated client upload, extraction result, and file routes."""
 
 import hashlib
-import io
-import logging
 import re
 import uuid
 from pathlib import Path, PureWindowsPath
 from typing import Annotated
 
-import pdfplumber
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
-from pdfplumber.utils.exceptions import PdfminerException
 from sqlalchemy.orm import Session
 from starlette.responses import Response
 
@@ -21,9 +17,9 @@ from app.auth.sessions import load_session_cookie
 from app.clients.scoped import ScopedData, get_scoped_data
 from app.db.documents import Document
 from app.db.enums import DocumentStatus
+from app.extraction.ocr import extract_document_text
 
 router = APIRouter()
-logger = logging.getLogger(__name__)
 MAX_MULTIPART_OVERHEAD = 64 * 1024
 SIGNATURES: tuple[tuple[str, bytes], ...] = (
     ("application/pdf", b"%PDF-"),
@@ -130,17 +126,9 @@ async def upload_document(
     upload_dir.mkdir(parents=True, exist_ok=True)
     stored_path = upload_dir / stored_name
     stored_path.write_bytes(content)
-    extracted_text: str | None = None
-    extraction_error: str | None = None
-    if mime == "application/pdf":
-        try:
-            with pdfplumber.open(io.BytesIO(content)) as pdf:
-                extracted_text = "\n".join(page.extract_text() or "" for page in pdf.pages).strip()
-                if not pdf.pages:
-                    extraction_error = "This PDF has no pages to read."
-        except (PdfminerException, OSError, ValueError) as exc:
-            logger.info("uploaded PDF could not be read", extra={"error_type": type(exc).__name__})
-            extraction_error = "This PDF is damaged or could not be read. The uploaded file was kept."
+    extraction = extract_document_text(content, mime, request.app.state.settings)
+    extracted_text = extraction.text or None
+    extraction_error = extraction.error
 
     document = Document(
         client_id=client.id,
@@ -153,7 +141,7 @@ async def upload_document(
         status=DocumentStatus.FAILED if extraction_error else DocumentStatus.QUEUED,
         error=extraction_error,
         ocr_text=extracted_text,
-        extraction_method="pdfplumber" if mime == "application/pdf" and not extraction_error else None,
+        extraction_method=extraction.method,
         uploaded_by=scoped.user.id,
     )
     session.add(document)

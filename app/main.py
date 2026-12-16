@@ -22,6 +22,7 @@ from app.auth.passwords import dummy_password_hash
 from app.auth.routes import router as auth_router
 from app.config import Settings, get_settings
 from app.db.session import make_engine, make_session_factory
+from app.extraction.ocr import check_tesseract
 from app.ingest.routes import router as ingest_router
 from app.web.routes import router as web_router
 
@@ -41,6 +42,9 @@ class JsonFormatter(logging.Formatter):
         }
         if record.exc_info:
             payload["exception"] = self.formatException(record.exc_info)
+        for name in ("page_number", "duration_ms", "word_confidence", "source", "error_type"):
+            if hasattr(record, name):
+                payload[name] = getattr(record, name)
         return json.dumps(payload, ensure_ascii=False)
 
 
@@ -62,6 +66,11 @@ def create_app(
     """Build the FastAPI app, authentication pages, and health endpoint."""
     configure_logging()
     runtime_settings = settings or get_settings()
+    tesseract_status = check_tesseract(runtime_settings.tesseract_cmd)
+    if tesseract_status.available:
+        logging.getLogger("gst_inbox.ocr").info("%s", tesseract_status.message)
+    else:
+        logging.getLogger("gst_inbox.ocr").warning("%s", tesseract_status.message)
     # Do the dummy Argon2 work at startup so unknown-user requests pay only verify cost.
     dummy_password_hash()
     engine: Engine | None = None
@@ -82,6 +91,7 @@ def create_app(
     app.state.settings = runtime_settings
     app.state.engine = engine
     app.state.session_factory = session_factory
+    app.state.tesseract_status = tesseract_status
     web_dir = Path(__file__).resolve().parent / "web"
     app.state.templates = Jinja2Templates(directory=str(web_dir / "templates"))
     app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
@@ -136,6 +146,14 @@ def create_app(
 
     @app.get("/health")
     async def health() -> JSONResponse:
-        return JSONResponse({"status": "ok"})
+        status = app.state.tesseract_status
+        return JSONResponse({
+            "status": "ok",
+            "tesseract": {
+                "available": status.available,
+                "version": status.version,
+                "message": status.message,
+            },
+        })
 
     return app

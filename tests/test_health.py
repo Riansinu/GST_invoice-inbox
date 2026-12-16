@@ -16,7 +16,10 @@ def test_health_returns_ok() -> None:
     response = TestClient(create_app()).get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json()["status"] == "ok"
+    assert set(response.json()["tesseract"]) == {"available", "version", "message"}
+    if not response.json()["tesseract"]["available"]:
+        assert "Tesseract not found at" in response.json()["tesseract"]["message"]
     assert response.headers["X-Request-ID"]
 
 
