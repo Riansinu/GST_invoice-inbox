@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     tesseract_cmd: str = ""
     gst_slabs: str = "0,0.25,3,5,12,18,28,40"
     amount_tolerance: str = "1.00"
+    line_amount_tolerance: str = "0.05"
+    tax_rate_tolerance: str = "0.05"
     tally_purchase_ledger: str = "Purchase"
     tally_cgst_ledger: str = "Input CGST"
     tally_sgst_ledger: str = "Input SGST"

@@ -12,6 +12,7 @@ Each rule: pure function, stable code, severity, field, specific message with ac
 | `TAX_SPLIT_INTER` | error | Inter-state: IGST only; CGST/SGST must be 0 |
 | `TAX_SPLIT_MIXED` | error | Both IGST and CGST/SGST present; this is the only tax split rule emitted for that mixed condition |
 | `TAX_RATE_SLAB` | warning | Effective rate not in configured slabs (within 0.05 percentage points) |
+| `ZERO_TAXABLE_LINE` | info | A line with zero taxable value is skipped by the tax-rate check |
 | `LINE_TOTAL` | error | qty x rate - discount != line taxable value (within line tolerance) |
 | `LINES_SUM` | error | Sum of line taxable values != invoice taxable total |
 | `TAX_SUM` | error | Sum of line taxes != invoice tax totals |

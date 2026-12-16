@@ -85,3 +85,11 @@ The regex parser returns `ParsedInvoice`, with a strict `ExtractedInvoice` plus 
 ## T8 — OCR threshold and unavailable dependency behavior
 
 PDF pages use selectable text when it contains at least 20 characters; shorter pages are rasterized at 300 DPI and OCR'd, retaining any short text already found. Images and scan pages share grayscale, perspective correction, denoising, adaptive-threshold, and deskew preprocessing before Tesseract PSM 6 with PSM 4 fallback. Missing Tesseract is reported at app creation and in `/health`; an image or scan that needs OCR remains stored with `failed` status and the actionable executable-path message. The current Windows test environment has no Tesseract binary, so its two real-image recognition tests skip with that message; text-layer, preprocessing, mocked routing, and diagnostic tests still run.
+
+## T10 — Validation tolerances and result persistence
+
+The validation engine receives `Settings` explicitly and flushes findings into the caller-owned transaction. It replaces unresolved results while preserving resolved history. Status changes caused by validation are audited in that same transaction. Line arithmetic uses `LINE_AMOUNT_TOLERANCE` (default 0.05 currency units); rate slab comparison uses `TAX_RATE_TOLERANCE` (default 0.05 percentage points). Rate slabs remain configured by `GST_SLABS`. T9 is deferred until after T12 as directed.
+
+## T11 — Invoice number duplicate normalization
+
+For duplicate lookup, `invoice_no_norm` is the uppercase invoice number with all non-ASCII-alphanumeric separators removed. Thus `INV/001` and `inv-001` both normalize to `INV001`; leading zeros are preserved. The original invoice number remains unchanged for display and audit.
