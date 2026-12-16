@@ -13,7 +13,7 @@
 - [x] T8 OCR pipeline with preprocessing
 - [ ] T9 Optional LLM extractor (Ollama/Anthropic) with retry and fallback — deferred until after T12
 - [x] T10 All validation rules + engine + unit tests (pass and fail case each)
-- [ ] T11 Duplicate detection
+- [x] T11 Duplicate detection
 - [ ] T12 Job queue + worker + status transitions
 
 ## Day 3: Review + exports

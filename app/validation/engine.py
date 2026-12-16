@@ -11,6 +11,7 @@ from app.db.clients import Client, FinancialYear
 from app.db.enums import InvoiceStatus, ValidationSeverity
 from app.db.invoices import Invoice
 from app.db.validation import ValidationResult
+from app.validation.duplicates import duplicate_targets
 from app.validation.results import RuleResult, ValidationContext
 from app.validation.rules.buyer_gstin_mismatch import check_buyer_gstin_mismatch
 from app.validation.rules.date_future import check_date_future
@@ -77,11 +78,13 @@ def validate_invoice(
     """Replace unresolved findings, preserve resolved history, and set invoice status."""
     client = session.get(Client, invoice.client_id)
     financial_year = session.get(FinancialYear, invoice.fy_id)
+    matches = duplicate_targets(session, invoice)
     context = ValidationContext(
         settings=settings,
         client_gstin=client.gstin if client else None,
         financial_year_start=financial_year.start_date if financial_year else None,
         financial_year_end=financial_year.end_date if financial_year else None,
+        **matches,
     )
     results = evaluate_invoice(invoice, context)
     session.execute(

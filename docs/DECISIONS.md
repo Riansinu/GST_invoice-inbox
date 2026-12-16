@@ -93,3 +93,5 @@ The validation engine receives `Settings` explicitly and flushes findings into t
 ## T11 — Invoice number duplicate normalization
 
 For duplicate lookup, `invoice_no_norm` is the uppercase invoice number with all non-ASCII-alphanumeric separators removed. Thus `INV/001` and `inv-001` both normalize to `INV001`; leading zeros are preserved. The original invoice number remains unchanged for display and audit.
+
+The T11 engine populates indexed duplicate lookup context only from the same client. Exact file hashes are client-scoped; invoice-number matches also require the same FY and supplier GSTIN. A target must precede the current invoice by document upload timestamp then invoice ID; rejected invoices are excluded.
