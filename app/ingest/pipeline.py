@@ -3,7 +3,7 @@
 import logging
 import threading
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from sqlalchemy import select
@@ -55,6 +55,32 @@ def _place_of_supply_code(value: str | None) -> str | None:
     return state_code_for_name(cleaned)
 
 
+def _derived_line_taxes(
+    taxable_value: Decimal,
+    tax_rate: Decimal | None,
+    supplier_gstin: str | None,
+    place_of_supply: str | None,
+    buyer_gstin: str | None,
+) -> tuple[Decimal, Decimal, Decimal]:
+    """Calculate line GST from its printed rate and split by known supply states."""
+    zero = Decimal("0.00")
+    if tax_rate is None:
+        return zero, zero, zero
+    rate_tax = (taxable_value * tax_rate / Decimal(100)).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+    supplier_state = supplier_gstin[:2] if supplier_gstin and len(supplier_gstin) >= 2 else None
+    pos_state = place_of_supply or (buyer_gstin[:2] if buyer_gstin and len(buyer_gstin) >= 2 else None)
+    if supplier_state and pos_state and supplier_state == pos_state:
+        half = (taxable_value * tax_rate / Decimal(200)).quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
+        )
+        return half, half, zero
+    if supplier_state and pos_state:
+        return zero, zero, rate_tax
+    return zero, zero, zero
+
+
 def _persist_parsed_invoice(
     session: Session,
     document: Document,
@@ -88,6 +114,23 @@ def _persist_parsed_invoice(
     for position, line in enumerate(parsed.line_items, start=1):
         if line.taxable_value is None:
             continue
+        printed = any(value is not None for value in (line.cgst, line.sgst, line.igst, line.cess))
+        if printed:
+            line_cgst = line.cgst or Decimal("0.00")
+            line_sgst = line.sgst or Decimal("0.00")
+            line_igst = line.igst or Decimal("0.00")
+            line_cess = line.cess or Decimal("0.00")
+            tax_source = "printed"
+        else:
+            line_cgst, line_sgst, line_igst = _derived_line_taxes(
+                line.taxable_value,
+                line.tax_rate,
+                parsed.supplier_gstin,
+                invoice.place_of_supply_code,
+                parsed.buyer_gstin,
+            )
+            line_cess = Decimal("0.00")
+            tax_source = "derived"
         session.add(LineItem(
             invoice_id=invoice.id,
             position=position,
@@ -97,6 +140,11 @@ def _persist_parsed_invoice(
             discount=line.discount or Decimal("0.00"),
             taxable_value=line.taxable_value,
             tax_rate=line.tax_rate,
+            cgst=line_cgst,
+            sgst=line_sgst,
+            igst=line_igst,
+            cess=line_cess,
+            tax_source=tax_source,
         ))
     document.ocr_text = extracted.text
     document.extraction_method = extracted.method

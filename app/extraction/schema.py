@@ -59,8 +59,15 @@ class ExtractedLine(BaseModel):
     discount: Decimal | None = None
     taxable_value: Decimal | None = None
     tax_rate: Decimal | None = None
+    cgst: Decimal | None = None
+    sgst: Decimal | None = None
+    igst: Decimal | None = None
+    cess: Decimal | None = None
 
-    @field_validator("quantity", "unit_price", "discount", "taxable_value", "tax_rate", mode="before")
+    @field_validator(
+        "quantity", "unit_price", "discount", "taxable_value", "tax_rate",
+        "cgst", "sgst", "igst", "cess", mode="before",
+    )
     @classmethod
     def parse_decimal_values(cls, value: Any) -> Decimal | None:
         return _to_decimal(value)

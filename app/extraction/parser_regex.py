@@ -59,6 +59,10 @@ def _parse_lines(text: str) -> list[ExtractedLine]:
         taxable = re.search(rf"(?i)\bTaxable\s*[:=]?\s*{_AMOUNT}", block)
         unit_price = re.search(rf"(?i)\b(?:Unit\s+Price|Price\s+Each)\s*[:=]?\s*{_AMOUNT}", block)
         discount = re.search(rf"(?i)\bDiscount\s*[:=]?\s*{_AMOUNT}", block)
+        line_tax: dict[str, Decimal | None] = {}
+        for head in ("cgst", "sgst", "igst", "cess"):
+            match_tax = re.search(rf"(?i)\bLine\s+{head}\s*[:=]?\s*{_AMOUNT}", block)
+            line_tax[head] = _amount(match_tax.group(0).split(":", 1)[-1]) if match_tax else None
         description = re.search(r"(?im)^\s*Description\s*[:=]\s*(.+?)\s*$", block)
         result.append(
             ExtractedLine(
@@ -68,6 +72,7 @@ def _parse_lines(text: str) -> list[ExtractedLine]:
                 discount=_amount(discount.group(0).split(":", 1)[-1]) if discount else None,
                 taxable_value=Decimal(taxable.group(1).replace(",", "")) if taxable else None,
                 tax_rate=Decimal(rate.group(1).replace(",", "")) if rate else None,
+                **line_tax,
             )
         )
     return result

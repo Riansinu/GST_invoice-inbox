@@ -103,3 +103,7 @@ Uploads persist and enqueue only; the app factory starts one polling worker duri
 ## D10 — Synthetic date bounds and deterministic validation clock
 
 Generated FY 2026-27 dates end no later than 30 Nov 2026; generated FY 2025-26 dates end 21 Sep 2025 so inherited soft-duplicate dates cannot pair 12% or 28% rates with a post-change date. Planted `date_outside_fy` examples remain outside their selected FY. To keep intra-state sample tax heads equal, each generated line tax is rounded to the nearest even paise (ties upward), then divided equally between CGST and SGST. `VALIDATION_TODAY` optionally fixes the validation engine's context date; unset, it uses the system date. Date-rule tests always supply fixed context dates.
+
+## D11 — Line-tax provenance and derivation
+
+Line items store `tax_source` as `printed` only when line-level tax heads are found in source text; otherwise they are `derived`. For derived taxes, compute taxable value × printed rate; round to paise with `ROUND_HALF_UP`. Intra-state CGST and SGST are each half of the unrounded tax, independently rounded to paise with `ROUND_HALF_UP`; inter-state tax is stored as IGST. The independent half rounding can differ by one paise from the unrounded combined amount. `TAX_SUM` compares printed line heads by head; if any line is derived, it compares total line GST to invoice GST with `LINE_AMOUNT_TOLERANCE × line count`, and labels that comparison as derived.

@@ -2,6 +2,7 @@
 
 import time
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from io import BytesIO
 
 import pytest
@@ -16,6 +17,7 @@ from app.db.invoices import Invoice
 from app.extraction.ocr import OCRPage, OCRResult
 from app.ingest.pipeline import (
     BackgroundWorker,
+    _derived_line_taxes,
     claim_next_document,
     process_document,
     recover_stuck_documents,
@@ -29,6 +31,7 @@ Supplier GSTIN: 27AAPFU0939F1ZV
 Invoice No: SI-2026-1234
 Invoice Date: 01/05/2026
 Place of Supply: 27
+Item 1 Qty 1 Rate 18% Taxable 100.00
 Taxable Value: 100.00
 CGST: 9.00
 SGST: 9.00
@@ -71,6 +74,18 @@ def _pdf_bytes() -> bytes:
     return buffer.getvalue()
 
 
+def test_line_tax_derivation_splits_by_supply_and_rounds_half_up() -> None:
+    assert _derived_line_taxes(
+        Decimal("100.00"), Decimal(18), "27AAPFU0939F1ZV", "27", None
+    ) == (Decimal("9.00"), Decimal("9.00"), Decimal("0.00"))
+    assert _derived_line_taxes(
+        Decimal("100.00"), Decimal(18), "27AAPFU0939F1ZV", "29", None
+    ) == (Decimal("0.00"), Decimal("0.00"), Decimal("18.00"))
+    assert _derived_line_taxes(
+        Decimal("1.00"), Decimal(1), "27AAPFU0939F1ZV", "27", None
+    ) == (Decimal("0.01"), Decimal("0.01"), Decimal("0.00"))
+
+
 def _run_queued(context: UploadContext, requested_id: int) -> None:
     with context.factory.begin() as session:
         document_id = claim_next_document(session, requested_id)
@@ -106,6 +121,9 @@ def test_pipeline_happy_path_persists_invoice_validates_and_audits(
         assert document is not None and document.status is DocumentStatus.READY
         assert invoice.status is InvoiceStatus.READY
         assert invoice.grand_total == 118
+        line = invoice.line_items[0]
+        assert line.tax_source == "derived"
+        assert line.cgst == line.sgst == 9
         assert "status_change" in actions
 
 

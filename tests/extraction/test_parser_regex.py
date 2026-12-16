@@ -103,6 +103,9 @@ Unit Price: ₹ 1,234.50
 Discount: Rs. 34.50
 Rate: 18%
 Taxable: 2,434.50
+Line CGST: 219.11
+Line SGST: 219.10
+Line IGST: 0.00
 Taxable Value: 2,434.50
 CGST: 219.11
 SGST: 219.10
@@ -116,6 +119,10 @@ Grand Total: Rs. 2,872.71"""
     assert line.discount == Decimal("34.50")
     assert line.tax_rate == Decimal(18)
     assert line.taxable_value == Decimal("2434.50")
+    assert line.cgst == Decimal("219.11")
+    assert line.sgst == Decimal("219.10")
+    assert line.igst == Decimal("0.00")
+    assert result.fields_found["line_items.0.cgst"] is True
     assert result.fields_found["line_items.0.quantity"] is True
     assert result.fields_found["line_items.0.unit_price"] is True
     assert result.fields_found["line_items.0.discount"] is True

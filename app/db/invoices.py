@@ -97,7 +97,10 @@ class LineItem(Base):
     """A single invoice line with exact amounts and rates."""
 
     __tablename__ = "line_items"
-    __table_args__ = (UniqueConstraint("invoice_id", "position", name="uq_line_items_invoice_position"),)
+    __table_args__ = (
+        UniqueConstraint("invoice_id", "position", name="uq_line_items_invoice_position"),
+        CheckConstraint("tax_source IN ('printed', 'derived')", name="line_tax_source_valid"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     invoice_id: Mapped[int] = mapped_column(
@@ -116,6 +119,7 @@ class LineItem(Base):
     sgst: Mapped[Decimal] = mapped_column(Money(), nullable=False, default=Decimal("0.00"), server_default="0.00")
     igst: Mapped[Decimal] = mapped_column(Money(), nullable=False, default=Decimal("0.00"), server_default="0.00")
     cess: Mapped[Decimal] = mapped_column(Money(), nullable=False, default=Decimal("0.00"), server_default="0.00")
+    tax_source: Mapped[str] = mapped_column(String(10), nullable=False, default="derived", server_default="derived")
 
     invoice: Mapped[Invoice] = relationship(back_populates="line_items")
 

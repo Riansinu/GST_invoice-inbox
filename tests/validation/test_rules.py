@@ -46,6 +46,7 @@ def _line(**overrides):
         "sgst": Decimal(9),
         "igst": Decimal(0),
         "cess": Decimal(0),
+        "tax_source": "printed",
     }
     values.update(overrides)
     return SimpleNamespace(**values)
@@ -211,6 +212,23 @@ def test_tax_sum_pass_fail_and_exact_amount_tolerance(invoice_factory, validatio
     beyond = invoice_factory(cgst=Decimal("11.01"), sgst=Decimal(9), line_items=[line])
     assert "TAX_SUM" in _codes(check_tax_sum(beyond, validation_context))
     assert check_tax_sum(invoice_factory(line_items=[_line()]), validation_context) == []
+
+
+def test_derived_tax_sum_uses_per_line_tolerance_and_names_derived_values(
+    invoice_factory, validation_context
+) -> None:
+    line = _line(tax_source="derived", cgst=Decimal("4.975"), sgst=Decimal("4.975"))
+    boundary = invoice_factory(line_items=[line], cgst=Decimal(10), sgst=Decimal(0))
+    assert check_tax_sum(boundary, validation_context) == []
+    failing = invoice_factory(
+        line_items=[_line(tax_source="derived", cgst=Decimal("4.974"), sgst=Decimal("4.974"))],
+        cgst=Decimal(10),
+        sgst=Decimal(0),
+    )
+    result = check_tax_sum(failing, validation_context)
+    assert len(result) == 1 and result[0].code == "TAX_SUM"
+    assert "Derived line GST totals" in result[0].message
+    assert "tolerance ₹0.05 for derived line taxes" in result[0].message
 
 
 def test_grand_total_pass_fail_and_exact_amount_tolerance(invoice_factory, validation_context) -> None:
