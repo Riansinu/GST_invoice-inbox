@@ -19,7 +19,12 @@ from app.validation.results import ValidationContext
 
 @pytest.fixture
 def validation_settings() -> Settings:
-    return Settings(_env_file=None, app_env="test", secret_key="test-only-validation-key")
+    return Settings(
+        _env_file=None,
+        app_env="test",
+        secret_key="test-only-validation-key",
+        validation_today=date(2026, 6, 1),
+    )
 
 
 @pytest.fixture

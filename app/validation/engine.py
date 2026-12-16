@@ -1,6 +1,7 @@
 """Evaluate pure GST validation rules and persist their current findings."""
 
 from collections.abc import Callable
+from datetime import date
 
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
@@ -84,6 +85,7 @@ def validate_invoice(
         client_gstin=client.gstin if client else None,
         financial_year_start=financial_year.start_date if financial_year else None,
         financial_year_end=financial_year.end_date if financial_year else None,
+        today=settings.validation_today or date.today(),
         **matches,
     )
     results = evaluate_invoice(invoice, context)

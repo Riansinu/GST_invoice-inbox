@@ -45,6 +45,17 @@ def _money(value: Decimal) -> str:
     return str(value.quantize(CENT, rounding=ROUND_HALF_UP))
 
 
+def _rounded_even_paise(value: Decimal) -> Decimal:
+    """Round a tax amount to paise so equal intra-state halves stay representable."""
+    exact_paise = value * 100
+    rounded_paise = int(exact_paise.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    if rounded_paise % 2:
+        lower = rounded_paise - 1
+        upper = rounded_paise + 1
+        rounded_paise = lower if exact_paise - lower < upper - exact_paise else upper
+    return Decimal(rounded_paise) / 100
+
+
 def _gstin(state: str, pan: str, entity: int = 1) -> str:
     prefix = f"{state}{pan}{entity}Z"
     return prefix + compute_check_char(prefix)
@@ -86,9 +97,10 @@ def _write_pdf(path: Path, lines: list[str], template: str) -> None:
 
 
 def _date_for(index: int, rng: random.Random) -> date:
-    if index < 94 or 110 <= index < 146:
-        return date(2026, 4, 1) + timedelta(days=rng.randrange(365))
-    return date(2025, 4, 1) + timedelta(days=rng.randrange(174))
+    start_year = 2025 if 94 <= index < 110 or index >= 146 else 2026
+    start = date(start_year, 4, 1)
+    end = date(start_year, 9, 21) if start_year == 2025 else date(start_year, 11, 30)
+    return start + timedelta(days=rng.randrange((end - start).days + 1))
 
 
 def _invoice(index: int, rng: random.Random) -> dict:
@@ -113,7 +125,7 @@ def _invoice(index: int, rng: random.Random) -> dict:
         discount = Decimal(rng.randrange(200)) / 100 if line == 0 and index % 4 == 0 else Decimal(0)
         line_taxable = (quantity * unit - discount).quantize(CENT)
         rate = rng.choice(rates)
-        line_tax = (line_taxable * rate / Decimal(100)).quantize(CENT)
+        line_tax = _rounded_even_paise(line_taxable * rate / Decimal(100))
         items.append({"quantity": str(quantity), "unit_price": _money(unit), "discount": _money(discount),
                       "taxable_value": _money(line_taxable), "rate": str(rate), "tax": _money(line_tax)})
         taxable += line_taxable

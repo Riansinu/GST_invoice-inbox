@@ -1,6 +1,7 @@
 """Application settings loaded from the environment."""
 
 import os
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
@@ -36,6 +37,7 @@ class Settings(BaseSettings):
     low_ocr_confidence: float = Field(default=50.0, ge=0, le=100)
     worker_poll_seconds: float = Field(default=1.0, gt=0)
     processing_timeout_seconds: int = Field(default=900, ge=1)
+    validation_today: date | None = None
     tally_purchase_ledger: str = "Purchase"
     tally_cgst_ledger: str = "Input CGST"
     tally_sgst_ledger: str = "Input SGST"

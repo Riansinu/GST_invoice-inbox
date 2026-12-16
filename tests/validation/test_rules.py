@@ -264,6 +264,16 @@ def test_date_future_today_boundary_and_future_failure(invoice_factory, validati
     ) == []
 
 
+def test_same_invoice_future_result_changes_only_with_fixed_context_clock(
+    invoice_factory, validation_context
+) -> None:
+    invoice = invoice_factory(invoice_date=date(2026, 6, 2))
+    before = replace(validation_context, today=date(2026, 6, 1))
+    after = replace(validation_context, today=date(2026, 6, 3))
+    assert "DATE_FUTURE" in _codes(check_date_future(invoice, before))
+    assert check_date_future(invoice, after) == []
+
+
 def test_invoice_number_format_sixteen_character_boundary(invoice_factory, validation_context) -> None:
     assert check_invoice_no_format(invoice_factory(invoice_no="A" * 16), validation_context) == []
     assert "INVOICE_NO_FORMAT" in _codes(check_invoice_no_format(

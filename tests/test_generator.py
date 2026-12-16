@@ -3,6 +3,7 @@
 import hashlib
 import json
 from collections import Counter
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -46,6 +47,10 @@ def test_generator_has_exact_distribution_and_error_inventory(tmp_path: Path) ->
     assert len({entry["invoice"]["supplier_gstin"][:2] for entry in ground_truth["entries"]}) >= 8
     for entry in ground_truth["entries"]:
         invoice = entry["invoice"]
+        if not any(error["name"] == "date_outside_fy" for error in entry["planted_errors"]):
+            start_year = int(invoice["fy"][:4])
+            assert date(start_year, 4, 1) <= date.fromisoformat(invoice["date"])
+            assert date.fromisoformat(invoice["date"]) <= date(2026, 11, 30)
         assert 1 <= len(invoice["line_items"]) <= 12
         for line in invoice["line_items"]:
             rate = Decimal(line["rate"])
@@ -66,6 +71,7 @@ def test_clean_arithmetic_and_planted_faults_are_present(tmp_path: Path) -> None
         assert subtotal == Decimal(invoice["taxable_total"])
         assert taxes == Decimal(invoice["cgst"]) + Decimal(invoice["sgst"]) + Decimal(invoice["igst"])
         assert subtotal + taxes == Decimal(invoice["grand_total"])
+        assert Decimal(invoice["cgst"]) == Decimal(invoice["sgst"])
 
     planted = Counter()
     entries = truth["entries"]

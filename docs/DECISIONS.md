@@ -99,3 +99,7 @@ The T11 engine populates indexed duplicate lookup context only from the same cli
 ## T12 — Background processing and recovery
 
 Uploads persist and enqueue only; the app factory starts one polling worker during lifespan startup. A conditional status update claims each queued document and audits the transition. `processing_started_at` is persisted for timeout recovery and is cleared when processing ends. Startup recovery requeues stale processing documents through an explicit recovery-only exception to the normal transition graph. Extraction, invoice persistence, validation results, and final document status share one database transaction; a processing failure rolls that transaction back, then stores a readable reason and audited failed status. Text-layer pages with no OCR confidence are not treated as low-confidence; OCR confidence below `LOW_OCR_CONFIDENCE` forces review.
+
+## D10 — Synthetic date bounds and deterministic validation clock
+
+Generated FY 2026-27 dates end no later than 30 Nov 2026; generated FY 2025-26 dates end 21 Sep 2025 so inherited soft-duplicate dates cannot pair 12% or 28% rates with a post-change date. Planted `date_outside_fy` examples remain outside their selected FY. To keep intra-state sample tax heads equal, each generated line tax is rounded to the nearest even paise (ties upward), then divided equally between CGST and SGST. `VALIDATION_TODAY` optionally fixes the validation engine's context date; unset, it uses the system date. Date-rule tests always supply fixed context dates.
