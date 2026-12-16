@@ -102,15 +102,18 @@ def test_clean_arithmetic_and_planted_faults_are_present(tmp_path: Path) -> None
             assert entry["duplicate_of"]
             assert _fingerprint(out / entry["file"]) == _fingerprint(out / entry["duplicate_of"])
         elif error == "invoice_number_reissued":
-            assert invoice["invoice_no"] in {item["invoice"]["invoice_no"] for item in entries[:110]}
+            earlier = next(item for item in entries[:110]
+                           if item["invoice"]["invoice_no"] == invoice["invoice_no"])
+            assert invoice["client"] == earlier["invoice"]["client"]
+            assert invoice["supplier_gstin"] == earlier["invoice"]["supplier_gstin"]
         elif error == "soft_duplicate":
-            assert any(
+            earlier = next(item for item in entries[:110] if (
                 invoice["supplier_gstin"] == item["invoice"]["supplier_gstin"]
                 and invoice["date"] == item["invoice"]["date"]
                 and invoice["grand_total"] == item["invoice"]["grand_total"]
                 and invoice["invoice_no"] != item["invoice"]["invoice_no"]
-                for item in entries[:110]
-            )
+            ))
+            assert invoice["client"] == earlier["invoice"]["client"]
     assert sum(planted.values()) == 40
 
 

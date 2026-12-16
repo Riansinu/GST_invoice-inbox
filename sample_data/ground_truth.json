@@ -21361,7 +21361,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "28146.84",
-        "client": "BLUEPEAK",
+        "client": "NORTHSTAR",
         "date": "2026-04-12",
         "fy": "2026-27",
         "grand_total": "385489.09",
@@ -21460,7 +21460,7 @@
         "place_of_supply": "29",
         "round_off": "0.00",
         "sgst": "28146.84",
-        "supplier_gstin": "29AAACB1234C1ZB",
+        "supplier_gstin": "01AAPFU0939F1Z9",
         "taxable_total": "329195.41",
         "template": "compact"
       },
@@ -21586,7 +21586,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "25077.84",
-        "client": "CEDARWORKS",
+        "client": "BLUEPEAK",
         "date": "2026-09-29",
         "fy": "2026-27",
         "grand_total": "340753.75",
@@ -21685,7 +21685,7 @@
         "place_of_supply": "30",
         "round_off": "0.00",
         "sgst": "25077.84",
-        "supplier_gstin": "30AABCU9603R1Z0",
+        "supplier_gstin": "02AABCT1332L1ZQ",
         "taxable_total": "290598.07",
         "template": "modern"
       },
@@ -21811,7 +21811,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "12428.29",
-        "client": "NORTHSTAR",
+        "client": "CEDARWORKS",
         "date": "2026-10-19",
         "fy": "2026-27",
         "grand_total": "309243.05",
@@ -21910,7 +21910,7 @@
         "place_of_supply": "31",
         "round_off": "0.00",
         "sgst": "12428.29",
-        "supplier_gstin": "31AAACG2115R1ZS",
+        "supplier_gstin": "03AAACB1234C1ZP",
         "taxable_total": "284386.47",
         "template": "classic"
       },
@@ -22036,7 +22036,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "11890.09",
-        "client": "BLUEPEAK",
+        "client": "NORTHSTAR",
         "date": "2026-05-18",
         "fy": "2026-27",
         "grand_total": "320811.72",
@@ -22119,7 +22119,7 @@
         "place_of_supply": "32",
         "round_off": "0.00",
         "sgst": "11890.09",
-        "supplier_gstin": "32AAPFU0939F1Z4",
+        "supplier_gstin": "04AABCU9603R1ZV",
         "taxable_total": "297031.54",
         "template": "compact"
       },
@@ -22229,7 +22229,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "13871.67",
-        "client": "CEDARWORKS",
+        "client": "BLUEPEAK",
         "date": "2025-05-20",
         "fy": "2025-26",
         "grand_total": "371589.57",
@@ -22454,7 +22454,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "14806.04",
-        "client": "NORTHSTAR",
+        "client": "CEDARWORKS",
         "date": "2025-08-25",
         "fy": "2025-26",
         "grand_total": "58089.65",
@@ -22615,7 +22615,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "4674.10",
-        "client": "BLUEPEAK",
+        "client": "NORTHSTAR",
         "date": "2025-07-18",
         "fy": "2025-26",
         "grand_total": "32643.63",
@@ -22744,7 +22744,7 @@
       "invoice": {
         "buyer_gstin": "27AAACB1234C1ZF",
         "cgst": "12702.00",
-        "client": "CEDARWORKS",
+        "client": "BLUEPEAK",
         "date": "2025-05-31",
         "fy": "2025-26",
         "grand_total": "150471.65",

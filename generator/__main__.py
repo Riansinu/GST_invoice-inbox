@@ -194,11 +194,14 @@ def generate(out: Path, seed: int = 42) -> dict:
         elif error_name == "invoice_number_reissued":
             original = entries[index - 142]
             data["invoice_no"] = original["invoice"]["invoice_no"]
+            data["supplier_gstin"] = original["invoice"]["supplier_gstin"]
+            data["client"] = original["invoice"]["client"]
         elif error_name == "soft_duplicate":
             original = entries[index - 52]
             data["supplier_gstin"] = original["invoice"]["supplier_gstin"]
             data["date"] = original["invoice"]["date"]
             data["grand_total"] = original["invoice"]["grand_total"]
+            data["client"] = original["invoice"]["client"]
 
         category = categories[index]
         name = f"invoice-{index + 1:03d}." + ("jpg" if category == "photo_jpeg" else "pdf")
