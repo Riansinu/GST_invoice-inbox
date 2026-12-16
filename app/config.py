@@ -1,5 +1,6 @@
 """Application settings loaded from the environment."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -44,5 +45,10 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    """Return cached process settings."""
-    return Settings()
+    """Return cached settings, excluding local dotenv files during tests."""
+    running_tests = (
+        os.environ.get("APP_ENV", "").lower() == "test"
+        or "PYTEST_CURRENT_TEST" in os.environ
+    )
+    env_file = None if running_tests else ".env"
+    return Settings(_env_file=env_file)

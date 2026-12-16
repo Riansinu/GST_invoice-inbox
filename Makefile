@@ -4,7 +4,7 @@ install:
 	python -m pip install -e ".[dev]"
 
 run:
-	python -m uvicorn app.main:app --reload
+	python -m uvicorn app.main:create_app --factory --reload
 
 test:
 	python -m pytest -q

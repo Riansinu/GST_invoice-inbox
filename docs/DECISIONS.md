@@ -47,3 +47,7 @@ Run lint and tests as `python -m ruff check .` and `python -m pytest -q`. The Ma
 ## T2 — Database fixture strategy
 
 The per-test in-memory SQLite fixture creates its schema from SQLAlchemy metadata for isolation and speed. A separate test migrates a temporary SQLite file up to `head`, checks that the migrated schema matches metadata, and downgrades it to `base`.
+
+## D9 — Test settings and app factory
+
+Tests set `APP_ENV=test` and a fixed dummy `SECRET_KEY` in the root pytest configuration before collection. `get_settings()` disables `.env` loading during pytest, direct settings tests pass `_env_file=None`, and the cached settings getter is cleared around each test. The ASGI app is created only by `create_app`; Uvicorn uses its `--factory` mode.

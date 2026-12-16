@@ -12,6 +12,8 @@ Upload / watched folder -> file checks (magic bytes, size, sha256)
 ```
 Job queue: a `jobs`-style status on `documents` plus one background worker thread. No Celery/Redis. Worker must survive restarts (re-queue `processing` rows older than a timeout on startup).
 
+Run the app factory with Uvicorn: `python -m uvicorn app.main:create_app --factory`. Importing `app.main` does not instantiate an application or load settings.
+
 ## Data model (SQLAlchemy)
 - `users(id, username, password_hash, role, is_active)`
 - `clients(id, code, name, gstin, state_code)`

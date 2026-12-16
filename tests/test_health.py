@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.main import JsonFormatter, create_app
 
 
@@ -37,11 +37,26 @@ def test_request_id_is_returned_and_logged() -> None:
 
 
 def test_empty_secret_is_allowed_in_development() -> None:
-    settings = Settings(app_env="dev", secret_key="")
+    settings = Settings(_env_file=None, app_env="dev", secret_key="")
 
     assert settings.secret_key == ""
 
 
 def test_empty_secret_is_rejected_outside_development() -> None:
     with pytest.raises(ValidationError, match="SECRET_KEY must be set outside development mode"):
-        Settings(app_env="production", secret_key="")
+        Settings(_env_file=None, app_env="prod", secret_key="")
+
+
+def test_factory_rejects_empty_secret_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APP_ENV", "prod")
+    monkeypatch.setenv("SECRET_KEY", "")
+    get_settings.cache_clear()
+
+    with pytest.raises(ValidationError, match="SECRET_KEY must be set outside development mode"):
+        create_app()
+
+
+def test_main_module_has_no_import_time_app_instance() -> None:
+    from app import main as main_module
+
+    assert not hasattr(main_module, "app")

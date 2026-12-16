@@ -60,6 +60,7 @@ docs/                SPEC, ARCHITECTURE, VALIDATION_RULES, TASKS, README pieces
 
 ## Definition of done (every task)
 - Code + tests written, `pytest -q` and `ruff check .` pass
+- Clean-environment check: tests pass with no `.env` file and no `APP_ENV` or `SECRET_KEY` environment variables set.
 - Works from a clean checkout following README commands
 - Error and empty states handled visibly in the UI
 - TASKS.md ticked, DECISIONS.md updated if a choice was made
