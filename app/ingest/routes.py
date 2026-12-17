@@ -5,6 +5,7 @@ import re
 import uuid
 from pathlib import Path, PureWindowsPath
 from typing import Annotated
+from urllib.parse import unquote
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
@@ -40,7 +41,8 @@ def _detect_mime(content: bytes) -> str | None:
 
 def _safe_original_name(filename: str | None) -> str:
     """Strip path components and controls from a client-supplied filename."""
-    candidate = PureWindowsPath(Path(filename or "invoice").name).name
+    decoded = unquote(filename or "invoice")
+    candidate = PureWindowsPath(Path(decoded).name).name
     cleaned = re.sub(r"[\x00-\x1f\x7f]", "", candidate).strip(" .")
     return (cleaned or "invoice")[:255]
 

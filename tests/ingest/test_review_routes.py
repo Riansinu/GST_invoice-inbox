@@ -59,6 +59,23 @@ def test_reject_requires_reason(upload_context):
     assert response.status_code == 400
 
 
+def test_reject_with_reason_changes_invoice_and_audits(upload_context):
+    invoice_id, doc_id = _invoice(upload_context)
+    response = upload_context.client.post(
+        f"/clients/{upload_context.client_id}/invoices/{invoice_id}/reject",
+        data={"csrf_token": upload_context.csrf_token, "reason": "Supplier mismatch"},
+    )
+    assert response.status_code == 303
+    with upload_context.factory() as session:
+        invoice = session.get(Invoice, invoice_id)
+        document = session.get(Document, doc_id)
+        assert invoice.status is InvoiceStatus.REJECTED and invoice.rejection_reason == "Supplier mismatch"
+        assert document.status is DocumentStatus.REJECTED
+        assert session.scalar(select(AuditLog.id).where(
+            AuditLog.entity_id == str(invoice_id), AuditLog.action == "status_change",
+            AuditLog.new_value == "rejected")) is not None
+
+
 def test_approval_is_blocked_by_unresolved_error(upload_context):
     invoice_id, _ = _invoice(upload_context)
     with upload_context.factory() as session:
@@ -86,6 +103,8 @@ def test_approval_override_is_audited(upload_context):
     with upload_context.factory() as session:
         assert session.scalar(select(AuditLog).where(
             AuditLog.entity_id == str(invoice_id), AuditLog.action == "approval_override")) is not None
+        assert session.scalar(select(AuditLog).where(
+            AuditLog.entity_id == str(invoice_id), AuditLog.action == "approve")) is not None
         invoice = session.get(Invoice, invoice_id)
         document = session.get(Document, doc_id)
         assert invoice.status is InvoiceStatus.APPROVED and document.status is DocumentStatus.APPROVED

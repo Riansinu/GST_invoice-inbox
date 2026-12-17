@@ -112,6 +112,32 @@ def test_oversize_request_is_rejected_before_upload_processing(upload_context: U
     assert "exceeds the configured size limit" in response.text
 
 
+def test_original_filename_is_sanitized(upload_context: UploadContext) -> None:
+    response = _upload(upload_context, b"%PDF-1.4 synthetic", filename="..\\..\\private\u0000.pdf")
+    assert response.status_code == 200
+    with upload_context.factory() as session:
+        document = session.scalar(select(Document).where(Document.client_id == upload_context.client_id))
+        assert document is not None
+        assert document.original_name == "private.pdf"
+        assert "/" not in document.original_name and "\\" not in document.original_name
+
+
+def test_request_logs_do_not_include_secret_password_or_api_key(upload_context: UploadContext, caplog) -> None:
+    secret = upload_context.settings.secret_key
+    password = "password-that-must-not-be-logged"
+    api_key = "api-key-that-must-not-be-logged"
+    upload_context.settings.anthropic_api_key = api_key
+    token = upload_context.csrf_token
+    with caplog.at_level("INFO"):
+        upload_context.client.post(
+            "/login", data={"username": "nobody@example.invalid", "password": password,
+                            "csrf_token": token},
+        )
+    assert secret not in caplog.text
+    assert password not in caplog.text
+    assert api_key not in caplog.text
+
+
 def test_corrupt_pdf_is_saved_queued_for_worker_failure_handling(upload_context: UploadContext) -> None:
     response = _upload(upload_context, b"%PDF-1.4\ncorrupt body")
     assert response.status_code == 200

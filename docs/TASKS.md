@@ -25,8 +25,8 @@
 - [x] T18 Dashboard with counts by status
 
 ## Day 4: Packaging, security, tests
-- [ ] T19 Client isolation helper + tests
-- [ ] T20 Upload checks, authenticated file serving, audit log coverage
+- [x] T19 Client isolation helper + tests
+- [x] T20 Upload checks, authenticated file serving, audit log coverage
 - [ ] T21 Dockerfile + compose + seed script (sample clients/invoices)
 - [ ] T22 Integration test: sample set -> every planted error flagged
 - [ ] T23 Accuracy script + `ACCURACY.md`

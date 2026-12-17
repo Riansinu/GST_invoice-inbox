@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Audit log · {{ client.name }}{% endblock %}{% block content %}
+<h1>{{ client.name }} audit log</h1>
+{% if entries %}<table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Entity</th><th>Field</th><th>Old value</th><th>New value</th></tr></thead><tbody>{% for entry in entries %}<tr><td>{{ entry.ts }}</td><td>{{ entry.user_id or 'System' }}</td><td>{{ entry.action }}</td><td>{{ entry.entity }} {{ entry.entity_id }}</td><td>{{ entry.field or '—' }}</td><td>{{ entry.old_value or '—' }}</td><td>{{ entry.new_value or '—' }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>No audit activity for this client yet.</p>{% endif %}{% endblock %}

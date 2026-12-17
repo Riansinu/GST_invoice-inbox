@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.auth.dependencies import current_user, get_db
+from app.db.audit import AuditLog
 from app.db.clients import Client, FinancialYear
 from app.db.documents import Document
 from app.db.enums import DocumentStatus, UserRole, WorkflowStatus
@@ -95,6 +96,19 @@ class ScopedData:
         if invoice is None:
             raise HTTPException(status_code=404, detail="Invoice not found.")
         return invoice
+
+    def audit_entries(self, client_id: int, *, limit: int = 100) -> list[AuditLog]:
+        """List audit rows only for a client the current user belongs to."""
+        self.client(client_id)
+        statement = (
+            select(AuditLog)
+            .join(Client, Client.id == AuditLog.client_id)
+            .join(UserClient, UserClient.client_id == Client.id)
+            .where(AuditLog.client_id == client_id, UserClient.user_id == self.user.id)
+            .order_by(AuditLog.ts.desc(), AuditLog.id.desc())
+            .limit(min(max(limit, 1), 500))
+        )
+        return list(self.session.scalars(statement))
 
     def inbox_documents(
         self,

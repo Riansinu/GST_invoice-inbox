@@ -4,6 +4,9 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 
+from sqlalchemy import select
+
+from app.db.audit import AuditLog
 from app.db.documents import Document
 from app.db.enums import InvoiceStatus
 from app.db.invoices import Invoice
@@ -45,3 +48,9 @@ def test_export_contains_approved_and_excludes_rejected(upload_context):
     assert response.status_code == 200
     assert response.content.startswith(b"\xef\xbb\xbf")
     assert b"Supplier 0" in response.content and b"Supplier 1" not in response.content
+    with upload_context.factory() as session:
+        exported = session.scalar(select(Invoice).where(Invoice.invoice_no == "INV-0"))
+        assert exported.status is InvoiceStatus.EXPORTED
+        assert session.scalar(select(AuditLog.id).where(
+            AuditLog.entity_id == str(exported.id), AuditLog.action == "status_change",
+            AuditLog.new_value == "exported")) is not None

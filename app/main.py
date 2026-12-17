@@ -17,6 +17,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 from starlette.templating import Jinja2Templates
 
+from app.audit.routes import router as audit_router
 from app.auth.middleware import csrf_and_security_headers
 from app.auth.passwords import dummy_password_hash
 from app.auth.routes import router as auth_router
@@ -31,6 +32,7 @@ from app.ingest.routes import router as ingest_router
 from app.ingest.watcher import FolderWatcher
 from app.review.routes import router as review_router
 from app.web.routes import router as web_router
+from app.web.upload_limit import UploadBodySizeLimitMiddleware
 
 request_id_context: ContextVar[str] = ContextVar("request_id", default="-")
 
@@ -115,10 +117,15 @@ def create_app(
     app.state.tesseract_status = tesseract_status
     app.state.worker = worker
     app.state.watcher = watcher
+    app.add_middleware(
+        UploadBodySizeLimitMiddleware,
+        max_bytes=runtime_settings.max_upload_mb * 1024 * 1024,
+    )
     web_dir = Path(__file__).resolve().parent / "web"
     app.state.templates = Jinja2Templates(directory=str(web_dir / "templates"))
     app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
     app.include_router(auth_router)
+    app.include_router(audit_router)
     app.include_router(web_router)
     app.include_router(ingest_router)
     app.include_router(inbox_router)
@@ -133,7 +140,7 @@ def create_app(
         if (
             request.method == "POST"
             and request.url.path.startswith("/clients/")
-            and request.url.path.endswith("/upload")
+            and "/upload" in request.url.path
         ):
             content_length = request.headers.get("content-length")
             if content_length and content_length.isdigit():

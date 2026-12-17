@@ -71,7 +71,7 @@ def transition_status(
     record.status = new_status
     if hasattr(record, "processing_started_at"):
         record.processing_started_at = values["processing_started_at"]
-    if new_status is WorkflowStatus.REJECTED:
+    if hasattr(record, "rejection_reason") and new_status is WorkflowStatus.REJECTED:
         record.rejection_reason = reason.strip()
         record.rejected_by = user_id
         record.rejected_at = values["rejected_at"]

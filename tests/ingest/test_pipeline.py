@@ -168,6 +168,11 @@ def test_extraction_failure_is_visible_retry_requeues_and_succeeds(
         data={"csrf_token": upload_context.csrf_token},
     )
     assert response.status_code == 303
+    with upload_context.factory() as session:
+        retry_audit = session.scalar(select(AuditLog).where(
+            AuditLog.entity_id == str(document_id), AuditLog.action == "status_change",
+            AuditLog.new_value == "queued"))
+        assert retry_audit is not None and retry_audit.old_value == "failed"
     monkeypatch.setattr(pipeline, "extract_document_text", lambda *args: _ocr_result())
     _run_queued(upload_context, document_id)
     with upload_context.factory() as session:
