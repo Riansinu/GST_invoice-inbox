@@ -17,7 +17,7 @@
 - [x] T12 Job queue + worker + status transitions
 
 ## Day 3: Review + exports
-- [ ] T13 Inbox, bulk upload, watched folder
+- [x] T13 Inbox, bulk upload, watched folder
 - [ ] T14 Review screen: viewer, editable fields, rule explanations, re-validate, approve
 - [ ] T15 CSV export
 - [ ] T16 Tally XML + XSD + validation test

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Bulk upload · {{ client.name }}{% endblock %}{% block content %}
+<h1>Bulk upload results</h1><ul>{% for item in outcomes %}<li><strong>{{ item.name }}</strong>: {{ item.status }} — {{ item.reason }}</li>{% endfor %}</ul>
+<p><a href="/clients/{{ client.id }}/inbox">Open inbox</a></p>{% endblock %}

@@ -1,0 +1,5 @@
+{% if documents %}<table><thead><tr><th>File</th><th>Status</th><th>Supplier</th><th>Invoice date</th><th>Uploaded</th></tr></thead><tbody>
+{% for doc in documents %}<tr><td><a href="/clients/{{ client.id }}/documents/{{ doc.id }}/review">{{ doc.original_name }}</a></td><td>{{ doc.status.value }}</td><td>{{ doc.invoice.supplier_name if doc.invoice else '—' }}</td><td>{{ doc.invoice.invoice_date if doc.invoice and doc.invoice.invoice_date else '—' }}</td><td>{{ doc.created_at }}</td></tr>{% endfor %}
+</tbody></table><p>Page {{ page }} of {{ pages }} · {{ total }} documents</p>
+<nav aria-label="Inbox pages">{% if page > 1 %}<a href="?{% for key, value in previous_query.items() %}{{ key }}={{ value|urlencode }}&{% endfor %}">Previous</a>{% endif %} {% if page < pages %}<a href="?{% for key, value in next_query.items() %}{{ key }}={{ value|urlencode }}&{% endfor %}">Next</a>{% endif %}</nav>
+{% else %}<p>Your inbox is empty. Upload invoices to get started.</p>{% endif %}

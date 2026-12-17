@@ -23,8 +23,10 @@ from app.auth.routes import router as auth_router
 from app.config import Settings, get_settings
 from app.db.session import make_engine, make_session_factory
 from app.extraction.ocr import check_tesseract
+from app.inbox.routes import router as inbox_router
 from app.ingest.pipeline import BackgroundWorker
 from app.ingest.routes import router as ingest_router
+from app.ingest.watcher import FolderWatcher
 from app.web.routes import router as web_router
 
 request_id_context: ContextVar[str] = ContextVar("request_id", default="-")
@@ -81,17 +83,25 @@ def create_app(
         engine = make_engine(runtime_settings.database_url)
         session_factory = make_session_factory(engine)
     worker = BackgroundWorker(session_factory, runtime_settings) if start_worker else None
+    watcher = FolderWatcher(
+        runtime_settings.watch_dir, session_factory,
+        runtime_settings.max_upload_mb * 1024 * 1024, runtime_settings.data_dir,
+    ) if start_worker else None
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         """Start/stop the background worker and dispose owned resources."""
         if worker is not None:
             worker.start()
+        if watcher is not None:
+            watcher.start()
         try:
             yield
         finally:
             if worker is not None:
                 worker.stop()
+            if watcher is not None:
+                watcher.stop()
             if engine is not None:
                 engine.dispose()
 
@@ -101,12 +111,14 @@ def create_app(
     app.state.session_factory = session_factory
     app.state.tesseract_status = tesseract_status
     app.state.worker = worker
+    app.state.watcher = watcher
     web_dir = Path(__file__).resolve().parent / "web"
     app.state.templates = Jinja2Templates(directory=str(web_dir / "templates"))
     app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
     app.include_router(auth_router)
     app.include_router(web_router)
     app.include_router(ingest_router)
+    app.include_router(inbox_router)
     app.middleware("http")(csrf_and_security_headers)
 
     @app.middleware("http")

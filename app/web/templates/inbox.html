@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Inbox · {{ client.name }}{% endblock %}
+{% block content %}
+<h1>{{ client.name }} inbox</h1>
+<form method="get" action="/clients/{{ client.id }}/inbox">
+  <label>Status <select name="status"><option value="">All</option>{% for value in ['queued','processing','needs_review','ready','failed','approved','rejected','exported'] %}<option value="{{ value }}" {% if filters.get('status') == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+  <label>Supplier <input name="supplier" value="{{ filters.get('supplier','') }}"></label>
+  <label>From <input type="date" name="date_from" value="{{ filters.get('date_from','') }}"></label>
+  <label>To <input type="date" name="date_to" value="{{ filters.get('date_to','') }}"></label>
+  <label>Rule code <input name="rule_code" value="{{ filters.get('rule_code','') }}"></label>
+  <label>Sort <select name="sort"><option>created_at</option><option>status</option><option>supplier</option><option>invoice_date</option></select></label>
+  <button>Filter</button>
+</form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<div id="inbox-table" hx-get="/clients/{{ client.id }}/inbox?{{ request.url.query }}" hx-trigger="every 5s" hx-swap="innerHTML">
+{% include "inbox_rows.html" %}
+</div>
+{% endblock %}

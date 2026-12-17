@@ -4,16 +4,17 @@
 <p><a href="/clients">All clients</a></p>
 <h1>{{ client.name }}</h1>
 <p>GSTIN {{ client.gstin }}</p>
+<p><a href="/clients/{{ client.id }}/inbox">Open invoice inbox</a> · <a href="/clients/{{ client.id }}/dashboard">Dashboard</a></p>
 {% if financial_years %}
-<form method="post" action="/clients/{{ client.id }}/upload" enctype="multipart/form-data">
+<form method="post" action="/clients/{{ client.id }}/upload/bulk" enctype="multipart/form-data">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <label for="fy_id">Financial year</label>
   <select id="fy_id" name="fy_id" required>
     {% for fy in financial_years %}<option value="{{ fy.id }}">{{ fy.label }}</option>{% endfor %}
   </select>
-  <label for="upload">Invoice file (PDF, JPEG, PNG, or TIFF)</label>
-  <input id="upload" name="upload" type="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" required>
-  <button type="submit">Upload invoice</button>
+  <label for="uploads">Invoice files (PDF, JPEG, PNG, or TIFF)</label>
+  <input id="uploads" name="uploads" type="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" multiple required>
+  <button type="submit">Upload invoices</button>
 </form>
 {% else %}
 <p>No financial years are configured for this client yet.</p>
