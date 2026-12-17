@@ -128,6 +128,37 @@ def test_zero_rate_is_stored_as_decimal_and_rendered(upload_context):
         assert isinstance(value, Decimal) and value == Decimal("0.000000")
 
 
+def test_review_table_shows_and_saves_hsn_quantity_and_unit(upload_context):
+    invoice_id, doc_id = _invoice(upload_context)
+    with upload_context.factory() as session:
+        session.add(LineItem(invoice_id=invoice_id, position=1, taxable_value=Decimal("100.00"),
+                             tax_rate=Decimal(18), qty=Decimal(2), unit="pcs",
+                             hsn="7318", description="Washer"))
+        session.commit()
+    page = upload_context.client.get(
+        f"/clients/{upload_context.client_id}/documents/{doc_id}/review"
+    )
+    assert page.status_code == 200
+    assert all(header in page.text for header in ("HSN", "Quantity", "Unit"))
+    response = upload_context.client.post(
+        f"/clients/{upload_context.client_id}/invoices/{invoice_id}/save",
+        data={"csrf_token": upload_context.csrf_token, "supplier_name": "Old supplier",
+              "invoice_no": "INV-1", "taxable_total": "100.00", "cgst": "9.00",
+              "sgst": "9.00", "igst": "0.00", "grand_total": "118.00", "line_count": "1",
+              "line_description_0": "Washer", "line_hsn_0": "7318", "line_quantity_0": "3",
+              "line_unit_0": "pcs", "line_taxable_0": "100.00", "line_rate_0": "18"},
+    )
+    assert response.status_code == 303
+    with upload_context.factory() as session:
+        line = session.scalar(select(LineItem).where(LineItem.invoice_id == invoice_id))
+        assert line is not None and line.position == 0
+        assert line.hsn == "7318" and line.qty == Decimal("3.000000") and line.unit == "pcs"
+        audit = list(session.scalars(select(AuditLog).where(
+            AuditLog.entity_id == str(line.id), AuditLog.action == "field_edit"
+        )))
+        assert {row.field for row in audit} >= {"qty", "position"}
+
+
 def _invoice_document_id(context, invoice_id):
     with context.factory() as session:
         return session.get(Invoice, invoice_id).document_id

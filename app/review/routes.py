@@ -104,27 +104,36 @@ async def save_review(client_id: int, invoice_id: int, request: Request,
         submitted_count = min(max(int(form.get("line_count", len(existing))), 0), 100)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="Invalid line item count.") from exc
-    by_position = {line.position: line for line in existing}
+    by_position = {index: line for index, line in enumerate(existing)}
     for position in range(submitted_count):
         description = str(form.get(f"line_description_{position}", "")).strip() or None
+        hsn = str(form.get(f"line_hsn_{position}", "")).strip() or None
+        unit = str(form.get(f"line_unit_{position}", "")).strip() or None
         taxable_raw = str(form.get(f"line_taxable_{position}", "")).strip()
         rate_raw = str(form.get(f"line_rate_{position}", "")).strip()
-        if not description and not taxable_raw and not rate_raw:
+        quantity_raw = str(form.get(f"line_quantity_{position}", "")).strip()
+        if not description and not hsn and not unit and not taxable_raw and not rate_raw and not quantity_raw:
             continue
         try:
             taxable = Decimal(taxable_raw) if taxable_raw else Decimal("0.00")
             rate = Decimal(rate_raw) if rate_raw else None
+            quantity = Decimal(quantity_raw) if quantity_raw else None
         except InvalidOperation as exc:
             raise HTTPException(status_code=400, detail=f"Invalid amount on line {position + 1}.") from exc
         line = by_position.pop(position, None)
         if line is None:
             line = LineItem(invoice_id=invoice.id, position=position, taxable_value=taxable,
-                            tax_rate=rate, description=description)
+                            tax_rate=rate, description=description, hsn=hsn, qty=quantity, unit=unit)
             session.add(line)
             write_audit(session, scoped.user.id, client_id, "line_item", f"{invoice.id}:{position}",
                         "line_add", new=description)
         else:
-            for field, value in (("description", description), ("taxable_value", taxable), ("tax_rate", rate)):
+            if line.position != position:
+                write_audit(session, scoped.user.id, client_id, "line_item", str(line.id), "field_edit",
+                            field="position", old=line.position, new=position)
+                line.position = position
+            for field, value in (("description", description), ("hsn", hsn), ("unit", unit),
+                                 ("qty", quantity), ("taxable_value", taxable), ("tax_rate", rate)):
                 old = getattr(line, field)
                 if old != value:
                     write_audit(session, scoped.user.id, client_id, "line_item", str(line.id), "field_edit",
