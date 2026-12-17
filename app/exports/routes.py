@@ -11,10 +11,19 @@ from sqlalchemy.orm import Session
 from app.auth.dependencies import get_db
 from app.clients.scoped import ScopedData, get_scoped_data
 from app.db.enums import InvoiceStatus, WorkflowStatus
+from app.exports.register import build_register, register_csv
 from app.exports.tally_xml import export_tally_xml
 from app.ingest.status import transition_status
 
 router = APIRouter()
+
+
+def _month_bounds(month: str) -> tuple[date, date]:
+    try:
+        start = date.fromisoformat(f"{month}-01")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Month must use YYYY-MM format.") from exc
+    return start, date(start.year, start.month, monthrange(start.year, start.month)[1])
 
 
 def _date_filter(month: str | None, fy_id: int | None, scoped: ScopedData, client_id: int) -> tuple[date | None, date | None]:
@@ -73,3 +82,23 @@ async def export_tally(client_id: int, request: Request,
     session.commit()
     return Response(content, media_type="application/xml",
                     headers={"Content-Disposition": "attachment; filename=purchase-vouchers.xml"})
+
+
+@router.get("/clients/{client_id}/register")
+async def monthly_register(client_id: int, request: Request,
+                           scoped: Annotated[ScopedData, Depends(get_scoped_data)],
+                           month: str = "") -> Response:
+    scoped.client(client_id)
+    if not month:
+        raise HTTPException(status_code=400, detail="Choose a month in YYYY-MM format.")
+    start, end = _month_bounds(month)
+    invoices = scoped.invoices(client_id, statuses={InvoiceStatus.APPROVED, InvoiceStatus.EXPORTED},
+                               month_start=start, month_end=end)
+    report = build_register(invoices)
+    if request.query_params.get("format") == "csv":
+        return Response(register_csv(report).encode("utf-8"), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f"attachment; filename=purchase-register-{month}.csv"})
+    return request.app.state.templates.TemplateResponse(request=request, name="register.html", context={
+        "request": request, "client": scoped.client(client_id), "month": month, "report": report,
+        "csrf_token": "",
+    })
