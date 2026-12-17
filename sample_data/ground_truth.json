@@ -23,7 +23,7 @@
       "duplicate_of": null,
       "file": "invoice-001.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -52,7 +52,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -83,7 +83,7 @@
       "duplicate_of": null,
       "file": "invoice-002.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "7333.59",
         "client": "BLUEPEAK",
         "date": "2026-06-27",
@@ -120,7 +120,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "7333.59",
         "client": "BLUEPEAK",
         "date": "2026-06-27",
@@ -159,7 +159,7 @@
       "duplicate_of": null,
       "file": "invoice-003.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "1519.24",
         "client": "CEDARWORKS",
         "date": "2026-08-08",
@@ -196,7 +196,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "1519.24",
         "client": "CEDARWORKS",
         "date": "2026-08-08",
@@ -235,7 +235,7 @@
       "duplicate_of": null,
       "file": "invoice-004.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "15777.68",
         "client": "NORTHSTAR",
         "date": "2026-08-17",
@@ -328,7 +328,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "15777.68",
         "client": "NORTHSTAR",
         "date": "2026-08-17",
@@ -423,7 +423,7 @@
       "duplicate_of": null,
       "file": "invoice-005.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "05AAACB1234C1ZL",
         "cgst": "2249.55",
         "client": "BLUEPEAK",
         "date": "2026-06-03",
@@ -476,7 +476,7 @@
       "source_type": "photo_jpeg",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "05AAACB1234C1ZL",
         "cgst": "2249.55",
         "client": "BLUEPEAK",
         "date": "2026-06-03",
@@ -531,7 +531,7 @@
       "duplicate_of": null,
       "file": "invoice-006.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "06AAACB1234C1ZJ",
         "cgst": "24417.21",
         "client": "CEDARWORKS",
         "date": "2026-10-03",
@@ -632,7 +632,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "06AAACB1234C1ZJ",
         "cgst": "24417.21",
         "client": "CEDARWORKS",
         "date": "2026-10-03",
@@ -735,7 +735,7 @@
       "duplicate_of": null,
       "file": "invoice-007.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "07AAACB1234C1ZH",
         "cgst": "10055.30",
         "client": "NORTHSTAR",
         "date": "2026-08-02",
@@ -788,7 +788,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "07AAACB1234C1ZH",
         "cgst": "10055.30",
         "client": "NORTHSTAR",
         "date": "2026-08-02",
@@ -843,7 +843,7 @@
       "duplicate_of": null,
       "file": "invoice-008.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "4325.12",
         "client": "BLUEPEAK",
         "date": "2026-04-15",
@@ -944,7 +944,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "4325.12",
         "client": "BLUEPEAK",
         "date": "2026-04-15",
@@ -1047,7 +1047,7 @@
       "duplicate_of": null,
       "file": "invoice-009.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "10595.22",
         "client": "CEDARWORKS",
         "date": "2026-04-03",
@@ -1132,7 +1132,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "10595.22",
         "client": "CEDARWORKS",
         "date": "2026-04-03",
@@ -1219,7 +1219,7 @@
       "duplicate_of": null,
       "file": "invoice-010.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "5650.22",
         "client": "NORTHSTAR",
         "date": "2026-08-08",
@@ -1304,7 +1304,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "5650.22",
         "client": "NORTHSTAR",
         "date": "2026-08-08",
@@ -1391,7 +1391,7 @@
       "duplicate_of": null,
       "file": "invoice-011.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "3704.22",
         "client": "BLUEPEAK",
         "date": "2026-09-22",
@@ -1444,7 +1444,7 @@
       "source_type": "photo_jpeg",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "3704.22",
         "client": "BLUEPEAK",
         "date": "2026-09-22",
@@ -1499,7 +1499,7 @@
       "duplicate_of": null,
       "file": "invoice-012.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "7205.59",
         "client": "CEDARWORKS",
         "date": "2026-11-06",
@@ -1584,7 +1584,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "7205.59",
         "client": "CEDARWORKS",
         "date": "2026-11-06",
@@ -1671,7 +1671,7 @@
       "duplicate_of": null,
       "file": "invoice-013.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "34682.32",
         "client": "NORTHSTAR",
         "date": "2026-07-08",
@@ -1772,7 +1772,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "34682.32",
         "client": "NORTHSTAR",
         "date": "2026-07-08",
@@ -1875,7 +1875,7 @@
       "duplicate_of": null,
       "file": "invoice-014.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "9688.63",
         "client": "BLUEPEAK",
         "date": "2026-07-29",
@@ -1960,7 +1960,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "9688.63",
         "client": "BLUEPEAK",
         "date": "2026-07-29",
@@ -2047,7 +2047,7 @@
       "duplicate_of": null,
       "file": "invoice-015.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "23265.39",
         "client": "CEDARWORKS",
         "date": "2026-10-17",
@@ -2124,7 +2124,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "23265.39",
         "client": "CEDARWORKS",
         "date": "2026-10-17",
@@ -2203,7 +2203,7 @@
       "duplicate_of": null,
       "file": "invoice-016.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "14306.37",
         "client": "NORTHSTAR",
         "date": "2026-09-30",
@@ -2264,7 +2264,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "14306.37",
         "client": "NORTHSTAR",
         "date": "2026-09-30",
@@ -2327,7 +2327,7 @@
       "duplicate_of": null,
       "file": "invoice-017.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "11709.55",
         "client": "BLUEPEAK",
         "date": "2026-04-16",
@@ -2380,7 +2380,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "11709.55",
         "client": "BLUEPEAK",
         "date": "2026-04-16",
@@ -2435,7 +2435,7 @@
       "duplicate_of": null,
       "file": "invoice-018.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "7850.99",
         "client": "CEDARWORKS",
         "date": "2026-08-03",
@@ -2464,7 +2464,7 @@
       "source_type": "photo_jpeg",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "7850.99",
         "client": "CEDARWORKS",
         "date": "2026-08-03",
@@ -2495,7 +2495,7 @@
       "duplicate_of": null,
       "file": "invoice-019.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "13454.10",
         "client": "NORTHSTAR",
         "date": "2026-09-07",
@@ -2588,7 +2588,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "13454.10",
         "client": "NORTHSTAR",
         "date": "2026-09-07",
@@ -2683,7 +2683,7 @@
       "duplicate_of": null,
       "file": "invoice-020.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "3638.48",
         "client": "BLUEPEAK",
         "date": "2026-06-01",
@@ -2728,7 +2728,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "3638.48",
         "client": "BLUEPEAK",
         "date": "2026-06-01",
@@ -2775,7 +2775,7 @@
       "duplicate_of": null,
       "file": "invoice-021.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "1628.09",
         "client": "CEDARWORKS",
         "date": "2026-06-19",
@@ -2812,7 +2812,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "1628.09",
         "client": "CEDARWORKS",
         "date": "2026-06-19",
@@ -2851,7 +2851,7 @@
       "duplicate_of": null,
       "file": "invoice-022.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "49260.88",
         "client": "NORTHSTAR",
         "date": "2026-04-27",
@@ -2968,7 +2968,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "49260.88",
         "client": "NORTHSTAR",
         "date": "2026-04-27",
@@ -3087,7 +3087,7 @@
       "duplicate_of": null,
       "file": "invoice-023.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "24243.02",
         "client": "BLUEPEAK",
         "date": "2026-11-12",
@@ -3188,7 +3188,7 @@
       "source_type": "photo_jpeg",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "24243.02",
         "client": "BLUEPEAK",
         "date": "2026-11-12",
@@ -3291,7 +3291,7 @@
       "duplicate_of": null,
       "file": "invoice-024.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "2357.84",
         "client": "CEDARWORKS",
         "date": "2026-05-20",
@@ -3344,7 +3344,7 @@
       "source_type": "photo_jpeg",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "2357.84",
         "client": "CEDARWORKS",
         "date": "2026-05-20",
@@ -3399,7 +3399,7 @@
       "duplicate_of": null,
       "file": "invoice-025.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "25AAACB1234C1ZJ",
         "cgst": "18257.62",
         "client": "NORTHSTAR",
         "date": "2026-04-14",
@@ -3492,7 +3492,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "25AAACB1234C1ZJ",
         "cgst": "18257.62",
         "client": "NORTHSTAR",
         "date": "2026-04-14",
@@ -3587,7 +3587,7 @@
       "duplicate_of": null,
       "file": "invoice-026.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "26AAACB1234C1ZH",
         "cgst": "10416.72",
         "client": "BLUEPEAK",
         "date": "2026-11-19",
@@ -3672,7 +3672,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "26AAACB1234C1ZH",
         "cgst": "10416.72",
         "client": "BLUEPEAK",
         "date": "2026-11-19",
@@ -3835,7 +3835,7 @@
       "duplicate_of": null,
       "file": "invoice-028.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "28AAACB1234C1ZD",
         "cgst": "17379.38",
         "client": "NORTHSTAR",
         "date": "2026-05-13",
@@ -3896,7 +3896,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "28AAACB1234C1ZD",
         "cgst": "17379.38",
         "client": "NORTHSTAR",
         "date": "2026-05-13",
@@ -3959,7 +3959,7 @@
       "duplicate_of": null,
       "file": "invoice-029.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "26828.08",
         "client": "BLUEPEAK",
         "date": "2026-10-13",
@@ -4068,7 +4068,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "26828.08",
         "client": "BLUEPEAK",
         "date": "2026-10-13",
@@ -4179,7 +4179,7 @@
       "duplicate_of": null,
       "file": "invoice-030.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "11967.05",
         "client": "CEDARWORKS",
         "date": "2026-09-07",
@@ -4264,7 +4264,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "11967.05",
         "client": "CEDARWORKS",
         "date": "2026-09-07",
@@ -4351,7 +4351,7 @@
       "duplicate_of": null,
       "file": "invoice-031.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "26062.44",
         "client": "NORTHSTAR",
         "date": "2026-07-26",
@@ -4444,7 +4444,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "26062.44",
         "client": "NORTHSTAR",
         "date": "2026-07-26",
@@ -4539,7 +4539,7 @@
       "duplicate_of": null,
       "file": "invoice-032.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "8620.03",
         "client": "BLUEPEAK",
         "date": "2026-09-28",
@@ -4616,7 +4616,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "8620.03",
         "client": "BLUEPEAK",
         "date": "2026-09-28",
@@ -4695,7 +4695,7 @@
       "duplicate_of": null,
       "file": "invoice-033.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "0.00",
         "client": "CEDARWORKS",
         "date": "2026-09-06",
@@ -4732,7 +4732,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "0.00",
         "client": "CEDARWORKS",
         "date": "2026-09-06",
@@ -4771,7 +4771,7 @@
       "duplicate_of": null,
       "file": "invoice-034.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "4179.33",
         "client": "NORTHSTAR",
         "date": "2026-07-23",
@@ -4816,7 +4816,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "4179.33",
         "client": "NORTHSTAR",
         "date": "2026-07-23",
@@ -4863,7 +4863,7 @@
       "duplicate_of": null,
       "file": "invoice-035.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "15614.43",
         "client": "BLUEPEAK",
         "date": "2026-08-23",
@@ -4972,7 +4972,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "15614.43",
         "client": "BLUEPEAK",
         "date": "2026-08-23",
@@ -5083,7 +5083,7 @@
       "duplicate_of": null,
       "file": "invoice-036.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "9619.17",
         "client": "CEDARWORKS",
         "date": "2026-11-20",
@@ -5184,7 +5184,7 @@
       "source_type": "photo_jpeg",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "9619.17",
         "client": "CEDARWORKS",
         "date": "2026-11-20",
@@ -5287,7 +5287,7 @@
       "duplicate_of": null,
       "file": "invoice-037.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "37AAACB1234C1ZE",
         "cgst": "4928.46",
         "client": "NORTHSTAR",
         "date": "2026-04-04",
@@ -5348,7 +5348,7 @@
       "source_type": "image_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "37AAACB1234C1ZE",
         "cgst": "4928.46",
         "client": "NORTHSTAR",
         "date": "2026-04-04",
@@ -5411,7 +5411,7 @@
       "duplicate_of": null,
       "file": "invoice-038.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "38AAACB1234C1ZC",
         "cgst": "0.00",
         "client": "BLUEPEAK",
         "date": "2026-04-12",
@@ -5440,7 +5440,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "38AAACB1234C1ZC",
         "cgst": "0.00",
         "client": "BLUEPEAK",
         "date": "2026-04-12",
@@ -5471,7 +5471,7 @@
       "duplicate_of": null,
       "file": "invoice-039.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "21647.63",
         "client": "CEDARWORKS",
         "date": "2026-05-31",
@@ -5564,7 +5564,7 @@
       "source_type": "text_pdf",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "21647.63",
         "client": "CEDARWORKS",
         "date": "2026-05-31",
@@ -5659,7 +5659,7 @@
       "duplicate_of": null,
       "file": "invoice-040.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "1543.14",
         "client": "NORTHSTAR",
         "date": "2026-04-13",
@@ -5728,7 +5728,7 @@
       "source_type": "photo_jpeg",
       "split": "dev",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "1543.14",
         "client": "NORTHSTAR",
         "date": "2026-04-13",
@@ -5799,7 +5799,7 @@
       "duplicate_of": null,
       "file": "invoice-041.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "19109.49",
         "client": "BLUEPEAK",
         "date": "2026-05-15",
@@ -5860,7 +5860,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "19109.49",
         "client": "BLUEPEAK",
         "date": "2026-05-15",
@@ -5923,7 +5923,7 @@
       "duplicate_of": null,
       "file": "invoice-042.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "34978.34",
         "client": "CEDARWORKS",
         "date": "2026-04-16",
@@ -6008,7 +6008,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "34978.34",
         "client": "CEDARWORKS",
         "date": "2026-04-16",
@@ -6095,7 +6095,7 @@
       "duplicate_of": null,
       "file": "invoice-043.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "05AAACB1234C1ZL",
         "cgst": "31130.52",
         "client": "NORTHSTAR",
         "date": "2026-07-16",
@@ -6212,7 +6212,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "05AAACB1234C1ZL",
         "cgst": "31130.52",
         "client": "NORTHSTAR",
         "date": "2026-07-16",
@@ -6331,7 +6331,7 @@
       "duplicate_of": null,
       "file": "invoice-044.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "06AAACB1234C1ZJ",
         "cgst": "2937.53",
         "client": "BLUEPEAK",
         "date": "2026-04-08",
@@ -6376,7 +6376,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "06AAACB1234C1ZJ",
         "cgst": "2937.53",
         "client": "BLUEPEAK",
         "date": "2026-04-08",
@@ -6423,7 +6423,7 @@
       "duplicate_of": null,
       "file": "invoice-045.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "07AAACB1234C1ZH",
         "cgst": "22484.32",
         "client": "CEDARWORKS",
         "date": "2026-04-24",
@@ -6540,7 +6540,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "07AAACB1234C1ZH",
         "cgst": "22484.32",
         "client": "CEDARWORKS",
         "date": "2026-04-24",
@@ -6659,7 +6659,7 @@
       "duplicate_of": null,
       "file": "invoice-046.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "9040.96",
         "client": "NORTHSTAR",
         "date": "2026-05-15",
@@ -6704,7 +6704,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "9040.96",
         "client": "NORTHSTAR",
         "date": "2026-05-15",
@@ -6751,7 +6751,7 @@
       "duplicate_of": null,
       "file": "invoice-047.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "858.02",
         "client": "BLUEPEAK",
         "date": "2026-11-22",
@@ -6788,7 +6788,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "858.02",
         "client": "BLUEPEAK",
         "date": "2026-11-22",
@@ -6827,7 +6827,7 @@
       "duplicate_of": null,
       "file": "invoice-048.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "3498.95",
         "client": "CEDARWORKS",
         "date": "2026-07-13",
@@ -6856,7 +6856,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "3498.95",
         "client": "CEDARWORKS",
         "date": "2026-07-13",
@@ -6887,7 +6887,7 @@
       "duplicate_of": null,
       "file": "invoice-049.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "34699.42",
         "client": "NORTHSTAR",
         "date": "2026-10-30",
@@ -7004,7 +7004,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "34699.42",
         "client": "NORTHSTAR",
         "date": "2026-10-30",
@@ -7123,7 +7123,7 @@
       "duplicate_of": null,
       "file": "invoice-050.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "3933.46",
         "client": "BLUEPEAK",
         "date": "2026-10-21",
@@ -7184,7 +7184,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "3933.46",
         "client": "BLUEPEAK",
         "date": "2026-10-21",
@@ -7247,7 +7247,7 @@
       "duplicate_of": null,
       "file": "invoice-051.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "24118.80",
         "client": "CEDARWORKS",
         "date": "2026-07-25",
@@ -7348,7 +7348,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "24118.80",
         "client": "CEDARWORKS",
         "date": "2026-07-25",
@@ -7451,7 +7451,7 @@
       "duplicate_of": null,
       "file": "invoice-052.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "16306.07",
         "client": "NORTHSTAR",
         "date": "2026-11-21",
@@ -7520,7 +7520,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "16306.07",
         "client": "NORTHSTAR",
         "date": "2026-11-21",
@@ -7591,7 +7591,7 @@
       "duplicate_of": null,
       "file": "invoice-053.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "2697.31",
         "client": "BLUEPEAK",
         "date": "2026-05-10",
@@ -7628,7 +7628,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "2697.31",
         "client": "BLUEPEAK",
         "date": "2026-05-10",
@@ -7667,7 +7667,7 @@
       "duplicate_of": null,
       "file": "invoice-054.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "9488.88",
         "client": "CEDARWORKS",
         "date": "2026-05-10",
@@ -7712,7 +7712,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "9488.88",
         "client": "CEDARWORKS",
         "date": "2026-05-10",
@@ -7759,7 +7759,7 @@
       "duplicate_of": null,
       "file": "invoice-055.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "22776.34",
         "client": "NORTHSTAR",
         "date": "2026-05-30",
@@ -7852,7 +7852,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "22776.34",
         "client": "NORTHSTAR",
         "date": "2026-05-30",
@@ -7947,7 +7947,7 @@
       "duplicate_of": null,
       "file": "invoice-056.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "17951.60",
         "client": "BLUEPEAK",
         "date": "2026-11-13",
@@ -8016,7 +8016,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "17951.60",
         "client": "BLUEPEAK",
         "date": "2026-11-13",
@@ -8087,7 +8087,7 @@
       "duplicate_of": null,
       "file": "invoice-057.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "13856.29",
         "client": "CEDARWORKS",
         "date": "2026-07-24",
@@ -8188,7 +8188,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "13856.29",
         "client": "CEDARWORKS",
         "date": "2026-07-24",
@@ -8291,7 +8291,7 @@
       "duplicate_of": null,
       "file": "invoice-058.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "8282.02",
         "client": "NORTHSTAR",
         "date": "2026-07-09",
@@ -8376,7 +8376,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "8282.02",
         "client": "NORTHSTAR",
         "date": "2026-07-09",
@@ -8463,7 +8463,7 @@
       "duplicate_of": null,
       "file": "invoice-059.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "42628.78",
         "client": "BLUEPEAK",
         "date": "2026-04-10",
@@ -8572,7 +8572,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "42628.78",
         "client": "BLUEPEAK",
         "date": "2026-04-10",
@@ -8683,7 +8683,7 @@
       "duplicate_of": null,
       "file": "invoice-060.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "15934.30",
         "client": "CEDARWORKS",
         "date": "2026-06-10",
@@ -8792,7 +8792,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "15934.30",
         "client": "CEDARWORKS",
         "date": "2026-06-10",
@@ -8903,7 +8903,7 @@
       "duplicate_of": null,
       "file": "invoice-061.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "6807.86",
         "client": "NORTHSTAR",
         "date": "2026-09-28",
@@ -8988,7 +8988,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "6807.86",
         "client": "NORTHSTAR",
         "date": "2026-09-28",
@@ -9075,7 +9075,7 @@
       "duplicate_of": null,
       "file": "invoice-062.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "17817.34",
         "client": "BLUEPEAK",
         "date": "2026-07-29",
@@ -9168,7 +9168,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "17817.34",
         "client": "BLUEPEAK",
         "date": "2026-07-29",
@@ -9263,7 +9263,7 @@
       "duplicate_of": null,
       "file": "invoice-063.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "25AAACB1234C1ZJ",
         "cgst": "4874.09",
         "client": "CEDARWORKS",
         "date": "2026-06-04",
@@ -9316,7 +9316,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "25AAACB1234C1ZJ",
         "cgst": "4874.09",
         "client": "CEDARWORKS",
         "date": "2026-06-04",
@@ -9371,7 +9371,7 @@
       "duplicate_of": null,
       "file": "invoice-064.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "26AAACB1234C1ZH",
         "cgst": "31993.89",
         "client": "NORTHSTAR",
         "date": "2026-11-29",
@@ -9480,7 +9480,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "26AAACB1234C1ZH",
         "cgst": "31993.89",
         "client": "NORTHSTAR",
         "date": "2026-11-29",
@@ -9715,7 +9715,7 @@
       "duplicate_of": null,
       "file": "invoice-066.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "28AAACB1234C1ZD",
         "cgst": "35727.85",
         "client": "CEDARWORKS",
         "date": "2026-05-26",
@@ -9816,7 +9816,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "28AAACB1234C1ZD",
         "cgst": "35727.85",
         "client": "CEDARWORKS",
         "date": "2026-05-26",
@@ -9919,7 +9919,7 @@
       "duplicate_of": null,
       "file": "invoice-067.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "11310.48",
         "client": "NORTHSTAR",
         "date": "2026-10-11",
@@ -9964,7 +9964,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "11310.48",
         "client": "NORTHSTAR",
         "date": "2026-10-11",
@@ -10011,7 +10011,7 @@
       "duplicate_of": null,
       "file": "invoice-068.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "25369.51",
         "client": "BLUEPEAK",
         "date": "2026-05-09",
@@ -10112,7 +10112,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "25369.51",
         "client": "BLUEPEAK",
         "date": "2026-05-09",
@@ -10215,7 +10215,7 @@
       "duplicate_of": null,
       "file": "invoice-069.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "22887.57",
         "client": "CEDARWORKS",
         "date": "2026-09-24",
@@ -10268,7 +10268,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "22887.57",
         "client": "CEDARWORKS",
         "date": "2026-09-24",
@@ -10323,7 +10323,7 @@
       "duplicate_of": null,
       "file": "invoice-070.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "14263.09",
         "client": "NORTHSTAR",
         "date": "2026-09-21",
@@ -10440,7 +10440,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "14263.09",
         "client": "NORTHSTAR",
         "date": "2026-09-21",
@@ -10559,7 +10559,7 @@
       "duplicate_of": null,
       "file": "invoice-071.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "14391.87",
         "client": "BLUEPEAK",
         "date": "2026-11-18",
@@ -10652,7 +10652,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "14391.87",
         "client": "BLUEPEAK",
         "date": "2026-11-18",
@@ -10747,7 +10747,7 @@
       "duplicate_of": null,
       "file": "invoice-072.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "22173.10",
         "client": "CEDARWORKS",
         "date": "2026-09-12",
@@ -10840,7 +10840,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "22173.10",
         "client": "CEDARWORKS",
         "date": "2026-09-12",
@@ -10935,7 +10935,7 @@
       "duplicate_of": null,
       "file": "invoice-073.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "14010.47",
         "client": "NORTHSTAR",
         "date": "2026-05-31",
@@ -11020,7 +11020,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "14010.47",
         "client": "NORTHSTAR",
         "date": "2026-05-31",
@@ -11107,7 +11107,7 @@
       "duplicate_of": null,
       "file": "invoice-074.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "24930.57",
         "client": "BLUEPEAK",
         "date": "2026-04-20",
@@ -11208,7 +11208,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "24930.57",
         "client": "BLUEPEAK",
         "date": "2026-04-20",
@@ -11311,7 +11311,7 @@
       "duplicate_of": null,
       "file": "invoice-075.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "37AAACB1234C1ZE",
         "cgst": "13301.63",
         "client": "CEDARWORKS",
         "date": "2026-04-09",
@@ -11372,7 +11372,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "37AAACB1234C1ZE",
         "cgst": "13301.63",
         "client": "CEDARWORKS",
         "date": "2026-04-09",
@@ -11435,7 +11435,7 @@
       "duplicate_of": null,
       "file": "invoice-076.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "38AAACB1234C1ZC",
         "cgst": "21137.66",
         "client": "NORTHSTAR",
         "date": "2026-07-28",
@@ -11544,7 +11544,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "38AAACB1234C1ZC",
         "cgst": "21137.66",
         "client": "NORTHSTAR",
         "date": "2026-07-28",
@@ -11655,7 +11655,7 @@
       "duplicate_of": null,
       "file": "invoice-077.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "12198.12",
         "client": "BLUEPEAK",
         "date": "2026-07-15",
@@ -11716,7 +11716,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "12198.12",
         "client": "BLUEPEAK",
         "date": "2026-07-15",
@@ -11779,7 +11779,7 @@
       "duplicate_of": null,
       "file": "invoice-078.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "3011.16",
         "client": "CEDARWORKS",
         "date": "2026-06-01",
@@ -11832,7 +11832,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "3011.16",
         "client": "CEDARWORKS",
         "date": "2026-06-01",
@@ -11887,7 +11887,7 @@
       "duplicate_of": null,
       "file": "invoice-079.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "13154.03",
         "client": "NORTHSTAR",
         "date": "2026-06-08",
@@ -11964,7 +11964,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "13154.03",
         "client": "NORTHSTAR",
         "date": "2026-06-08",
@@ -12043,7 +12043,7 @@
       "duplicate_of": null,
       "file": "invoice-080.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "14415.02",
         "client": "BLUEPEAK",
         "date": "2026-10-12",
@@ -12112,7 +12112,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "14415.02",
         "client": "BLUEPEAK",
         "date": "2026-10-12",
@@ -12183,7 +12183,7 @@
       "duplicate_of": null,
       "file": "invoice-081.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "05AAACB1234C1ZL",
         "cgst": "7244.43",
         "client": "CEDARWORKS",
         "date": "2026-06-05",
@@ -12268,7 +12268,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "05AAACB1234C1ZL",
         "cgst": "7244.43",
         "client": "CEDARWORKS",
         "date": "2026-06-05",
@@ -12355,7 +12355,7 @@
       "duplicate_of": null,
       "file": "invoice-082.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "06AAACB1234C1ZJ",
         "cgst": "8967.37",
         "client": "NORTHSTAR",
         "date": "2026-08-14",
@@ -12472,7 +12472,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "06AAACB1234C1ZJ",
         "cgst": "8967.37",
         "client": "NORTHSTAR",
         "date": "2026-08-14",
@@ -12591,7 +12591,7 @@
       "duplicate_of": null,
       "file": "invoice-083.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "07AAACB1234C1ZH",
         "cgst": "20423.73",
         "client": "BLUEPEAK",
         "date": "2026-11-17",
@@ -12708,7 +12708,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "07AAACB1234C1ZH",
         "cgst": "20423.73",
         "client": "BLUEPEAK",
         "date": "2026-11-17",
@@ -12827,7 +12827,7 @@
       "duplicate_of": null,
       "file": "invoice-084.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "4214.89",
         "client": "CEDARWORKS",
         "date": "2026-10-22",
@@ -12880,7 +12880,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "4214.89",
         "client": "CEDARWORKS",
         "date": "2026-10-22",
@@ -12935,7 +12935,7 @@
       "duplicate_of": null,
       "file": "invoice-085.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "11846.39",
         "client": "NORTHSTAR",
         "date": "2026-04-23",
@@ -12980,7 +12980,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "11846.39",
         "client": "NORTHSTAR",
         "date": "2026-04-23",
@@ -13027,7 +13027,7 @@
       "duplicate_of": null,
       "file": "invoice-086.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "9393.58",
         "client": "BLUEPEAK",
         "date": "2026-11-08",
@@ -13104,7 +13104,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "9393.58",
         "client": "BLUEPEAK",
         "date": "2026-11-08",
@@ -13183,7 +13183,7 @@
       "duplicate_of": null,
       "file": "invoice-087.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "29284.10",
         "client": "CEDARWORKS",
         "date": "2026-08-31",
@@ -13284,7 +13284,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "29284.10",
         "client": "CEDARWORKS",
         "date": "2026-08-31",
@@ -13387,7 +13387,7 @@
       "duplicate_of": null,
       "file": "invoice-088.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "35044.25",
         "client": "NORTHSTAR",
         "date": "2026-10-22",
@@ -13448,7 +13448,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "35044.25",
         "client": "NORTHSTAR",
         "date": "2026-10-22",
@@ -13511,7 +13511,7 @@
       "duplicate_of": null,
       "file": "invoice-089.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "0.00",
         "client": "BLUEPEAK",
         "date": "2026-08-18",
@@ -13540,7 +13540,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "0.00",
         "client": "BLUEPEAK",
         "date": "2026-08-18",
@@ -13571,7 +13571,7 @@
       "duplicate_of": null,
       "file": "invoice-090.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "1977.81",
         "client": "CEDARWORKS",
         "date": "2026-04-28",
@@ -13624,7 +13624,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "1977.81",
         "client": "CEDARWORKS",
         "date": "2026-04-28",
@@ -13679,7 +13679,7 @@
       "duplicate_of": null,
       "file": "invoice-091.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "17978.02",
         "client": "NORTHSTAR",
         "date": "2026-07-24",
@@ -13748,7 +13748,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "17978.02",
         "client": "NORTHSTAR",
         "date": "2026-07-24",
@@ -13819,7 +13819,7 @@
       "duplicate_of": null,
       "file": "invoice-092.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "24222.98",
         "client": "BLUEPEAK",
         "date": "2026-10-02",
@@ -13936,7 +13936,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "24222.98",
         "client": "BLUEPEAK",
         "date": "2026-10-02",
@@ -14055,7 +14055,7 @@
       "duplicate_of": null,
       "file": "invoice-093.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "18303.87",
         "client": "CEDARWORKS",
         "date": "2026-08-31",
@@ -14132,7 +14132,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "18303.87",
         "client": "CEDARWORKS",
         "date": "2026-08-31",
@@ -14211,7 +14211,7 @@
       "duplicate_of": null,
       "file": "invoice-094.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "1005.07",
         "client": "NORTHSTAR",
         "date": "2026-08-21",
@@ -14256,7 +14256,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "1005.07",
         "client": "NORTHSTAR",
         "date": "2026-08-21",
@@ -14303,7 +14303,7 @@
       "duplicate_of": null,
       "file": "invoice-095.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "27972.29",
         "client": "BLUEPEAK",
         "date": "2025-05-20",
@@ -14380,7 +14380,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "27972.29",
         "client": "BLUEPEAK",
         "date": "2025-05-20",
@@ -14459,7 +14459,7 @@
       "duplicate_of": null,
       "file": "invoice-096.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "2882.83",
         "client": "CEDARWORKS",
         "date": "2025-08-25",
@@ -14496,7 +14496,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "2882.83",
         "client": "CEDARWORKS",
         "date": "2025-08-25",
@@ -14535,7 +14535,7 @@
       "duplicate_of": null,
       "file": "invoice-097.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "1791.63",
         "client": "NORTHSTAR",
         "date": "2025-07-18",
@@ -14572,7 +14572,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "1791.63",
         "client": "NORTHSTAR",
         "date": "2025-07-18",
@@ -14611,7 +14611,7 @@
       "duplicate_of": null,
       "file": "invoice-098.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "9338.41",
         "client": "BLUEPEAK",
         "date": "2025-05-31",
@@ -14664,7 +14664,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "9338.41",
         "client": "BLUEPEAK",
         "date": "2025-05-31",
@@ -14719,7 +14719,7 @@
       "duplicate_of": null,
       "file": "invoice-099.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "8919.27",
         "client": "CEDARWORKS",
         "date": "2025-06-14",
@@ -14780,7 +14780,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "8919.27",
         "client": "CEDARWORKS",
         "date": "2025-06-14",
@@ -14843,7 +14843,7 @@
       "duplicate_of": null,
       "file": "invoice-100.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "8022.76",
         "client": "NORTHSTAR",
         "date": "2025-07-25",
@@ -14880,7 +14880,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "8022.76",
         "client": "NORTHSTAR",
         "date": "2025-07-25",
@@ -14919,7 +14919,7 @@
       "duplicate_of": null,
       "file": "invoice-101.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "25AAACB1234C1ZJ",
         "cgst": "24388.38",
         "client": "BLUEPEAK",
         "date": "2025-07-27",
@@ -15028,7 +15028,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "25AAACB1234C1ZJ",
         "cgst": "24388.38",
         "client": "BLUEPEAK",
         "date": "2025-07-27",
@@ -15139,7 +15139,7 @@
       "duplicate_of": null,
       "file": "invoice-102.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "26AAACB1234C1ZH",
         "cgst": "5008.41",
         "client": "CEDARWORKS",
         "date": "2025-06-18",
@@ -15256,7 +15256,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "26AAACB1234C1ZH",
         "cgst": "5008.41",
         "client": "CEDARWORKS",
         "date": "2025-06-18",
@@ -15467,7 +15467,7 @@
       "duplicate_of": null,
       "file": "invoice-104.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "28AAACB1234C1ZD",
         "cgst": "16246.67",
         "client": "BLUEPEAK",
         "date": "2025-06-03",
@@ -15560,7 +15560,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "28AAACB1234C1ZD",
         "cgst": "16246.67",
         "client": "BLUEPEAK",
         "date": "2025-06-03",
@@ -15655,7 +15655,7 @@
       "duplicate_of": null,
       "file": "invoice-105.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "18327.82",
         "client": "CEDARWORKS",
         "date": "2025-04-05",
@@ -15756,7 +15756,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "18327.82",
         "client": "CEDARWORKS",
         "date": "2025-04-05",
@@ -15859,7 +15859,7 @@
       "duplicate_of": null,
       "file": "invoice-106.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "0.00",
         "client": "NORTHSTAR",
         "date": "2025-09-03",
@@ -15888,7 +15888,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "0.00",
         "client": "NORTHSTAR",
         "date": "2025-09-03",
@@ -15919,7 +15919,7 @@
       "duplicate_of": null,
       "file": "invoice-107.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "19041.00",
         "client": "BLUEPEAK",
         "date": "2025-05-06",
@@ -16036,7 +16036,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "19041.00",
         "client": "BLUEPEAK",
         "date": "2025-05-06",
@@ -16155,7 +16155,7 @@
       "duplicate_of": null,
       "file": "invoice-108.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "946.69",
         "client": "CEDARWORKS",
         "date": "2025-07-08",
@@ -16200,7 +16200,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "946.69",
         "client": "CEDARWORKS",
         "date": "2025-07-08",
@@ -16247,7 +16247,7 @@
       "duplicate_of": null,
       "file": "invoice-109.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "12851.38",
         "client": "NORTHSTAR",
         "date": "2025-08-25",
@@ -16316,7 +16316,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "12851.38",
         "client": "NORTHSTAR",
         "date": "2025-08-25",
@@ -16387,7 +16387,7 @@
       "duplicate_of": null,
       "file": "invoice-110.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "15133.38",
         "client": "BLUEPEAK",
         "date": "2025-08-30",
@@ -16472,7 +16472,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "15133.38",
         "client": "BLUEPEAK",
         "date": "2025-08-30",
@@ -16559,7 +16559,7 @@
       "duplicate_of": null,
       "file": "invoice-111.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "14695.33",
         "client": "CEDARWORKS",
         "date": "2026-07-15",
@@ -16681,7 +16681,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "14695.33",
         "client": "CEDARWORKS",
         "date": "2026-07-15",
@@ -16800,7 +16800,7 @@
       "duplicate_of": null,
       "file": "invoice-112.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "11929.57",
         "client": "NORTHSTAR",
         "date": "2026-10-29",
@@ -16922,7 +16922,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "11929.57",
         "client": "NORTHSTAR",
         "date": "2026-10-29",
@@ -17041,7 +17041,7 @@
       "duplicate_of": null,
       "file": "invoice-113.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "37AAACB1234C1ZE",
         "cgst": "32814.81",
         "client": "BLUEPEAK",
         "date": "2026-05-14",
@@ -17147,7 +17147,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "37AAACB1234C1ZE",
         "cgst": "32814.81",
         "client": "BLUEPEAK",
         "date": "2026-05-14",
@@ -17250,7 +17250,7 @@
       "duplicate_of": null,
       "file": "invoice-114.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "38AAACB1234C1ZC",
         "cgst": "2411.25",
         "client": "CEDARWORKS",
         "date": "2026-08-31",
@@ -17308,7 +17308,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "38AAACB1234C1ZC",
         "cgst": "2411.25",
         "client": "CEDARWORKS",
         "date": "2026-08-31",
@@ -17363,7 +17363,7 @@
       "duplicate_of": null,
       "file": "invoice-115.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "7651.30",
         "client": "NORTHSTAR",
         "date": "2026-10-13",
@@ -17421,7 +17421,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "7651.30",
         "client": "NORTHSTAR",
         "date": "2026-10-13",
@@ -17476,7 +17476,7 @@
       "duplicate_of": null,
       "file": "invoice-116.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "0.00",
         "client": "BLUEPEAK",
         "date": "2026-05-15",
@@ -17566,7 +17566,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "02AAACB1234C1ZR",
         "cgst": "7751.68",
         "client": "BLUEPEAK",
         "date": "2026-05-15",
@@ -17653,7 +17653,7 @@
       "duplicate_of": null,
       "file": "invoice-117.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "0.00",
         "client": "CEDARWORKS",
         "date": "2026-05-11",
@@ -17775,7 +17775,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "03AAACB1234C1ZP",
         "cgst": "9489.79",
         "client": "CEDARWORKS",
         "date": "2026-05-11",
@@ -17894,7 +17894,7 @@
       "duplicate_of": null,
       "file": "invoice-118.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "0.00",
         "client": "NORTHSTAR",
         "date": "2026-05-13",
@@ -17976,7 +17976,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "04AAACB1234C1ZN",
         "cgst": "13669.21",
         "client": "NORTHSTAR",
         "date": "2026-05-13",
@@ -18055,7 +18055,7 @@
       "duplicate_of": null,
       "file": "invoice-119.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "10.00",
         "client": "BLUEPEAK",
         "date": "2026-09-28",
@@ -18089,7 +18089,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "05AAACB1234C1ZL",
         "cgst": "3925.28",
         "client": "BLUEPEAK",
         "date": "2026-09-28",
@@ -18120,7 +18120,7 @@
       "duplicate_of": null,
       "file": "invoice-120.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "10.00",
         "client": "CEDARWORKS",
         "date": "2026-05-11",
@@ -18154,7 +18154,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "06AAACB1234C1ZJ",
         "cgst": "276.21",
         "client": "CEDARWORKS",
         "date": "2026-05-11",
@@ -18185,7 +18185,7 @@
       "duplicate_of": null,
       "file": "invoice-121.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "10.00",
         "client": "NORTHSTAR",
         "date": "2026-07-14",
@@ -18307,7 +18307,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "07AAACB1234C1ZH",
         "cgst": "40128.33",
         "client": "NORTHSTAR",
         "date": "2026-07-14",
@@ -18426,7 +18426,7 @@
       "duplicate_of": null,
       "file": "invoice-122.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "22154.76",
         "client": "BLUEPEAK",
         "date": "2026-11-01",
@@ -18492,7 +18492,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "08AAACB1234C1ZF",
         "cgst": "22154.76",
         "client": "BLUEPEAK",
         "date": "2026-11-01",
@@ -18555,7 +18555,7 @@
       "duplicate_of": null,
       "file": "invoice-123.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "31646.73",
         "client": "CEDARWORKS",
         "date": "2026-07-11",
@@ -18677,7 +18677,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "09AAACB1234C1ZD",
         "cgst": "31646.73",
         "client": "CEDARWORKS",
         "date": "2026-07-11",
@@ -18796,7 +18796,7 @@
       "duplicate_of": null,
       "file": "invoice-124.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "33215.20",
         "client": "NORTHSTAR",
         "date": "2026-06-07",
@@ -18878,7 +18878,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "10AAACB1234C1ZU",
         "cgst": "33215.20",
         "client": "NORTHSTAR",
         "date": "2026-06-07",
@@ -18957,7 +18957,7 @@
       "duplicate_of": null,
       "file": "invoice-125.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "5277.69",
         "client": "BLUEPEAK",
         "date": "2026-10-04",
@@ -19039,7 +19039,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "11AAACB1234C1ZS",
         "cgst": "5277.69",
         "client": "BLUEPEAK",
         "date": "2026-10-04",
@@ -19118,7 +19118,7 @@
       "duplicate_of": null,
       "file": "invoice-126.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "4069.19",
         "client": "CEDARWORKS",
         "date": "2026-10-28",
@@ -19208,7 +19208,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "12AAACB1234C1ZQ",
         "cgst": "4069.19",
         "client": "CEDARWORKS",
         "date": "2026-10-28",
@@ -19295,7 +19295,7 @@
       "duplicate_of": null,
       "file": "invoice-127.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "31828.50",
         "client": "NORTHSTAR",
         "date": "2026-11-08",
@@ -19409,7 +19409,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "13AAACB1234C1ZO",
         "cgst": "31828.50",
         "client": "NORTHSTAR",
         "date": "2026-11-08",
@@ -19520,7 +19520,7 @@
       "duplicate_of": null,
       "file": "invoice-128.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "1314.64",
         "client": "BLUEPEAK",
         "date": "2026-09-22",
@@ -19570,7 +19570,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "14AAACB1234C1ZM",
         "cgst": "1314.64",
         "client": "BLUEPEAK",
         "date": "2026-09-22",
@@ -19617,7 +19617,7 @@
       "duplicate_of": null,
       "file": "invoice-129.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "6690.73",
         "client": "CEDARWORKS",
         "date": "2026-11-03",
@@ -19667,7 +19667,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "15AAACB1234C1ZK",
         "cgst": "6690.73",
         "client": "CEDARWORKS",
         "date": "2026-11-03",
@@ -19714,7 +19714,7 @@
       "duplicate_of": null,
       "file": "invoice-130.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "22882.10",
         "client": "NORTHSTAR",
         "date": "2026-10-19",
@@ -19788,7 +19788,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "16AAACB1234C1ZI",
         "cgst": "22882.10",
         "client": "NORTHSTAR",
         "date": "2026-10-19",
@@ -19859,7 +19859,7 @@
       "duplicate_of": null,
       "file": "invoice-131.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "13148.78",
         "client": "BLUEPEAK",
         "date": "2026-05-07",
@@ -19933,7 +19933,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "17AAACB1234C1ZG",
         "cgst": "13148.78",
         "client": "BLUEPEAK",
         "date": "2026-05-07",
@@ -20004,7 +20004,7 @@
       "duplicate_of": null,
       "file": "invoice-132.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "796.07",
         "client": "CEDARWORKS",
         "date": "2026-07-08",
@@ -20038,7 +20038,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "18AAACB1234C1ZE",
         "cgst": "796.07",
         "client": "CEDARWORKS",
         "date": "2026-07-08",
@@ -20069,7 +20069,7 @@
       "duplicate_of": null,
       "file": "invoice-133.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "0.00",
         "client": "NORTHSTAR",
         "date": "2026-11-30",
@@ -20103,7 +20103,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "19AAACB1234C1ZC",
         "cgst": "0.00",
         "client": "NORTHSTAR",
         "date": "2026-11-30",
@@ -20134,7 +20134,7 @@
       "duplicate_of": null,
       "file": "invoice-134.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "4871.35",
         "client": "BLUEPEAK",
         "date": "2026-06-19",
@@ -20184,7 +20184,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "20AAACB1234C1ZT",
         "cgst": "4871.35",
         "client": "BLUEPEAK",
         "date": "2026-06-19",
@@ -20231,7 +20231,7 @@
       "duplicate_of": null,
       "file": "invoice-135.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "3704.86",
         "client": "CEDARWORKS",
         "date": "2025-03-31",
@@ -20345,7 +20345,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "21AAACB1234C1ZR",
         "cgst": "3704.86",
         "client": "CEDARWORKS",
         "date": "2026-07-21",
@@ -20456,7 +20456,7 @@
       "duplicate_of": null,
       "file": "invoice-136.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "19896.73",
         "client": "NORTHSTAR",
         "date": "2025-03-31",
@@ -20554,7 +20554,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "22AAACB1234C1ZP",
         "cgst": "19896.73",
         "client": "NORTHSTAR",
         "date": "2026-09-17",
@@ -20649,7 +20649,7 @@
       "duplicate_of": null,
       "file": "invoice-137.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "30891.23",
         "client": "BLUEPEAK",
         "date": "2025-03-31",
@@ -20771,7 +20771,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "23AAACB1234C1ZN",
         "cgst": "30891.23",
         "client": "BLUEPEAK",
         "date": "2026-10-03",
@@ -20890,7 +20890,7 @@
       "duplicate_of": null,
       "file": "invoice-138.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "10498.68",
         "client": "CEDARWORKS",
         "date": "2025-03-31",
@@ -20996,7 +20996,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "24AAACB1234C1ZL",
         "cgst": "10498.68",
         "client": "CEDARWORKS",
         "date": "2026-05-17",
@@ -21099,7 +21099,7 @@
       "duplicate_of": "invoice-001.pdf",
       "file": "invoice-139.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21133,7 +21133,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21164,7 +21164,7 @@
       "duplicate_of": "invoice-001.pdf",
       "file": "invoice-140.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21198,7 +21198,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21229,7 +21229,7 @@
       "duplicate_of": "invoice-001.pdf",
       "file": "invoice-141.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21263,7 +21263,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21294,7 +21294,7 @@
       "duplicate_of": "invoice-001.pdf",
       "file": "invoice-142.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21328,7 +21328,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "01AAACB1234C1ZT",
         "cgst": "22.24",
         "client": "NORTHSTAR",
         "date": "2026-08-20",
@@ -21359,7 +21359,7 @@
       "duplicate_of": null,
       "file": "invoice-143.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "28146.84",
         "client": "NORTHSTAR",
         "date": "2026-04-12",
@@ -21473,7 +21473,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "29AAACB1234C1ZB",
         "cgst": "28146.84",
         "client": "BLUEPEAK",
         "date": "2026-04-12",
@@ -21584,7 +21584,7 @@
       "duplicate_of": null,
       "file": "invoice-144.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "25077.84",
         "client": "BLUEPEAK",
         "date": "2026-09-29",
@@ -21698,7 +21698,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "30AAACB1234C1ZS",
         "cgst": "25077.84",
         "client": "CEDARWORKS",
         "date": "2026-09-29",
@@ -21809,7 +21809,7 @@
       "duplicate_of": null,
       "file": "invoice-145.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "12428.29",
         "client": "CEDARWORKS",
         "date": "2026-10-19",
@@ -21923,7 +21923,7 @@
       "source_type": "image_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "31AAACB1234C1ZQ",
         "cgst": "12428.29",
         "client": "NORTHSTAR",
         "date": "2026-10-19",
@@ -22034,7 +22034,7 @@
       "duplicate_of": null,
       "file": "invoice-146.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "11890.09",
         "client": "NORTHSTAR",
         "date": "2026-05-18",
@@ -22132,7 +22132,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "32AAACB1234C1ZO",
         "cgst": "11890.09",
         "client": "BLUEPEAK",
         "date": "2026-05-18",
@@ -22227,7 +22227,7 @@
       "duplicate_of": null,
       "file": "invoice-147.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "13871.67",
         "client": "BLUEPEAK",
         "date": "2025-05-20",
@@ -22341,7 +22341,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "33AAACB1234C1ZM",
         "cgst": "13871.67",
         "client": "CEDARWORKS",
         "date": "2025-06-15",
@@ -22452,7 +22452,7 @@
       "duplicate_of": null,
       "file": "invoice-148.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "14806.04",
         "client": "CEDARWORKS",
         "date": "2025-08-25",
@@ -22534,7 +22534,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "34AAACB1234C1ZK",
         "cgst": "14806.04",
         "client": "NORTHSTAR",
         "date": "2025-04-05",
@@ -22613,7 +22613,7 @@
       "duplicate_of": null,
       "file": "invoice-149.jpg",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "4674.10",
         "client": "NORTHSTAR",
         "date": "2025-07-18",
@@ -22679,7 +22679,7 @@
       "source_type": "photo_jpeg",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "35AAACB1234C1ZI",
         "cgst": "4674.10",
         "client": "BLUEPEAK",
         "date": "2025-08-18",
@@ -22742,7 +22742,7 @@
       "duplicate_of": null,
       "file": "invoice-150.pdf",
       "invoice": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "12702.00",
         "client": "BLUEPEAK",
         "date": "2025-05-31",
@@ -22840,7 +22840,7 @@
       "source_type": "text_pdf",
       "split": "held_out",
       "true_fields": {
-        "buyer_gstin": "27AAACB1234C1ZF",
+        "buyer_gstin": "36AAACB1234C1ZG",
         "cgst": "12702.00",
         "client": "CEDARWORKS",
         "date": "2025-09-13",

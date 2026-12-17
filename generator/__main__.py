@@ -137,7 +137,7 @@ def _invoice(index: int, rng: random.Random) -> dict:
     grand = taxable + cgst + sgst + igst + round_off
     return {"invoice_no": f"SI-{2026 if fy == '2026-27' else 2025}-{index + 1:04d}",
             "date": invoice_date.isoformat(), "fy": fy, "client": client,
-            "supplier_gstin": supplier, "buyer_gstin": _gstin("27", "AAACB1234C"),
+            "supplier_gstin": supplier, "buyer_gstin": _gstin(state, "AAACB1234C"),
             "place_of_supply": state, "template": template, "line_items": items,
             "taxable_total": _money(taxable), "cgst": _money(cgst), "sgst": _money(sgst),
             "igst": _money(igst), "grand_total": _money(grand),
@@ -179,6 +179,7 @@ def generate(out: Path, seed: int = 42) -> dict:
         elif error_name == "tax_split_mismatch":
             if rule == "TAX_SPLIT_INTER":
                 data["place_of_supply"] = "29" if data["supplier_gstin"][:2] != "29" else "27"
+                data["buyer_gstin"] = _gstin(data["place_of_supply"], "AAACB1234C")
                 data["cgst"], data["sgst"], data["igst"] = "10.00", "10.00", "0.00"
             else:
                 data["cgst"], data["sgst"], data["igst"] = "0.00", "0.00", "20.00"
