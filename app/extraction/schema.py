@@ -54,7 +54,9 @@ class ExtractedLine(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
     description: str | None = None
+    hsn: str | None = None
     quantity: Decimal | None = None
+    unit: str | None = None
     unit_price: Decimal | None = None
     discount: Decimal | None = None
     taxable_value: Decimal | None = None

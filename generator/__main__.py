@@ -126,8 +126,10 @@ def _invoice(index: int, rng: random.Random) -> dict:
         line_taxable = (quantity * unit - discount).quantize(CENT)
         rate = rng.choice(rates)
         line_tax = _rounded_even_paise(line_taxable * rate / Decimal(100))
-        items.append({"quantity": str(quantity), "unit_price": _money(unit), "discount": _money(discount),
-                      "taxable_value": _money(line_taxable), "rate": str(rate), "tax": _money(line_tax)})
+        items.append({"description": f"Product {line + 1}", "hsn": f"847{(index * 13 + line) % 1000:03d}",
+                      "quantity": str(quantity), "unit": "pcs", "unit_price": _money(unit),
+                      "discount": _money(discount), "taxable_value": _money(line_taxable),
+                      "rate": str(rate), "tax": _money(line_tax)})
         taxable += line_taxable
         tax += line_tax
     cgst = (tax / 2).quantize(CENT)
@@ -137,6 +139,7 @@ def _invoice(index: int, rng: random.Random) -> dict:
     grand = taxable + cgst + sgst + igst + round_off
     return {"invoice_no": f"SI-{2026 if fy == '2026-27' else 2025}-{index + 1:04d}",
             "date": invoice_date.isoformat(), "fy": fy, "client": client,
+            "supplier_name": f"Supplier {SUPPLIER_PANS[index % len(SUPPLIER_PANS)]}",
             "supplier_gstin": supplier, "buyer_gstin": _gstin(state, "AAACB1234C"),
             "place_of_supply": state, "template": template, "line_items": items,
             "taxable_total": _money(taxable), "cgst": _money(cgst), "sgst": _money(sgst),
@@ -146,10 +149,13 @@ def _invoice(index: int, rng: random.Random) -> dict:
 
 def _lines(invoice: dict) -> list[str]:
     labels = LABELS[invoice["template"]]
-    values = [f"Supplier GSTIN: {invoice['supplier_gstin']}", f"{labels[1]}: {invoice['invoice_no']}",
+    values = [f"Supplier: {invoice['supplier_name']}", f"Supplier GSTIN: {invoice['supplier_gstin']}",
+              f"Buyer GSTIN: {invoice['buyer_gstin']}", f"{labels[1]}: {invoice['invoice_no']}",
               f"{labels[2]}: {invoice['date']}", f"Place of Supply: {invoice['place_of_supply']}"]
-    values += [f"Item {number} Qty {row['quantity']} Rate {row['rate']}% Taxable {row['taxable_value']}"
-               for number, row in enumerate(invoice["line_items"], 1)]
+    for number, row in enumerate(invoice["line_items"], 1):
+        values.append(f"Item {number} Description: {row['description']} HSN: {row['hsn']}")
+        values.append(f"Qty: {row['quantity']} Unit: {row['unit']} Unit Price: {row['unit_price']} "
+                      f"Discount: {row['discount']} Rate: {row['rate']}% Taxable: {row['taxable_value']}")
     values += [f"{labels[3]}: {invoice['taxable_total']}", f"CGST: {invoice['cgst']}",
                f"SGST: {invoice['sgst']}", f"IGST: {invoice['igst']}", f"Grand Total: {invoice['grand_total']}"]
     return values

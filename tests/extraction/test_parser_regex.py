@@ -40,6 +40,8 @@ def test_parser_handles_all_dev_invoice_templates_and_fields() -> None:
         result = parse_invoice_text(text)
         expected = entry["invoice"]
         assert result.invoice.supplier_gstin == expected["supplier_gstin"]
+        assert result.invoice.supplier_name == expected["supplier_name"]
+        assert result.invoice.buyer_gstin == expected["buyer_gstin"]
         assert result.invoice.invoice_no == expected["invoice_no"]
         assert result.invoice.invoice_date == date.fromisoformat(expected["date"])
         assert result.invoice.place_of_supply == expected["place_of_supply"]
@@ -59,9 +61,17 @@ def test_parser_handles_all_dev_invoice_templates_and_fields() -> None:
             "supplier_gstin", "invoice_no", "invoice_date", "place_of_supply",
             "line_items", "taxable_total", "cgst", "sgst", "igst", "grand_total",
         ))
-        assert result.fields_found["buyer_gstin"] is False
-        assert result.invoice.buyer_gstin is None
-        assert result.invoice.supplier_name is None
+        assert result.fields_found["buyer_gstin"] is True
+        assert result.fields_found["supplier_name"] is True
+        assert [line.description for line in result.invoice.line_items] == [
+            line["description"] for line in expected["line_items"]
+        ]
+        assert [line.hsn for line in result.invoice.line_items] == [
+            line["hsn"] for line in expected["line_items"]
+        ]
+        assert [line.unit for line in result.invoice.line_items] == [
+            line["unit"] for line in expected["line_items"]
+        ]
 
 
 @pytest.mark.parametrize(
@@ -133,7 +143,7 @@ def test_missing_values_remain_none_and_are_marked_not_found() -> None:
     parsed = parse_invoice_text("Invoice No: A-1")
     assert parsed.invoice.invoice_no == "A-1"
     assert parsed.fields_found["invoice_no"] is True
-    for name in ("supplier_gstin", "invoice_date", "buyer_gstin", "taxable_total", "grand_total"):
+    for name in ("supplier_gstin", "invoice_date", "buyer_gstin", "supplier_name", "taxable_total", "grand_total"):
         assert getattr(parsed.invoice, name) is None
         assert parsed.fields_found[name] is False
     assert parsed.invoice.line_items == []

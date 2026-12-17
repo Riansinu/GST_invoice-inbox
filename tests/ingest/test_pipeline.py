@@ -27,11 +27,14 @@ from app.main import create_app
 from tests.ingest.conftest import UploadContext
 
 _INVOICE_TEXT = """Tax Invoice
+Supplier: Acme Tools
 Supplier GSTIN: 27AAPFU0939F1ZV
+Buyer GSTIN: 27AAPFU0939F1ZV
 Invoice No: SI-2026-1234
 Invoice Date: 01/05/2026
 Place of Supply: 27
-Item 1 Qty 1 Rate 18% Taxable 100.00
+Item 1 Description: Steel washer HSN: 7318
+Qty: 1 Unit: pcs Unit Price: 100.00 Discount: 0.00 Rate: 18% Taxable: 100.00
 Taxable Value: 100.00
 CGST: 9.00
 SGST: 9.00
@@ -121,7 +124,12 @@ def test_pipeline_happy_path_persists_invoice_validates_and_audits(
         assert document is not None and document.status is DocumentStatus.READY
         assert invoice.status is InvoiceStatus.READY
         assert invoice.grand_total == 118
+        assert invoice.supplier_name == "Acme Tools"
+        assert invoice.buyer_gstin == "27AAPFU0939F1ZV"
         line = invoice.line_items[0]
+        assert line.description == "Steel washer"
+        assert line.hsn == "7318"
+        assert line.unit == "pcs"
         assert line.tax_source == "derived"
         assert line.cgst == line.sgst == 9
         assert "status_change" in actions

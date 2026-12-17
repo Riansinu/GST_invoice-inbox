@@ -9,7 +9,9 @@ from app.validation.gstin import normalize_gstin
 _NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?"
 _AMOUNT = rf"(?:₹|Rs\.?|INR\s*)?\s*({_NUMBER})"
 _LABELS: dict[str, tuple[str, ...]] = {
+    "supplier_name": (r"Supplier\s+Name", r"Supplier(?!\s+GSTIN)"),
     "supplier_gstin": (r"Supplier\s+GSTIN",),
+    "buyer_gstin": (r"Buyer\s+GSTIN",),
     "invoice_no": (r"Invoice\s+No\.?", r"Bill\s*#", r"Document\s+Ref"),
     "invoice_date": (r"Invoice\s+Date", r"Dated", r"Issue\s+Date"),
     "place_of_supply": (r"Place\s+of\s+Supply",),
@@ -63,11 +65,17 @@ def _parse_lines(text: str) -> list[ExtractedLine]:
         for head in ("cgst", "sgst", "igst", "cess"):
             match_tax = re.search(rf"(?i)\bLine\s+{head}\s*[:=]?\s*{_AMOUNT}", block)
             line_tax[head] = _amount(match_tax.group(0).split(":", 1)[-1]) if match_tax else None
-        description = re.search(r"(?im)^\s*Description\s*[:=]\s*(.+?)\s*$", block)
+        description = re.search(
+            r"(?i)\bDescription\s*[:=]\s*(.+?)(?=\s+HSN\b|[\r\n]|$)", block
+        )
+        hsn = re.search(r"(?i)\bHSN\s*[:=]\s*([A-Z0-9]+)", block)
+        unit = re.search(r"(?i)\bUnit\s*[:=]\s*([A-Z]+)", block)
         result.append(
             ExtractedLine(
                 description=description.group(1).strip() if description else None,
+                hsn=hsn.group(1).strip() if hsn else None,
                 quantity=Decimal(qty.group(1).replace(",", "")) if qty else None,
+                unit=unit.group(1).strip() if unit else None,
                 unit_price=_amount(unit_price.group(0).split(":", 1)[-1]) if unit_price else None,
                 discount=_amount(discount.group(0).split(":", 1)[-1]) if discount else None,
                 taxable_value=Decimal(taxable.group(1).replace(",", "")) if taxable else None,
@@ -85,7 +93,9 @@ def parse_invoice_text(text: str) -> ParsedInvoice:
     }
     supplier_gstin = normalize_gstin(raw["supplier_gstin"])
     invoice = ExtractedInvoice(
+        supplier_name=raw["supplier_name"] or None,
         supplier_gstin=supplier_gstin,
+        buyer_gstin=normalize_gstin(raw["buyer_gstin"]) if raw["buyer_gstin"] else None,
         invoice_no=raw["invoice_no"] or None,
         invoice_date=raw["invoice_date"],
         place_of_supply=raw["place_of_supply"] or None,
@@ -97,9 +107,9 @@ def parse_invoice_text(text: str) -> ParsedInvoice:
         grand_total=_amount(raw["grand_total"]),
     )
     found = {
-        "supplier_name": False,
+        "supplier_name": invoice.supplier_name is not None,
         "supplier_gstin": supplier_gstin is not None,
-        "buyer_gstin": False,
+        "buyer_gstin": invoice.buyer_gstin is not None,
         "invoice_no": invoice.invoice_no is not None,
         "invoice_date": invoice.invoice_date is not None,
         "place_of_supply": invoice.place_of_supply is not None,
