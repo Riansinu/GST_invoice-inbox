@@ -184,7 +184,9 @@ class ScopedData:
             statement = statement.where(Invoice.fy_id == fy_id)
         return list(self.session.scalars(statement.order_by(Invoice.invoice_date, Invoice.id)))
 
-    def status_counts(self, client_id: int) -> dict[WorkflowStatus, int]:
+    def status_counts(
+        self, client_id: int, *, month_start: date | None = None, month_end: date | None = None
+    ) -> dict[WorkflowStatus, int]:
         """Count each document status in one member client."""
         self.client(client_id)
         statement = (
@@ -192,8 +194,14 @@ class ScopedData:
             .join(Client, Client.id == Document.client_id)
             .join(UserClient, UserClient.client_id == Client.id)
             .where(UserClient.user_id == self.user.id, Document.client_id == client_id)
-            .group_by(Document.status)
         )
+        if month_start or month_end:
+            statement = statement.outerjoin(Invoice, Invoice.document_id == Document.id)
+        if month_start:
+            statement = statement.where(Invoice.invoice_date >= month_start)
+        if month_end:
+            statement = statement.where(Invoice.invoice_date <= month_end)
+        statement = statement.group_by(Document.status)
         values = {status: count for status, count in self.session.execute(statement)}
         return {status: int(values.get(status, 0)) for status in WorkflowStatus}
 
@@ -222,7 +230,10 @@ class ScopedData:
         ).limit(limit)
         return [(code, int(count)) for code, count in self.session.execute(statement)]
 
-    def recent_failures(self, client_id: int, *, limit: int = 10) -> list[Document]:
+    def recent_failures(
+        self, client_id: int, *, limit: int = 10, month_start: date | None = None,
+        month_end: date | None = None,
+    ) -> list[Document]:
         """List failed documents for one member client."""
         self.client(client_id)
         statement = (
@@ -237,6 +248,12 @@ class ScopedData:
             .order_by(Document.created_at.desc(), Document.id.desc())
             .limit(limit)
         )
+        if month_start or month_end:
+            statement = statement.outerjoin(Invoice, Invoice.document_id == Document.id)
+        if month_start:
+            statement = statement.where(Invoice.invoice_date >= month_start)
+        if month_end:
+            statement = statement.where(Invoice.invoice_date <= month_end)
         return list(self.session.scalars(statement))
 
     def watch_target(self, client_code: str) -> tuple[Client, FinancialYear] | None:
@@ -252,20 +269,29 @@ class ScopedData:
         )
         return (client, financial_year) if financial_year is not None else None
 
-    def admin_client_status_counts(self) -> list[tuple[Client, dict[WorkflowStatus, int]]]:
+    def admin_client_status_counts(
+        self, *, month_start: date | None = None, month_end: date | None = None
+    ) -> list[tuple[Client, dict[WorkflowStatus, int]]]:
         """Return status totals across clients only to an administrator."""
         if self.user.role is not UserRole.ADMIN:
             raise HTTPException(status_code=403, detail="Administrator access is required.")
         clients = list(self.session.scalars(select(Client).order_by(Client.name)))
-        return [(client, self.status_counts_for_system_client(client.id)) for client in clients]
+        return [(client, self.status_counts_for_system_client(
+            client.id, month_start=month_start, month_end=month_end
+        )) for client in clients]
 
-    def status_counts_for_system_client(self, client_id: int) -> dict[WorkflowStatus, int]:
+    def status_counts_for_system_client(
+        self, client_id: int, *, month_start: date | None = None, month_end: date | None = None
+    ) -> dict[WorkflowStatus, int]:
         """Count statuses for a single client inside an administrator-only report."""
-        values = dict(self.session.execute(
-            select(Document.status, func.count(Document.id))
-            .where(Document.client_id == client_id)
-            .group_by(Document.status)
-        ))
+        statement = select(Document.status, func.count(Document.id)).where(Document.client_id == client_id)
+        if month_start or month_end:
+            statement = statement.outerjoin(Invoice, Invoice.document_id == Document.id)
+        if month_start:
+            statement = statement.where(Invoice.invoice_date >= month_start)
+        if month_end:
+            statement = statement.where(Invoice.invoice_date <= month_end)
+        values = dict(self.session.execute(statement.group_by(Document.status)).all())
         return {status: int(values.get(status, 0)) for status in WorkflowStatus}
 
 

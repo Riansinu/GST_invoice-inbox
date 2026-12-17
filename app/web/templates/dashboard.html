@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Dashboard · {{ client.name }}{% endblock %}{% block content %}
+<h1>{{ client.name }} dashboard</h1>
+<form method="get"><label>Month <input type="month" name="month" value="{{ month }}"></label><button>Show month</button></form>
+<h2>Document counts{% if month %} · {{ month }}{% endif %}</h2>
+<table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody>{% for status, count in counts.items() %}<tr><th>{{ status.value }}</th><td>{{ count }}</td></tr>{% endfor %}</tbody></table>
+<h2>Top rule codes</h2>{% if rules %}<table><thead><tr><th>Rule</th><th>Count</th><th>Relative volume</th></tr></thead><tbody>{% for code, count in rules %}<tr><th>{{ code }}</th><td>{{ count }}</td><td><div aria-label="{{ count }} results" style="height:1em;width:{{ (count * 100 / bar_max)|int }}%;background:#64748b"></div></td></tr>{% endfor %}</tbody></table>{% else %}<p>No unresolved rule results for this period.</p>{% endif %}
+<h2>Recent failures</h2>{% if failures %}<table><thead><tr><th>File</th><th>Reason</th><th>Action</th></tr></thead><tbody>{% for doc in failures %}<tr><td>{{ doc.original_name }}</td><td>{{ doc.error or 'Processing failed.' }}</td><td><form method="post" action="/clients/{{ client.id }}/documents/{{ doc.id }}/retry"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>Retry</button></form></td></tr>{% endfor %}</tbody></table>{% else %}<p>No recent failures.</p>{% endif %}{% endblock %}

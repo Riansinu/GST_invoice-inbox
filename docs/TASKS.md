@@ -22,7 +22,7 @@
 - [x] T15 CSV export
 - [x] T16 Tally XML + XSD + validation test
 - [x] T17 Monthly register + totals test
-- [ ] T18 Dashboard with counts by status
+- [x] T18 Dashboard with counts by status
 
 ## Day 4: Packaging, security, tests
 - [ ] T19 Client isolation helper + tests

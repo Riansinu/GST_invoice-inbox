@@ -21,6 +21,7 @@ from app.auth.middleware import csrf_and_security_headers
 from app.auth.passwords import dummy_password_hash
 from app.auth.routes import router as auth_router
 from app.config import Settings, get_settings
+from app.dashboard.routes import router as dashboard_router
 from app.db.session import make_engine, make_session_factory
 from app.exports.routes import router as export_router
 from app.extraction.ocr import check_tesseract
@@ -123,6 +124,7 @@ def create_app(
     app.include_router(inbox_router)
     app.include_router(review_router)
     app.include_router(export_router)
+    app.include_router(dashboard_router)
     app.middleware("http")(csrf_and_security_headers)
 
     @app.middleware("http")
