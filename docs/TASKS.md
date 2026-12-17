@@ -27,7 +27,7 @@
 ## Day 4: Packaging, security, tests
 - [x] T19 Client isolation helper + tests
 - [x] T20 Upload checks, authenticated file serving, audit log coverage
-- [ ] T21 Dockerfile + compose + seed script (sample clients/invoices)
+- [x] T21 Dockerfile + compose + seed script (sample clients/invoices)
 - [ ] T22 Integration test: sample set -> every planted error flagged
 - [ ] T23 Accuracy script + `ACCURACY.md`
 - [ ] T24 Health endpoint + status page

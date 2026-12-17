@@ -1,0 +1,20 @@
+name: gst-invoice-inbox
+services:
+  app:
+    build: .
+    image: gst-invoice-inbox:latest
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: prod
+      SECRET_KEY: ""
+      DATABASE_URL: sqlite:////data/gst_inbox.db
+      DATA_DIR: /data
+      WATCH_DIR: /watch
+      SEED_SAMPLE_DATA: "true"
+    volumes:
+      - data:/data
+      - ./watch:/watch
+    restart: unless-stopped
+volumes:
+  data:
