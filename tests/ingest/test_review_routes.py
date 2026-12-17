@@ -7,7 +7,7 @@ from sqlalchemy import select
 from app.db.audit import AuditLog
 from app.db.documents import Document
 from app.db.enums import DocumentStatus, InvoiceStatus, ValidationSeverity
-from app.db.invoices import Invoice
+from app.db.invoices import Invoice, LineItem
 from app.db.validation import ValidationResult
 
 
@@ -109,3 +109,25 @@ def test_editing_approved_invoice_reopens_review(upload_context):
     with upload_context.factory() as session:
         assert session.get(Invoice, invoice_id).status is InvoiceStatus.NEEDS_REVIEW
         assert session.get(Document, doc_id).status is DocumentStatus.NEEDS_REVIEW
+
+
+def test_zero_rate_is_stored_as_decimal_and_rendered(upload_context):
+    invoice_id, _ = _invoice(upload_context)
+    with upload_context.factory() as session:
+        session.add(LineItem(invoice_id=invoice_id, position=0, taxable_value=Decimal("100.00"),
+                             tax_rate=Decimal(0), qty=Decimal(1), description="Zero rated item"))
+        session.commit()
+    response = upload_context.client.get(
+        f"/clients/{upload_context.client_id}/documents/{_invoice_document_id(upload_context, invoice_id)}/review"
+    )
+    assert response.status_code == 200
+    assert 'name="line_rate_0" value="0.000000"' in response.text
+    assert 'name="cgst" value="0.00"' not in response.text
+    with upload_context.factory() as session:
+        value = session.scalar(select(LineItem.tax_rate).where(LineItem.invoice_id == invoice_id))
+        assert isinstance(value, Decimal) and value == Decimal("0.000000")
+
+
+def _invoice_document_id(context, invoice_id):
+    with context.factory() as session:
+        return session.get(Invoice, invoice_id).document_id
