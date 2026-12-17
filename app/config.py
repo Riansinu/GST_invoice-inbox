@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     tally_sgst_ledger: str = "Input SGST"
     tally_igst_ledger: str = "Input IGST"
     tally_roundoff_ledger: str = "Round Off"
+    tally_party_ledger: str = "Sundry Creditors"
+    tally_cess_ledger: str = "Input Cess"
 
     @model_validator(mode="after")
     def require_secret_outside_development(self) -> "Settings":

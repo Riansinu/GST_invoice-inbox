@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.auth.dependencies import get_db
 from app.clients.scoped import ScopedData, get_scoped_data
 from app.db.enums import InvoiceStatus, WorkflowStatus
+from app.exports.tally_xml import export_tally_xml
 from app.ingest.status import transition_status
 
 router = APIRouter()
@@ -50,3 +51,25 @@ async def export_csv(client_id: int, request: Request,
                         headers={"Content-Disposition": "attachment; filename=purchase-invoices.zip"})
     return Response(invoice_csv(invoices).encode("utf-8"), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": "attachment; filename=purchase-invoices.csv"})
+
+
+@router.get("/clients/{client_id}/exports/tally.xml")
+async def export_tally(client_id: int, request: Request,
+                       scoped: Annotated[ScopedData, Depends(get_scoped_data)],
+                       session: Annotated[Session, Depends(get_db)], month: str | None = None,
+                       fy_id: int | None = None) -> Response:
+    start, end = _date_filter(month, fy_id, scoped, client_id)
+    invoices = scoped.invoices(client_id, statuses={InvoiceStatus.APPROVED, InvoiceStatus.EXPORTED},
+                               month_start=start, month_end=end)
+    try:
+        content = export_tally_xml(invoices, request.app.state.settings)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    for invoice in invoices:
+        if invoice.status is InvoiceStatus.APPROVED:
+            transition_status(session, invoice, InvoiceStatus.EXPORTED, user_id=scoped.user.id)
+            if invoice.document.status is not WorkflowStatus.EXPORTED:
+                transition_status(session, invoice.document, WorkflowStatus.EXPORTED, user_id=scoped.user.id)
+    session.commit()
+    return Response(content, media_type="application/xml",
+                    headers={"Content-Disposition": "attachment; filename=purchase-vouchers.xml"})

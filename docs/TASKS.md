@@ -20,7 +20,7 @@
 - [x] T13 Inbox, bulk upload, watched folder
 - [x] T14 Review screen: viewer, editable fields, rule explanations, re-validate, approve
 - [x] T15 CSV export
-- [ ] T16 Tally XML + XSD + validation test
+- [x] T16 Tally XML + XSD + validation test
 - [ ] T17 Monthly register + totals test
 - [ ] T18 Dashboard with counts by status
 
