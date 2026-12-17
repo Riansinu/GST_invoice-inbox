@@ -1,0 +1,111 @@
+"""Authenticated review route checks."""
+
+from decimal import Decimal
+
+from sqlalchemy import select
+
+from app.db.audit import AuditLog
+from app.db.documents import Document
+from app.db.enums import DocumentStatus, InvoiceStatus, ValidationSeverity
+from app.db.invoices import Invoice
+from app.db.validation import ValidationResult
+
+
+def _invoice(context):
+    with context.factory() as session:
+        doc = Document(client_id=context.client_id, fy_id=context.fy_id, original_name="invoice.pdf",
+                       stored_path="missing.pdf", sha256="c" * 64, mime="application/pdf", size=12,
+                       status=DocumentStatus.NEEDS_REVIEW)
+        session.add(doc)
+        session.flush()
+        invoice = Invoice(document_id=doc.id, client_id=context.client_id, fy_id=context.fy_id,
+                          supplier_name="Old supplier", invoice_no="INV-1", invoice_no_norm="INV1",
+                          taxable_total=Decimal("100.00"), cgst=Decimal("9.00"), sgst=Decimal("9.00"),
+                          igst=Decimal("0.00"), grand_total=Decimal("118.00"), status=InvoiceStatus.NEEDS_REVIEW)
+        session.add(invoice)
+        session.commit()
+        return invoice.id, doc.id
+
+
+def test_review_edit_writes_field_audit(upload_context):
+    invoice_id, doc_id = _invoice(upload_context)
+    response = upload_context.client.post(
+        f"/clients/{upload_context.client_id}/invoices/{invoice_id}/save",
+        data={"csrf_token": upload_context.csrf_token, "supplier_name": "New supplier",
+              "invoice_no": "INV-1", "taxable_total": "100.00", "cgst": "9.00",
+              "sgst": "9.00", "igst": "0.00", "grand_total": "118.00"},
+    )
+    assert response.status_code == 303
+    with upload_context.factory() as session:
+        audit = session.scalar(select(AuditLog).where(AuditLog.entity_id == str(invoice_id),
+                                                       AuditLog.action == "field_edit"))
+        assert audit is not None and audit.field == "supplier_name"
+    assert upload_context.client.get(f"/clients/{upload_context.client_id}/documents/{doc_id}/review").status_code == 200
+
+
+def test_review_cross_client_is_not_found(upload_context):
+    response = upload_context.client.get(
+        f"/clients/{upload_context.outsider_client_id}/documents/{upload_context.outsider_document_id}/review"
+    )
+    assert response.status_code == 404
+
+
+def test_reject_requires_reason(upload_context):
+    invoice_id, _ = _invoice(upload_context)
+    response = upload_context.client.post(
+        f"/clients/{upload_context.client_id}/invoices/{invoice_id}/reject",
+        data={"csrf_token": upload_context.csrf_token, "reason": " "},
+    )
+    assert response.status_code == 400
+
+
+def test_approval_is_blocked_by_unresolved_error(upload_context):
+    invoice_id, _ = _invoice(upload_context)
+    with upload_context.factory() as session:
+        session.add(ValidationResult(invoice_id=invoice_id, rule_code="TEST_ERROR",
+                                     severity=ValidationSeverity.ERROR, message="Fix this first."))
+        session.commit()
+    response = upload_context.client.post(
+        f"/clients/{upload_context.client_id}/invoices/{invoice_id}/approve",
+        data={"csrf_token": upload_context.csrf_token},
+    )
+    assert response.status_code == 409
+
+
+def test_approval_override_is_audited(upload_context):
+    invoice_id, doc_id = _invoice(upload_context)
+    with upload_context.factory() as session:
+        session.add(ValidationResult(invoice_id=invoice_id, rule_code="TEST_ERROR",
+                                     severity=ValidationSeverity.ERROR, message="Fix this first."))
+        session.commit()
+    response = upload_context.client.post(
+        f"/clients/{upload_context.client_id}/invoices/{invoice_id}/approve",
+        data={"csrf_token": upload_context.csrf_token, "override_reason": "Reviewed source document"},
+    )
+    assert response.status_code == 303
+    with upload_context.factory() as session:
+        assert session.scalar(select(AuditLog).where(
+            AuditLog.entity_id == str(invoice_id), AuditLog.action == "approval_override")) is not None
+        invoice = session.get(Invoice, invoice_id)
+        document = session.get(Document, doc_id)
+        assert invoice.status is InvoiceStatus.APPROVED and document.status is DocumentStatus.APPROVED
+
+
+def test_editing_approved_invoice_reopens_review(upload_context):
+    invoice_id, doc_id = _invoice(upload_context)
+    with upload_context.factory() as session:
+        invoice = session.get(Invoice, invoice_id)
+        document = session.get(Document, doc_id)
+        invoice.status = InvoiceStatus.APPROVED
+        document.status = DocumentStatus.APPROVED
+        session.commit()
+    response = upload_context.client.post(
+        f"/clients/{upload_context.client_id}/invoices/{invoice_id}/save",
+        data={"csrf_token": upload_context.csrf_token, "supplier_name": "Edited supplier",
+              "invoice_no": "INV-1", "taxable_total": "100.00", "cgst": "9.00",
+              "sgst": "9.00", "igst": "0.00", "grand_total": "118.00"},
+    )
+    assert response.status_code == 303
+    with upload_context.factory() as session:
+        assert session.get(Invoice, invoice_id).status is InvoiceStatus.NEEDS_REVIEW
+        assert session.get(Document, doc_id).status is DocumentStatus.NEEDS_REVIEW

@@ -27,6 +27,7 @@ from app.inbox.routes import router as inbox_router
 from app.ingest.pipeline import BackgroundWorker
 from app.ingest.routes import router as ingest_router
 from app.ingest.watcher import FolderWatcher
+from app.review.routes import router as review_router
 from app.web.routes import router as web_router
 
 request_id_context: ContextVar[str] = ContextVar("request_id", default="-")
@@ -119,6 +120,7 @@ def create_app(
     app.include_router(web_router)
     app.include_router(ingest_router)
     app.include_router(inbox_router)
+    app.include_router(review_router)
     app.middleware("http")(csrf_and_security_headers)
 
     @app.middleware("http")

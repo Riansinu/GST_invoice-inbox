@@ -1,0 +1,18 @@
+"use strict";
+document.addEventListener("DOMContentLoaded", () => {
+  const rows = document.getElementById("line-rows");
+  const count = document.getElementById("line-count");
+  if (!rows || !count) return;
+  document.getElementById("add-line")?.addEventListener("click", () => {
+    const index = Number(count.value);
+    const row = document.createElement("tr");
+    row.innerHTML = `<td><input name="line_description_${index}"></td><td><input name="line_taxable_${index}"></td><td><input name="line_rate_${index}"></td><td><button type="button" class="remove-line">Remove</button></td>`;
+    rows.append(row);
+    count.value = String(index + 1);
+  });
+  rows.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLElement && event.target.matches(".remove-line")) {
+      event.target.closest("tr")?.remove();
+    }
+  });
+});

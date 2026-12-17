@@ -18,7 +18,7 @@
 
 ## Day 3: Review + exports
 - [x] T13 Inbox, bulk upload, watched folder
-- [ ] T14 Review screen: viewer, editable fields, rule explanations, re-validate, approve
+- [x] T14 Review screen: viewer, editable fields, rule explanations, re-validate, approve
 - [ ] T15 CSV export
 - [ ] T16 Tally XML + XSD + validation test
 - [ ] T17 Monthly register + totals test
