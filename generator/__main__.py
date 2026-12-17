@@ -32,6 +32,7 @@ ERRORS = {
     **{index: ("soft_duplicate", "DUPLICATE_SOFT") for index in range(146, 150)},
 }
 CLIENTS = ["NORTHSTAR", "BLUEPEAK", "CEDARWORKS"]
+CLIENT_PANS = {"NORTHSTAR": "AAPFU0939F", "BLUEPEAK": "AABCT1332L", "CEDARWORKS": "AAACB1234C"}
 SUPPLIER_PANS = ["AAPFU0939F", "AABCT1332L", "AAACB1234C", "AABCU9603R", "AAACG2115R"]
 TEMPLATES = ["classic", "compact", "modern"]
 LABELS = {
@@ -108,8 +109,13 @@ def _invoice(index: int, rng: random.Random) -> dict:
     invoice_date = _date_for(index, rng)
     template = TEMPLATES[index % len(TEMPLATES)]
     state = STATE_PREFIXES[index % len(STATE_PREFIXES)]
-    supplier = _gstin(state, SUPPLIER_PANS[index % len(SUPPLIER_PANS)])
     client = CLIENTS[index % len(CLIENTS)]
+    buyer_state = "27"
+    if 115 <= index < 118:
+        state = buyer_state
+    elif 118 <= index < 121:
+        state = "29"
+    supplier = _gstin(state, SUPPLIER_PANS[index % len(SUPPLIER_PANS)])
     line_count = 1 + rng.randrange(12)
     rates = [Decimal(0), Decimal(5), Decimal(18), Decimal(40)]
     if fy == "2025-26" and invoice_date < date(2025, 9, 22):
@@ -132,16 +138,24 @@ def _invoice(index: int, rng: random.Random) -> dict:
                       "rate": str(rate), "tax": _money(line_tax)})
         taxable += line_taxable
         tax += line_tax
-    cgst = (tax / 2).quantize(CENT)
-    sgst = tax - cgst
-    igst = Decimal("0.00")
+    if tax == 0:
+        state = buyer_state
+        supplier = _gstin(state, SUPPLIER_PANS[index % len(SUPPLIER_PANS)])
+    if state == buyer_state:
+        cgst = (tax / 2).quantize(CENT)
+        sgst = tax - cgst
+        igst = Decimal("0.00")
+    else:
+        cgst = Decimal("0.00")
+        sgst = Decimal("0.00")
+        igst = tax
     round_off = Decimal("0.00")
     grand = taxable + cgst + sgst + igst + round_off
     return {"invoice_no": f"SI-{2026 if fy == '2026-27' else 2025}-{index + 1:04d}",
             "date": invoice_date.isoformat(), "fy": fy, "client": client,
             "supplier_name": f"Supplier {SUPPLIER_PANS[index % len(SUPPLIER_PANS)]}",
-            "supplier_gstin": supplier, "buyer_gstin": _gstin(state, "AAACB1234C"),
-            "place_of_supply": state, "template": template, "line_items": items,
+            "supplier_gstin": supplier, "buyer_gstin": _gstin(buyer_state, CLIENT_PANS[client]),
+            "place_of_supply": buyer_state, "template": template, "line_items": items,
             "taxable_total": _money(taxable), "cgst": _money(cgst), "sgst": _money(sgst),
             "igst": _money(igst), "grand_total": _money(grand),
             "round_off": _money(round_off)}
@@ -184,8 +198,7 @@ def generate(out: Path, seed: int = 42) -> dict:
             data["supplier_gstin"] = gstin[:-1] + ("0" if gstin[-1] != "0" else "1")
         elif error_name == "tax_split_mismatch":
             if rule == "TAX_SPLIT_INTER":
-                data["place_of_supply"] = "29" if data["supplier_gstin"][:2] != "29" else "27"
-                data["buyer_gstin"] = _gstin(data["place_of_supply"], "AAACB1234C")
+                data["place_of_supply"] = "27"
                 data["cgst"], data["sgst"], data["igst"] = "10.00", "10.00", "0.00"
             else:
                 data["cgst"], data["sgst"], data["igst"] = "0.00", "0.00", "20.00"

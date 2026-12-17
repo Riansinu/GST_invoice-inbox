@@ -71,7 +71,15 @@ def test_clean_arithmetic_and_planted_faults_are_present(tmp_path: Path) -> None
         assert subtotal == Decimal(invoice["taxable_total"])
         assert taxes == Decimal(invoice["cgst"]) + Decimal(invoice["sgst"]) + Decimal(invoice["igst"])
         assert subtotal + taxes == Decimal(invoice["grand_total"])
-        assert Decimal(invoice["cgst"]) == Decimal(invoice["sgst"])
+        supplier_state = invoice["supplier_gstin"][:2]
+        buyer_state = invoice["buyer_gstin"][:2]
+        assert buyer_state == invoice["place_of_supply"]
+        if supplier_state == buyer_state:
+            assert Decimal(invoice["cgst"]) == Decimal(invoice["sgst"])
+            assert Decimal(invoice["igst"]) == 0
+        else:
+            assert Decimal(invoice["cgst"]) == Decimal(invoice["sgst"]) == 0
+            assert Decimal(invoice["igst"]) > 0
 
     planted = Counter()
     entries = truth["entries"]
