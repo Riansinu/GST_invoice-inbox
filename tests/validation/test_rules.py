@@ -272,6 +272,17 @@ def test_date_out_of_fy_inclusive_boundary_and_outside(invoice_factory, validati
     ))
 
 
+def test_date_out_of_fy_message_names_invoice_date_and_fy_bounds(
+    invoice_factory, validation_context
+) -> None:
+    finding = check_date_out_of_fy(
+        invoice_factory(invoice_date=date(2025, 3, 31)), validation_context
+    )[0]
+    assert "2025-03-31" in finding.message
+    assert "2026-04-01" in finding.message
+    assert "2027-03-31" in finding.message
+
+
 def test_date_future_today_boundary_and_future_failure(invoice_factory, validation_context) -> None:
     assert check_date_future(invoice_factory(invoice_date=validation_context.today), validation_context) == []
     assert "DATE_FUTURE" in _codes(check_date_future(

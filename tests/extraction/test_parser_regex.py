@@ -163,3 +163,17 @@ def test_parser_normalizes_gstin_without_treating_bad_checksum_as_missing() -> N
     parsed = parse_invoice_text("Supplier GSTIN: 27 aapfu0939f1zv")
     assert parsed.invoice.supplier_gstin == "27AAPFU0939F1ZV"
     assert is_valid_gstin(parsed.invoice.supplier_gstin)
+
+
+def test_checksum_gated_ocr_repair_is_logged_and_marked(caplog) -> None:
+    caplog.set_level("INFO", logger="gst_inbox.extraction")
+    valid = "27AABCT1332L1ZE"
+    misread = "27AA8CT1332L1ZE"
+    parsed = parse_invoice_text(f"Supplier GSTIN: {misread}", is_ocr=True)
+    assert parsed.invoice.supplier_gstin == valid
+    assert parsed.ocr_corrected_fields == ["supplier_gstin"]
+    assert "GSTIN OCR correction accepted by checksum" in caplog.text
+
+    untrusted = parse_invoice_text(f"Supplier GSTIN: {misread}")
+    assert untrusted.invoice.supplier_gstin == misread
+    assert untrusted.ocr_corrected_fields == []

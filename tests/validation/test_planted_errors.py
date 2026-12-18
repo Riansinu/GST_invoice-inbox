@@ -84,7 +84,10 @@ def _message_has_specific_value(error_name: str, result, entry: dict) -> bool:
     if error_name == "unknown_state_code":
         return "00" in message
     if error_name == "date_outside_fy":
-        return invoice["date"] in message
+        fy_start = int(invoice["fy"][:4])
+        return all(value in message for value in (
+            invoice["date"], f"{fy_start}-04-01", f"{fy_start + 1}-03-31"
+        ))
     if error_name in {"exact_duplicate_file", "invoice_number_reissued", "soft_duplicate"}:
         return "earlier invoice #" in message
     return False

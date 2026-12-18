@@ -1,10 +1,11 @@
 """Deterministic regular-expression parser for generated and user invoice text."""
 
+import logging
 import re
 from decimal import Decimal
 
 from app.extraction.schema import ExtractedInvoice, ExtractedLine, ParsedInvoice
-from app.validation.gstin import normalize_gstin
+from app.validation.gstin import normalize_gstin, repair_ocr_gstin
 
 _NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?"
 _AMOUNT = rf"(?:₹|Rs\.?|INR\s*)?\s*({_NUMBER})"
@@ -21,10 +22,11 @@ _LABELS: dict[str, tuple[str, ...]] = {
     "igst": (r"IGST(?:\s+Total)?",),
     "grand_total": (r"Grand\s+Total",),
 }
-_LINE_START = re.compile(r"(?im)^\s*Item\s+(\d+)\b")
+_LINE_START = re.compile(r"(?im)^\s*I?tem\s+(\d+)\b")
 _TOTAL_START = re.compile(
     r"(?im)^\s*(?:Taxable\s+Value|Net\s+Amount|Assessable\s+Value|CGST|SGST|IGST|Grand\s+Total)\s*:"
 )
+logger = logging.getLogger("gst_inbox.extraction")
 
 
 def _capture(text: str, labels: tuple[str, ...]) -> str | None:
@@ -86,16 +88,28 @@ def _parse_lines(text: str) -> list[ExtractedLine]:
     return result
 
 
-def parse_invoice_text(text: str) -> ParsedInvoice:
+def parse_invoice_text(text: str, *, is_ocr: bool = False) -> ParsedInvoice:
     """Parse labeled invoice text, returning missing values as None and flags."""
     raw: dict[str, str | None] = {
         field: _capture(text, labels) for field, labels in _LABELS.items()
     }
+    corrected_fields: list[str] = []
     supplier_gstin = normalize_gstin(raw["supplier_gstin"])
+    buyer_gstin = normalize_gstin(raw["buyer_gstin"])
+    for field_name, value in (("supplier_gstin", supplier_gstin), ("buyer_gstin", buyer_gstin)):
+        repaired = repair_ocr_gstin(value) if is_ocr else None
+        if repaired is not None:
+            logger.info("GSTIN OCR correction accepted by checksum",
+                        extra={"field": field_name, "correction": "ocr_corrected"})
+            corrected_fields.append(field_name)
+            if field_name == "supplier_gstin":
+                supplier_gstin = repaired
+            else:
+                buyer_gstin = repaired
     invoice = ExtractedInvoice(
         supplier_name=raw["supplier_name"] or None,
         supplier_gstin=supplier_gstin,
-        buyer_gstin=normalize_gstin(raw["buyer_gstin"]) if raw["buyer_gstin"] else None,
+        buyer_gstin=buyer_gstin,
         invoice_no=raw["invoice_no"] or None,
         invoice_date=raw["invoice_date"],
         place_of_supply=raw["place_of_supply"] or None,
@@ -123,4 +137,5 @@ def parse_invoice_text(text: str) -> ParsedInvoice:
     for index, line in enumerate(invoice.line_items):
         for field_name in ExtractedLine.model_fields:
             found[f"line_items.{index}.{field_name}"] = getattr(line, field_name) is not None
-    return ParsedInvoice(invoice=invoice, fields_found=found)
+    return ParsedInvoice(invoice=invoice, fields_found=found,
+                         ocr_corrected_fields=corrected_fields)

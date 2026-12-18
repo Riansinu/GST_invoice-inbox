@@ -135,6 +135,29 @@ def test_pipeline_happy_path_persists_invoice_validates_and_audits(
         assert "status_change" in actions
 
 
+def test_pipeline_marks_unique_checksum_gated_ocr_gstin_repair(
+    upload_context: UploadContext, monkeypatch: pytest.MonkeyPatch, caplog
+) -> None:
+    from app.ingest import pipeline
+
+    document_id = _queue_document(upload_context)
+    misread = "27AA8CT1332L1ZE"
+    corrected_text = _INVOICE_TEXT.replace("Supplier GSTIN: 27AAPFU0939F1ZV",
+                                           f"Supplier GSTIN: {misread}")
+    monkeypatch.setattr(
+        pipeline, "extract_document_text",
+        lambda *args: OCRResult(corrected_text, 90.0, "tesseract",
+                                (OCRPage(1, corrected_text, "tesseract", 90.0, 1.0),)),
+    )
+    _run_queued(upload_context, document_id)
+    with upload_context.factory() as session:
+        document = session.get(Document, document_id)
+        invoice = session.scalar(select(Invoice).where(Invoice.document_id == document_id))
+        assert invoice is not None and invoice.supplier_gstin == "27AABCT1332L1ZE"
+        assert document is not None and document.extraction_method == "tesseract+ocr_corrected"
+        assert "GSTIN OCR correction accepted by checksum" in caplog.text
+
+
 def test_low_ocr_confidence_forces_needs_review(
     upload_context: UploadContext, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -147,6 +170,7 @@ def test_low_ocr_confidence_forces_needs_review(
         document = session.get(Document, document_id)
         invoice = session.scalar(select(Invoice).where(Invoice.document_id == document_id))
         assert document is not None and document.status is DocumentStatus.NEEDS_REVIEW
+        assert document.error and "below the 50.0 review threshold" in document.error
         assert invoice is not None and invoice.status is InvoiceStatus.NEEDS_REVIEW
 
 

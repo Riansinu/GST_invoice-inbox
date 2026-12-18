@@ -8,6 +8,7 @@ from app.validation.gstin import (
     extract_pan,
     is_valid_gstin,
     normalize_gstin,
+    repair_ocr_gstin,
 )
 from app.validation.states import STATE_CODES, state_code_for_name, state_name_for_code
 
@@ -70,6 +71,14 @@ def test_every_format_preserving_single_character_change_fails_checksum() -> Non
             for replacement in substitutions:
                 changed = gstin[:position] + replacement + gstin[position + 1 :]
                 assert not is_valid_gstin(changed), f"single-character change unexpectedly passed at {position}"
+
+
+def test_ocr_gstin_repair_requires_unique_body_confusion_and_unchanged_check_digit() -> None:
+    valid = "27AABCT1332L1ZE"
+    ocr_confusion = "27AA8CT1332L1ZE"
+    bad_check_digit = valid[:-1] + "F"
+    assert repair_ocr_gstin(ocr_confusion) == valid
+    assert repair_ocr_gstin(bad_check_digit) is None
 
 
 def test_normalization_pan_extraction_and_missing_input() -> None:

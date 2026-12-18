@@ -90,7 +90,9 @@ def _persist_parsed_invoice(
     extracted = extract_document_text(content, document.mime, settings)
     if not extracted.text.strip():
         raise RuntimeError(extracted.error or "No readable text was found in this document.")
-    parsed = parse_invoice_text(extracted.text).invoice
+    is_ocr = bool(extracted.method and ("tesseract" in extracted.method or "ocr" in extracted.method))
+    parsed_result = parse_invoice_text(extracted.text, is_ocr=is_ocr)
+    parsed = parsed_result.invoice
     invoice = Invoice(
         document_id=document.id,
         client_id=document.client_id,
@@ -150,6 +152,8 @@ def _persist_parsed_invoice(
         ))
     document.ocr_text = extracted.text
     document.extraction_method = extracted.method
+    if parsed_result.ocr_corrected_fields:
+        document.extraction_method = f"{extracted.method}+ocr_corrected"
     document.confidence = extracted.mean_word_confidence
     document.error = None
     session.flush()
@@ -160,6 +164,10 @@ def _persist_parsed_invoice(
         and invoice.status is InvoiceStatus.READY
     ):
         transition_status(session, invoice, InvoiceStatus.NEEDS_REVIEW)
+        document.error = (
+            f"OCR confidence {extracted.mean_word_confidence:.1f} is below the "
+            f"{settings.low_ocr_confidence:.1f} review threshold; check the extracted fields."
+        )
     final_status = DocumentStatus(invoice.status.value)
     transition_status(session, document, final_status)
     return invoice

@@ -2,8 +2,10 @@
 
 import logging
 import os
+import re
 import shutil
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from io import BytesIO
 
@@ -159,20 +161,49 @@ def _read_words(image: Image.Image, language: str, psm: int) -> tuple[str, tuple
         config=f"--oem 3 --psm {psm}",
         output_type=Output.DICT,
     )
-    words: list[str] = []
+    lines: OrderedDict[tuple[str, str, str, str], list[str]] = OrderedDict()
     confidences: list[float] = []
-    for word, confidence in zip(data["text"], data["conf"], strict=True):
+    for index, (word, confidence) in enumerate(zip(data["text"], data["conf"], strict=True)):
         token = str(word).strip()
         if not token:
             continue
-        words.append(token)
+        key = tuple(
+            str(data.get(field, [""] * len(data["text"]))[index])
+            for field in ("block_num", "par_num", "line_num", "page_num")
+        )
+        lines.setdefault(key, []).append(token)
         try:
             numeric_confidence = float(confidence)
         except (TypeError, ValueError):
             continue
         if numeric_confidence >= 0:
             confidences.append(numeric_confidence)
-    return " ".join(words), tuple(confidences)
+    return "\n".join(" ".join(tokens) for tokens in lines.values()), tuple(confidences)
+
+
+def _read_summary_total(image: Image.Image, language: str) -> str | None:
+    """Read the printed grand-total row from an unthresholded lower-page crop."""
+    top = int(image.height * 0.35)
+    crop = image.crop((0, top, image.width, image.height))
+    text, _ = _read_words(crop, language, 6)
+    pattern = re.compile(
+        r"(?i)\bGrand\s+Tot\w*\s*[:.]?\s*(?:₹|Rs\.?|INR)?\s*([+-]?\d[\d,]*(?:\.\d+)?)\b"
+    )
+    for line in reversed(text.splitlines()):
+        match = pattern.search(line)
+        if match:
+            return f"Grand Total: {match.group(1)}"
+    return None
+
+
+def _replace_grand_total(text: str, summary_total: str) -> str:
+    """Replace a full-page total token with the separately read summary-row token."""
+    lines = [
+        line for line in text.splitlines()
+        if not re.match(r"(?i)^\s*Grand\s+Tot\w*\b", line)
+    ]
+    lines.append(summary_total)
+    return "\n".join(lines)
 
 
 def _recognize_frame(image: Image.Image, language: str) -> tuple[str, tuple[float, ...]]:
@@ -258,7 +289,13 @@ def extract_document_text(content: bytes, mime: str, settings: Settings) -> OCRR
                         )
                         image = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
                         ocr_page = _ocr_page(image, page_index + 1, settings.ocr_lang)
-                        combined = "\n".join(value for value in (text_layer, ocr_page.text) if value)
+                        ocr_text = ocr_page.text
+                        if (ocr_page.mean_word_confidence is not None
+                                and ocr_page.mean_word_confidence < 80):
+                            summary_total = _read_summary_total(image, settings.ocr_lang)
+                            if summary_total:
+                                ocr_text = _replace_grand_total(ocr_text, summary_total)
+                        combined = "\n".join(value for value in (text_layer, ocr_text) if value)
                         result = OCRPage(
                             ocr_page.page_number,
                             combined,

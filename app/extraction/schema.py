@@ -120,3 +120,4 @@ class ParsedInvoice(BaseModel):
 
     invoice: ExtractedInvoice
     fields_found: dict[str, bool]
+    ocr_corrected_fields: list[str] = Field(default_factory=list)

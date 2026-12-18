@@ -1,5 +1,7 @@
 """OCR diagnostics, preprocessing, and optional Tesseract integration tests."""
 
+import json
+from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 
@@ -17,6 +19,7 @@ from app.extraction.ocr import (
     extract_document_text,
     preprocess_image,
 )
+from app.extraction.parser_regex import parse_invoice_text
 
 
 def _settings(tmp_path: Path, tesseract_cmd: str = "") -> Settings:
@@ -156,3 +159,17 @@ def test_unavailable_tesseract_is_returned_as_an_image_error(tmp_path: Path) -> 
     )
     assert result.error == f"Tesseract not found at {missing}; install it or set TESSERACT_CMD"
     assert result.pages[0].source == "ocr_unavailable"
+
+
+@pytest.mark.parametrize("filename", ["invoice-025.pdf", "invoice-034.pdf", "invoice-037.pdf"])
+def test_scanned_pdf_grand_total_uses_raw_summary_crop(filename: str, tmp_path: Path) -> None:
+    root = Path(__file__).resolve().parents[2]
+    status = check_tesseract(_settings(tmp_path).tesseract_cmd)
+    if not status.available:
+        pytest.skip(status.message)
+    ground_truth = json.loads((root / "sample_data" / "ground_truth.json").read_text(encoding="utf-8"))
+    entry = next(item for item in ground_truth["entries"] if item["file"] == filename)
+    path = root / "sample_data" / filename
+    result = extract_document_text(path.read_bytes(), "application/pdf", _settings(tmp_path))
+    parsed = parse_invoice_text(result.text)
+    assert parsed.invoice.grand_total == Decimal(entry["true_fields"]["grand_total"])

@@ -41,6 +41,7 @@ include = ["app*", "generator*", "scripts*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: full-size sample set integration test"]
 
 [tool.ruff]
 line-length = 100

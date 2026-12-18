@@ -107,3 +107,11 @@ Generated FY 2026-27 dates end no later than 30 Nov 2026; generated FY 2025-26 d
 ## D11 — Line-tax provenance and derivation
 
 Line items store `tax_source` as `printed` only when line-level tax heads are found in source text; otherwise they are `derived`. For derived taxes, compute taxable value × printed rate; round to paise with `ROUND_HALF_UP`. Intra-state CGST and SGST are each half of the unrounded tax, independently rounded to paise with `ROUND_HALF_UP`; inter-state tax is stored as IGST. The independent half rounding can differ by one paise from the unrounded combined amount. `TAX_SUM` compares printed line heads by head; if any line is derived, it compares total line GST to invoice GST with `LINE_AMOUNT_TOLERANCE × line count`, and labels that comparison as derived.
+
+## T22 — Integration test tiers and OCR repair gating
+
+The sample-set integration suite (`tests/integration/test_sample_set.py`) separates evaluation into two tiers:
+1. **Strict `text_pdf` tier**: Selectable-text PDFs must achieve 100% expected rule detection with specific messages and zero false-positive `ERROR` findings. Two `text_pdf` `DUPLICATE_SOFT` cases (`invoice-148.pdf` and `invoice-150.pdf`) are excluded from this strict assertion (and documented in `ACCURACY.md` as measurement limitations) because their prior originals (`invoice-096.pdf` and `invoice-098.pdf`) are `image_pdf` scans whose OCR misreads or fails on `DUPLICATE_SOFT` key fields.
+2. **Scanned `image_pdf` and `photo_jpeg` tier**: Enforces safety invariants rather than 100% extraction—no pipeline crashes, no misparsed invoice marked `ready`, and readable reasons for every `failed` or `needs_review` state—while measuring rule detection rates by source type and difficulty.
+
+GSTIN OCR repair (`repair_ocr_gstin`) is strictly checksum-gated: it only repairs a single OCR-confusable character in the first 14 characters when the printed 15th check digit validates uniquely, and every accepted repair is logged and recorded in `ocr_corrected_fields`.
