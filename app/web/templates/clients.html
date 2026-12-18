@@ -3,9 +3,9 @@
 {% block content %}
 <h1>Your clients</h1>
 {% if clients %}
-  <ul>
-  {% for client in clients %}<li><a href="/clients/{{ client.id }}">{{ client.name }}</a></li>{% endfor %}
-  </ul>
+  <section class="card"><ul class="client-list">
+  {% for client in clients %}<li><a href="/clients/{{ client.id }}">{{ client.name }}</a><span>GSTIN {{ client.gstin }}</span></li>{% endfor %}
+  </ul></section>
 {% else %}
   <p>No client workspaces are assigned to your account.</p>
 {% endif %}

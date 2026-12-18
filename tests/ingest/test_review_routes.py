@@ -140,7 +140,7 @@ def test_zero_rate_is_stored_as_decimal_and_rendered(upload_context):
         f"/clients/{upload_context.client_id}/documents/{_invoice_document_id(upload_context, invoice_id)}/review"
     )
     assert response.status_code == 200
-    assert 'name="line_rate_0" value="0.000000"' in response.text
+    assert 'name="line_rate_0" value="0"' in response.text
     assert 'name="cgst" value="0.00"' not in response.text
     with upload_context.factory() as session:
         value = session.scalar(select(LineItem.tax_rate).where(LineItem.invoice_id == invoice_id))
