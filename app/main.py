@@ -13,6 +13,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 from starlette.templating import Jinja2Templates
@@ -21,9 +22,11 @@ from app.audit.routes import router as audit_router
 from app.auth.middleware import csrf_and_security_headers
 from app.auth.passwords import dummy_password_hash
 from app.auth.routes import router as auth_router
+from app.auth.sessions import load_session_cookie
 from app.config import Settings, get_settings
 from app.dashboard.routes import router as dashboard_router
 from app.db.session import make_engine, make_session_factory
+from app.db.users import User
 from app.exports.routes import router as export_router
 from app.extraction.ocr import check_tesseract
 from app.inbox.routes import router as inbox_router
@@ -122,7 +125,20 @@ def create_app(
         max_bytes=runtime_settings.max_upload_mb * 1024 * 1024,
     )
     web_dir = Path(__file__).resolve().parent / "web"
-    app.state.templates = Jinja2Templates(directory=str(web_dir / "templates"))
+
+    def template_context(request: Request) -> dict[str, Any]:
+        payload = load_session_cookie(
+            request.cookies.get("gst_session"), runtime_settings
+        ) or {}
+        user = None
+        if payload.get("user_id") is not None:
+            with session_factory() as session:
+                user = session.get(User, payload["user_id"])
+        return {"user": user}
+
+    app.state.templates = Jinja2Templates(
+        directory=str(web_dir / "templates"), context_processors=[template_context]
+    )
     app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
     app.include_router(auth_router)
     app.include_router(audit_router)
@@ -180,22 +196,43 @@ def create_app(
 
     @app.get("/health")
     async def health() -> JSONResponse:
+        database_ok = False
+        try:
+            with app.state.session_factory() as session:
+                session.execute(text("SELECT 1"))
+            database_ok = True
+        except Exception:
+            logging.getLogger("gst_inbox.health").exception("database health check failed")
         status = app.state.tesseract_status
         worker_state = app.state.worker
+        worker_ok = bool(
+            worker_state is not None and worker_state.alive and worker_state.heartbeat_at is not None
+        )
+        extractor_config = {
+            "mode": runtime_settings.extractor,
+            "provider": runtime_settings.llm_provider if runtime_settings.extractor != "regex" else None,
+            "model_configured": bool(
+                runtime_settings.ollama_model if runtime_settings.llm_provider == "ollama"
+                else runtime_settings.anthropic_model
+            ) if runtime_settings.extractor != "regex" else False,
+        }
+        healthy = database_ok and worker_ok and status.available
         return JSONResponse({
-            "status": "ok",
+            "status": "ok" if healthy else "unhealthy",
+            "database": {"available": database_ok},
             "tesseract": {
                 "available": status.available,
                 "version": status.version,
                 "message": status.message,
             },
+            "extractor": extractor_config,
             "worker": {
-                "running": worker_state.alive if worker_state is not None else False,
+                "running": worker_ok,
                 "heartbeat_at": (
                     worker_state.heartbeat_at.isoformat()
                     if worker_state is not None and worker_state.heartbeat_at else None
                 ),
             },
-        })
+        }, status_code=200 if healthy else 503)
 
     return app

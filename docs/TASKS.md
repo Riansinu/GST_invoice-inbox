@@ -30,7 +30,7 @@
 - [x] T21 Dockerfile + compose + seed script (sample clients/invoices)
 - [ ] T22 Integration test: sample set -> every planted error flagged
 - [x] T23 Accuracy script + `ACCURACY.md`
-- [ ] T24 Health endpoint + status page
+- [x] T24 Health endpoint + status page
 
 ## Day 5: Polish + release
 - [ ] T25 Fix worst fields from accuracy report

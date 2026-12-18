@@ -5,9 +5,15 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
+from app.auth.dependencies import get_db, require_admin
 from app.auth.sessions import load_session_cookie
 from app.clients.scoped import ScopedData, get_scoped_data
+from app.db.documents import Document
+from app.db.enums import WorkflowStatus
+from app.db.users import User
 
 router = APIRouter()
 
@@ -51,3 +57,31 @@ async def admin_dashboard(request: Request,
     return request.app.state.templates.TemplateResponse(request=request, name="admin_dashboard.html", context={
         "request": request, "clients": clients, "month": month, "csrf_token": "",
     })
+
+
+@router.get("/admin/system", response_class=HTMLResponse, name="system_status")
+async def system_status(request: Request,
+                        user: Annotated[User, Depends(require_admin)],
+                        session: Annotated[Session, Depends(get_db)]) -> HTMLResponse:
+    """Show operational status to administrators without exposing secret values."""
+    grouped = dict(session.execute(
+        select(Document.status, func.count()).group_by(Document.status)
+    ).all())
+    counts = {status.value: int(grouped.get(status, 0)) for status in WorkflowStatus}
+    errors = list(session.scalars(select(Document).where(
+        Document.error.is_not(None)
+    ).order_by(Document.created_at.desc(), Document.id.desc()).limit(20)))
+    worker = request.app.state.worker
+    heartbeat = worker.heartbeat_at.isoformat() if worker and worker.heartbeat_at else "Not available"
+    csrf = load_session_cookie(
+        request.cookies.get("gst_session"), request.app.state.settings
+    ) or {}
+    return request.app.state.templates.TemplateResponse(
+        request=request, name="system_status.html",
+        context={"request": request, "user": user, "counts": counts,
+                 "queue_depth": counts["queued"] + counts["processing"],
+                 "errors": errors, "heartbeat": heartbeat,
+                 "worker_running": bool(worker and worker.alive),
+                 "version": getattr(__import__("app"), "__version__", "unknown"),
+                 "csrf_token": csrf.get("csrf_token", "")},
+    )

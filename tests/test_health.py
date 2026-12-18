@@ -15,8 +15,11 @@ from app.main import JsonFormatter, create_app
 def test_health_returns_ok() -> None:
     response = TestClient(create_app(start_worker=False)).get("/health")
 
-    assert response.status_code == 200
-    assert response.json()["status"] == "ok"
+    assert response.status_code == 503
+    assert response.json()["status"] == "unhealthy"
+    assert response.json()["database"]["available"] is True
+    assert response.json()["worker"]["running"] is False
+    assert response.json()["extractor"]["mode"] == "regex"
     assert set(response.json()["tesseract"]) == {"available", "version", "message"}
     if not response.json()["tesseract"]["available"]:
         assert "Tesseract not found at" in response.json()["tesseract"]["message"]
