@@ -34,7 +34,7 @@
 
 ## Day 5: Polish + release
 - [ ] T25 Fix worst fields from accuracy report
-- [ ] T26 UX pass: empty/error states, wording consistency
-- [ ] T27 README (install, configure, use, troubleshoot, uninstall) + CHANGELOG
+- [x] T26 UX pass: empty/error states, wording consistency
+- [x] T27 README (install, configure, use, troubleshoot, uninstall) + CHANGELOG
 - [ ] T28 `build_release.py` versioned zip; clean-machine install test from README only
-- [ ] T29 Demo video script (`docs/DEMO_SCRIPT.md`)
+- [x] T29 Demo video script (`docs/DEMO_SCRIPT.md`)
