@@ -1,5 +1,7 @@
 # GST Invoice Inbox
 
+> **Demo Video:** [Watch the walkthrough on Google Drive](https://drive.google.com/file/d/1SS8Pe6NAPJdnB3S15h-BX67lXBsN8lhq/view?usp=sharing)
+
 A multi-client GST purchase-invoice inbox for CA firms. Accounts staff upload PDFs, scans, and photos; the app extracts invoice fields, validates them against GST arithmetic and compliance rules, routes doubtful invoices to a human review queue, and exports approved invoices to CSV, Tally-compatible XML, and a monthly purchase register.
 
 ## Features
@@ -109,7 +111,7 @@ Open `http://127.0.0.1:8000` in your browser.
 2. **Upload** single or bulk invoices (PDF/JPEG/PNG/TIFF), or drop files into `watch/<client-code>/`.
 3. **Monitor** progress in the client **Inbox** (auto-refreshes every 5 seconds) or **Dashboard**.
 4. **Review** flagged (`needs_review`) or `ready` invoices side-by-side against the original file, edit any fields or line items, **Save and revalidate**, and **Approve** (with an override reason if errors remain) or **Reject** (with a required reason).
-5. **Export** approved invoices from the client workspace to CSV, Tally XML, or the monthly purchase register.
+5. **Export** approved invoices from the client **Dashboard** or **Inbox** using the **Exports** panel (choose the export month and click **CSV export**, **Tally XML export**, or **Monthly purchase register** — exports include approved invoices only).
 
 > **Note on Tally XML validation**: Tally does not publish an official XSD schema. This project validates generated Tally XML vouchers against a custom `app/exports/tally.xsd` using `lxml` to enforce the `ENVELOPE > HEADER > BODY > IMPORTDATA > REQUESTDATA > TALLYMESSAGE > VOUCHER` structure and balanced debit/credit ledger entries.
 

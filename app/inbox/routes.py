@@ -46,7 +46,9 @@ async def inbox(
             request=request, name="inbox.html",
             context={"request": request, "client": scoped.client(client_id), "documents": [],
                      "total": 0, "page": page, "pages": 1, "error": "Check the filter values and try again.",
-                     "filters": request.query_params}, status_code=400,
+                     "filters": request.query_params,
+                     "export_month": request.query_params.get("month") or date.today().strftime("%Y-%m")},
+            status_code=400,
         )
     client = scoped.client(client_id)
     documents, total = scoped.inbox_documents(
@@ -60,6 +62,7 @@ async def inbox(
     context = {"request": request, "client": client, "documents": documents, "total": total,
                "page": max(1, page), "pages": max(1, (total + 24) // 25), "error": None,
                "filters": request.query_params, "csrf_token": _csrf(request),
+               "export_month": request.query_params.get("month") or date.today().strftime("%Y-%m"),
                "previous_query": previous_query, "next_query": next_query}
     template = "inbox_rows.html" if request.headers.get("HX-Request") else "inbox.html"
     return request.app.state.templates.TemplateResponse(request=request, name=template, context=context)

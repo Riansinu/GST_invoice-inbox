@@ -38,3 +38,15 @@ def test_admin_overview_requires_admin_role(upload_context):
     allowed = upload_context.client.get("/admin/dashboard")
     assert allowed.status_code == 200
     assert "North Client" in allowed.text and "South Client" in allowed.text
+
+
+def test_dashboard_shows_client_scoped_export_navigation_and_month(upload_context):
+    response = upload_context.client.get(
+        f"/clients/{upload_context.client_id}/dashboard?month=2026-08"
+    )
+    assert response.status_code == 200
+    assert f"/clients/{upload_context.client_id}/exports/csv" in response.text
+    assert f"/clients/{upload_context.client_id}/exports/tally.xml" in response.text
+    assert f"/clients/{upload_context.client_id}/register" in response.text
+    assert 'name="month" value="2026-08"' in response.text
+    assert "approved invoices only" in response.text.lower()

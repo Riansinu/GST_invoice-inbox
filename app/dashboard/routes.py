@@ -43,7 +43,8 @@ async def client_dashboard(client_id: int, request: Request,
     maximum = max((count for _, count in rules), default=1)
     return request.app.state.templates.TemplateResponse(request=request, name="dashboard.html", context={
         "request": request, "client": client, "counts": counts, "rules": rules,
-        "failures": failures, "month": month, "bar_max": maximum,
+        "failures": failures, "month": month, "export_month": month or date.today().strftime("%Y-%m"),
+        "bar_max": maximum,
         "csrf_token": (load_session_cookie(request.cookies.get("gst_session"), request.app.state.settings) or {}).get("csrf_token", ""),
     })
 

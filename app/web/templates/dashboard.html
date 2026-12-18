@@ -30,6 +30,8 @@
     {% endif %}
   </form>
 
+  {% include "export_panel.html" %}
+
   <section aria-labelledby="counts-heading">
     <h2 id="counts-heading">Document counts{% if month %} · {{ month }}{% endif %}</h2>
     <div class="kpi-grid">

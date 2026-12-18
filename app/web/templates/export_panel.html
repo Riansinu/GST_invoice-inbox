@@ -1,0 +1,16 @@
+<section class="card section-gap" aria-labelledby="exports-heading">
+  <div style="margin-bottom: 0.85rem;">
+    <h2 id="exports-heading" style="margin-bottom: 0.2rem;">Exports</h2>
+    <p class="page-subtitle">Exports include <strong>approved invoices only</strong> for the selected month.</p>
+  </div>
+  <form method="get" action="/clients/{{ client.id }}/register" class="toolbar-form" style="margin-bottom: 0; border: 0; padding: 0; box-shadow: none;">
+    <label for="export-month">Export month
+      <input id="export-month" type="month" name="month" value="{{ export_month }}" required>
+    </label>
+    <div class="filter-actions" style="flex-wrap: wrap;">
+      <button type="submit" formaction="/clients/{{ client.id }}/exports/csv" class="btn-secondary">CSV export</button>
+      <button type="submit" formaction="/clients/{{ client.id }}/exports/tally.xml" class="btn-secondary">Tally XML export</button>
+      <button type="submit" formaction="/clients/{{ client.id }}/register">Monthly purchase register</button>
+    </div>
+  </form>
+</section>

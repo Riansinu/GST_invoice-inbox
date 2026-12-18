@@ -26,3 +26,15 @@ def test_bulk_upload_reports_each_file(upload_context):
     assert response.status_code == 200
     assert "Accepted" in response.text and "Rejected" in response.text
     assert "bad.txt" in response.text and "ok.pdf" in response.text
+
+
+def test_inbox_shows_client_scoped_export_navigation_and_month(upload_context):
+    response = upload_context.client.get(
+        f"/clients/{upload_context.client_id}/inbox?month=2026-08"
+    )
+    assert response.status_code == 200
+    assert f"/clients/{upload_context.client_id}/exports/csv" in response.text
+    assert f"/clients/{upload_context.client_id}/exports/tally.xml" in response.text
+    assert f"/clients/{upload_context.client_id}/register" in response.text
+    assert 'name="month" value="2026-08"' in response.text
+    assert "approved invoices only" in response.text.lower()
