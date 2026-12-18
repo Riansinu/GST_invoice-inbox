@@ -6,7 +6,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("add-line")?.addEventListener("click", () => {
     const index = Number(count.value);
     const row = document.createElement("tr");
-    row.innerHTML = `<td><input name="line_description_${index}"></td><td><input name="line_hsn_${index}"></td><td><input name="line_quantity_${index}"></td><td><input name="line_unit_${index}"></td><td><input name="line_taxable_${index}"></td><td><input name="line_rate_${index}"></td><td><button type="button" class="remove-line">Remove</button></td>`;
+    row.innerHTML =
+      `<td><input name="line_description_${index}"></td>` +
+      `<td><input class="mono" name="line_hsn_${index}"></td>` +
+      `<td><input class="num" name="line_quantity_${index}"></td>` +
+      `<td><input name="line_unit_${index}"></td>` +
+      `<td><input class="num" name="line_taxable_${index}"></td>` +
+      `<td><input class="num" name="line_rate_${index}"></td>` +
+      `<td><button type="button" class="remove-line btn-secondary btn-sm">Remove</button></td>`;
     rows.append(row);
     count.value = String(index + 1);
   });

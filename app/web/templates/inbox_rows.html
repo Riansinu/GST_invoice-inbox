@@ -1,5 +1,45 @@
-{% if documents %}<table><thead><tr><th>File</th><th>Status</th><th>Supplier</th><th>Invoice date</th><th>Uploaded</th></tr></thead><tbody>
-{% for doc in documents %}<tr><td><a href="/clients/{{ client.id }}/documents/{{ doc.id }}/review">{{ doc.original_name }}</a></td><td>{{ doc.status.value }}</td><td>{{ doc.invoice.supplier_name if doc.invoice else '—' }}</td><td>{{ doc.invoice.invoice_date if doc.invoice and doc.invoice.invoice_date else '—' }}</td><td>{{ doc.created_at }}</td></tr>{% endfor %}
-</tbody></table><p>Page {{ page }} of {{ pages }} · {{ total }} documents</p>
-<nav aria-label="Inbox pages">{% if page > 1 %}<a href="?{% for key, value in previous_query.items() %}{{ key }}={{ value|urlencode }}&{% endfor %}">Previous</a>{% endif %} {% if page < pages %}<a href="?{% for key, value in next_query.items() %}{{ key }}={{ value|urlencode }}&{% endfor %}">Next</a>{% endif %}</nav>
-{% else %}<p>Your inbox is empty. Upload invoices to get started.</p>{% endif %}
+{% if documents %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Status</th>
+          <th>Supplier</th>
+          <th>Invoice date</th>
+          <th>Uploaded</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for doc in documents %}
+          <tr>
+            <td><a href="/clients/{{ client.id }}/documents/{{ doc.id }}/review"><strong>{{ doc.original_name }}</strong></a></td>
+            <td><span class="badge badge--{{ doc.status.value }}">{{ doc.status.value }}</span></td>
+            <td>{{ doc.invoice.supplier_name if doc.invoice else '—' }}</td>
+            <td class="mono">{{ doc.invoice.invoice_date if doc.invoice and doc.invoice.invoice_date else '—' }}</td>
+            <td class="mono muted">{{ doc.created_at }}</td>
+            <td><a class="btn btn-secondary btn-sm" href="/clients/{{ client.id }}/documents/{{ doc.id }}/review">Review</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination-bar">
+    <span>Page {{ page }} of {{ pages }} · {{ total }} documents</span>
+    <nav class="pagination-links" aria-label="Inbox pages">
+      {% if page > 1 %}
+        <a class="btn btn-secondary btn-sm" href="?{% for key, value in previous_query.items() %}{{ key }}={{ value|urlencode }}&{% endfor %}">Previous</a>
+      {% endif %}
+      {% if page < pages %}
+        <a class="btn btn-secondary btn-sm" href="?{% for key, value in next_query.items() %}{{ key }}={{ value|urlencode }}&{% endfor %}">Next</a>
+      {% endif %}
+    </nav>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h2>No matching invoices</h2>
+    <p>Your inbox is empty. Upload invoices to get started.</p>
+    <a class="btn" href="/clients/{{ client.id }}">Upload invoices</a>
+  </div>
+{% endif %}

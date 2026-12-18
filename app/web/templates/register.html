@@ -1,8 +1,86 @@
-{% extends "base.html" %}{% block title %}Purchase register · {{ client.name }}{% endblock %}{% block content %}
-<h1>Monthly purchase register</h1><p>{{ client.name }} · {{ month }}</p>
-<p><a href="/clients/{{ client.id }}/register?month={{ month }}&amp;format=csv">Download CSV</a></p>
-{% if report.invoices %}<table><thead><tr><th>Supplier</th><th>Supplier GSTIN</th><th>Invoice</th><th>Date</th><th>Taxable</th><th>CGST</th><th>SGST</th><th>IGST</th><th>Cess</th><th>Grand total</th></tr></thead><tbody>
-{% for invoice in report.invoices %}<tr><td>{{ invoice.supplier_name or '—' }}</td><td>{{ invoice.supplier_gstin or '—' }}</td><td>{{ invoice.invoice_no or '—' }}</td><td>{{ invoice.invoice_date or '—' }}</td><td>{{ invoice.taxable_total or 0 }}</td><td>{{ invoice.cgst }}</td><td>{{ invoice.sgst }}</td><td>{{ invoice.igst }}</td><td>{{ invoice.cess }}</td><td>{{ invoice.grand_total or 0 }}</td></tr>{% endfor %}
-{% for gstin, totals in report.suppliers.items() %}<tr><th colspan="4">Supplier subtotal · {{ gstin }}</th><td>{{ totals.taxable }}</td><td>{{ totals.cgst }}</td><td>{{ totals.sgst }}</td><td>{{ totals.igst }}</td><td>{{ totals.cess }}</td><td>{{ totals.grand_total }}</td></tr>{% endfor %}
-</tbody><tfoot><tr><th colspan="4">Grand totals</th><th>{{ report.totals.taxable }}</th><th>{{ report.totals.cgst }}</th><th>{{ report.totals.sgst }}</th><th>{{ report.totals.igst }}</th><th>{{ report.totals.cess }}</th><th>{{ report.totals.grand_total }}</th></tr></tfoot></table>
-{% else %}<p>No approved invoices were found for {{ month }}.</p>{% endif %}{% endblock %}
+{% extends "base.html" %}
+{% block title %}Purchase register · {{ client.name }}{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/clients">All clients</a>
+        <span aria-hidden="true">/</span>
+        <a href="/clients/{{ client.id }}">{{ client.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span>Purchase register</span>
+      </nav>
+      <h1>Monthly purchase register</h1>
+      <p class="page-subtitle">{{ client.name }} · {{ month }}</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+      <a class="btn" href="/clients/{{ client.id }}/register?month={{ month }}&amp;format=csv">Download CSV</a>
+      <a class="btn btn-secondary" href="/clients/{{ client.id }}/dashboard">Dashboard</a>
+    </div>
+  </div>
+
+  {% if report.invoices %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Supplier</th>
+            <th>Supplier GSTIN</th>
+            <th>Invoice</th>
+            <th>Date</th>
+            <th class="num">Taxable</th>
+            <th class="num">CGST</th>
+            <th class="num">SGST</th>
+            <th class="num">IGST</th>
+            <th class="num">Cess</th>
+            <th class="num">Grand total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for invoice in report.invoices %}
+            <tr>
+              <td>{{ invoice.supplier_name or '—' }}</td>
+              <td class="mono">{{ invoice.supplier_gstin or '—' }}</td>
+              <td class="mono">{{ invoice.invoice_no or '—' }}</td>
+              <td class="mono">{{ invoice.invoice_date or '—' }}</td>
+              <td class="num">{{ invoice.taxable_total or 0 }}</td>
+              <td class="num">{{ invoice.cgst }}</td>
+              <td class="num">{{ invoice.sgst }}</td>
+              <td class="num">{{ invoice.igst }}</td>
+              <td class="num">{{ invoice.cess }}</td>
+              <td class="num"><strong>{{ invoice.grand_total or 0 }}</strong></td>
+            </tr>
+          {% endfor %}
+          {% for gstin, totals in report.suppliers.items() %}
+            <tr class="subtotal-row">
+              <th colspan="4">Supplier subtotal · <span class="mono">{{ gstin }}</span></th>
+              <td class="num">{{ totals.taxable }}</td>
+              <td class="num">{{ totals.cgst }}</td>
+              <td class="num">{{ totals.sgst }}</td>
+              <td class="num">{{ totals.igst }}</td>
+              <td class="num">{{ totals.cess }}</td>
+              <td class="num">{{ totals.grand_total }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="4">Grand totals</th>
+            <th class="num">{{ report.totals.taxable }}</th>
+            <th class="num">{{ report.totals.cgst }}</th>
+            <th class="num">{{ report.totals.sgst }}</th>
+            <th class="num">{{ report.totals.igst }}</th>
+            <th class="num">{{ report.totals.cess }}</th>
+            <th class="num">{{ report.totals.grand_total }}</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>No approved invoices</h2>
+      <p>No approved invoices were found for {{ month }}.</p>
+      <a class="btn btn-secondary" href="/clients/{{ client.id }}/inbox">Open inbox</a>
+    </div>
+  {% endif %}
+{% endblock %}

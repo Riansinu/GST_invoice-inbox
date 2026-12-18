@@ -1,7 +1,113 @@
-{% extends "base.html" %}{% block title %}Dashboard · {{ client.name }}{% endblock %}{% block content %}
-<h1>{{ client.name }} dashboard</h1>
-<form method="get"><label>Month <input type="month" name="month" value="{{ month }}"></label><button>Show month</button></form>
-<h2>Document counts{% if month %} · {{ month }}{% endif %}</h2>
-<table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody>{% for status, count in counts.items() %}<tr><th>{{ status.value }}</th><td>{{ count }}</td></tr>{% endfor %}</tbody></table>
-<h2>Top rule codes</h2>{% if rules %}<table><thead><tr><th>Rule</th><th>Count</th><th>Relative volume</th></tr></thead><tbody>{% for code, count in rules %}<tr><th>{{ code }}</th><td>{{ count }}</td><td><div aria-label="{{ count }} results" style="height:1em;width:{{ (count * 100 / bar_max)|int }}%;background:#64748b"></div></td></tr>{% endfor %}</tbody></table>{% else %}<p>No unresolved rule results for this period.</p>{% endif %}
-<h2>Recent failures</h2>{% if failures %}<table><thead><tr><th>File</th><th>Reason</th><th>Action</th></tr></thead><tbody>{% for doc in failures %}<tr><td>{{ doc.original_name }}</td><td>{{ doc.error or 'Processing failed.' }}</td><td><form method="post" action="/clients/{{ client.id }}/documents/{{ doc.id }}/retry"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button>Retry</button></form></td></tr>{% endfor %}</tbody></table>{% else %}<p>No recent failures.</p>{% endif %}{% endblock %}
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ client.name }}{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/clients">All clients</a>
+        <span aria-hidden="true">/</span>
+        <a href="/clients/{{ client.id }}">{{ client.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span>Dashboard</span>
+      </nav>
+      <h1>{{ client.name }} dashboard</h1>
+      <p class="page-subtitle">Document counts{% if month %} · {{ month }}{% else %} across all periods{% endif %}</p>
+    </div>
+    <nav class="subnav" aria-label="Client workspace">
+      <a href="/clients/{{ client.id }}">Upload</a>
+      <a href="/clients/{{ client.id }}/inbox">Inbox</a>
+      <a href="/clients/{{ client.id }}/dashboard" aria-current="page">Dashboard</a>
+    </nav>
+  </div>
+
+  <form method="get" class="toolbar-form">
+    <label>Month
+      <input type="month" name="month" value="{{ month }}">
+    </label>
+    <button type="submit">Show month</button>
+    {% if month %}
+      <a class="btn btn-secondary" href="/clients/{{ client.id }}/dashboard">All months</a>
+    {% endif %}
+  </form>
+
+  <section aria-labelledby="counts-heading">
+    <h2 id="counts-heading">Document counts{% if month %} · {{ month }}{% endif %}</h2>
+    <div class="kpi-grid">
+      {% for status, count in counts.items() %}
+        <a class="kpi-card" href="/clients/{{ client.id }}/inbox?status={{ status.value }}">
+          <span class="kpi-label">{{ status.value }}</span>
+          <span class="kpi-value">{{ count }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section-gap" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">Top rule codes</h2>
+    {% if rules %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th class="num">Count</th>
+              <th>Relative volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for code, count in rules %}
+              <tr>
+                <th class="mono">{{ code }}</th>
+                <td class="num">{{ count }}</td>
+                <td>
+                  <div class="bar-track" aria-label="{{ count }} results">
+                    <div class="bar-fill" style="width: {{ (count * 100 / bar_max)|int }}%;"></div>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No unresolved rule results for this period.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="section-gap" aria-labelledby="failures-heading">
+    <h2 id="failures-heading">Recent failures</h2>
+    {% if failures %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Reason</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for doc in failures %}
+              <tr>
+                <td><a href="/clients/{{ client.id }}/documents/{{ doc.id }}/review">{{ doc.original_name }}</a></td>
+                <td>{{ doc.error or 'Processing failed.' }}</td>
+                <td>
+                  <form method="post" action="/clients/{{ client.id }}/documents/{{ doc.id }}/retry" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="btn-secondary btn-sm">Retry</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No recent failures.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

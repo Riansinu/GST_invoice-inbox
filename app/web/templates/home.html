@@ -1,9 +1,15 @@
 {% extends "base.html" %}
 {% block title %}Home · GST Invoice Inbox{% endblock %}
 {% block content %}
-  <section class="card">
+  <section class="card narrow-card">
     <h1>Welcome, {{ user.username }}</h1>
-    <p>Your invoice workspace is ready.</p>
-    <p><a href="/clients">Choose a client</a></p>
+    <p class="page-subtitle" style="margin-bottom: 1.25rem;">Your GST purchase-invoice workspace is ready. Select a client to upload invoices, review flagged items, or export approved registers.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a class="btn" href="/clients">Choose a client</a>
+      {% if user.role.value == "admin" %}
+        <a class="btn btn-secondary" href="/admin">Admin overview</a>
+        <a class="btn btn-secondary" href="/admin/system">System status</a>
+      {% endif %}
+    </div>
   </section>
 {% endblock %}

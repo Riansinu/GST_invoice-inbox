@@ -1,11 +1,81 @@
 {% extends "base.html" %}
 {% block title %}System status · GST Invoice Inbox{% endblock %}
 {% block content %}
-<h1>System status</h1>
-{% if not worker_running %}<p class="error" role="alert">The background worker is not running. New invoices may wait in the queue.</p>{% endif %}
-<section class="card"><p>Version: {{ version }}</p><p>Queue depth: {{ queue_depth }}</p><p>Worker heartbeat: {{ heartbeat }}</p></section>
-<h2>Documents by status</h2>
-<table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody>{% for status, count in counts.items() %}<tr><th>{{ status }}</th><td>{{ count }}</td></tr>{% endfor %}</tbody></table>
-<h2>Recent processing errors</h2>
-{% if errors %}<table><thead><tr><th>Document</th><th>File</th><th>Error</th></tr></thead><tbody>{% for item in errors %}<tr><td>{{ item.id }}</td><td>{{ item.original_name }}</td><td>{{ item.error }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>No recent processing errors.</p>{% endif %}
+  <div class="page-header">
+    <div>
+      <h1>System status</h1>
+      <p class="page-subtitle">Background worker health, queue depth, and recent processing errors.</p>
+    </div>
+  </div>
+
+  {% if not worker_running %}
+    <p class="error" role="alert">The background worker is not running. New invoices may wait in the queue.</p>
+  {% endif %}
+
+  <div class="kpi-grid">
+    <div class="card">
+      <span class="kpi-label">Version</span>
+      <p class="kpi-value mono" style="font-size: 1.25rem; margin-top: 0.35rem;">Version: {{ version }}</p>
+    </div>
+    <div class="card">
+      <span class="kpi-label">Queue depth</span>
+      <p class="kpi-value" style="margin-top: 0.35rem;">{{ queue_depth }}</p>
+    </div>
+    <div class="card">
+      <span class="kpi-label">Worker heartbeat</span>
+      <p class="mono" style="margin-top: 0.45rem; margin-bottom: 0;">{{ heartbeat }}</p>
+    </div>
+  </div>
+
+  <section class="section-gap" aria-labelledby="status-counts-heading">
+    <h2 id="status-counts-heading">Documents by status</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th class="num">Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for status, count in counts.items() %}
+            <tr>
+              <th><span class="badge badge--{{ status }}">{{ status }}</span></th>
+              <td class="num">{{ count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-gap" aria-labelledby="recent-errors-heading">
+    <h2 id="recent-errors-heading">Recent processing errors</h2>
+    {% if errors %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>File</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in errors %}
+              <tr>
+                <td class="mono">{{ item.id }}</td>
+                <td><strong>{{ item.original_name }}</strong></td>
+                <td>{{ item.error }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No recent processing errors.</p>
+      </div>
+    {% endif %}
+  </section>
 {% endblock %}

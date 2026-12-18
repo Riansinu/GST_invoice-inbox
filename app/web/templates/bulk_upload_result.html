@@ -1,3 +1,48 @@
-{% extends "base.html" %}{% block title %}Bulk upload · {{ client.name }}{% endblock %}{% block content %}
-<h1>Bulk upload results</h1><ul>{% for item in outcomes %}<li><strong>{{ item.name }}</strong>: {{ item.status }} — {{ item.reason }}</li>{% endfor %}</ul>
-<p><a href="/clients/{{ client.id }}/inbox">Open inbox</a></p>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Bulk upload · {{ client.name }}{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/clients">All clients</a>
+        <span aria-hidden="true">/</span>
+        <a href="/clients/{{ client.id }}">{{ client.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span>Bulk upload</span>
+      </nav>
+      <h1>Bulk upload results</h1>
+      <p class="page-subtitle">Summary of accepted and rejected files for {{ client.name }}.</p>
+    </div>
+    <nav class="subnav" aria-label="Client workspace">
+      <a href="/clients/{{ client.id }}">Upload</a>
+      <a href="/clients/{{ client.id }}/inbox">Inbox</a>
+      <a href="/clients/{{ client.id }}/dashboard">Dashboard</a>
+    </nav>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Status</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in outcomes %}
+          <tr>
+            <td><strong>{{ item.name }}</strong></td>
+            <td><span class="badge {% if item.status|lower == 'accepted' %}badge--ready{% else %}badge--failed{% endif %}">{{ item.status }}</span></td>
+            <td>{{ item.reason }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;">
+    <a class="btn" href="/clients/{{ client.id }}/inbox">Open inbox</a>
+    <a class="btn btn-secondary" href="/clients/{{ client.id }}">Upload more</a>
+  </div>
+{% endblock %}

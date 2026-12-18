@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Upload error · GST Invoice Inbox{% endblock %}
 {% block content %}
-<h1>Upload could not be completed</h1>
-<p class="flash" role="alert">{{ message }}</p>
-<p><a href="/clients/{{ client_id }}">Return to the client upload page</a></p>
+  <section class="card narrow-card">
+    <h1>Upload could not be completed</h1>
+    <p class="error" role="alert">{{ message }}</p>
+    <a class="btn" href="/clients/{{ client_id }}">Return to the client upload page</a>
+  </section>
 {% endblock %}

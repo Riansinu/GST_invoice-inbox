@@ -1,18 +1,68 @@
 {% extends "base.html" %}
 {% block title %}Inbox · {{ client.name }}{% endblock %}
 {% block content %}
-<h1>{{ client.name }} inbox</h1>
-<form method="get" action="/clients/{{ client.id }}/inbox">
-  <label>Status <select name="status"><option value="">All</option>{% for value in ['queued','processing','needs_review','ready','failed','approved','rejected','exported'] %}<option value="{{ value }}" {% if filters.get('status') == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
-  <label>Supplier <input name="supplier" value="{{ filters.get('supplier','') }}"></label>
-  <label>From <input type="date" name="date_from" value="{{ filters.get('date_from','') }}"></label>
-  <label>To <input type="date" name="date_to" value="{{ filters.get('date_to','') }}"></label>
-  <label>Rule code <input name="rule_code" value="{{ filters.get('rule_code','') }}"></label>
-  <label>Sort <select name="sort"><option>created_at</option><option>status</option><option>supplier</option><option>invoice_date</option></select></label>
-  <button>Filter</button>
-</form>
-{% if error %}<p role="alert">{{ error }}</p>{% endif %}
-<div id="inbox-table" hx-get="/clients/{{ client.id }}/inbox?{{ request.url.query }}" hx-trigger="every 5s" hx-swap="innerHTML">
-{% include "inbox_rows.html" %}
-</div>
+  <div class="page-header">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/clients">All clients</a>
+        <span aria-hidden="true">/</span>
+        <a href="/clients/{{ client.id }}">{{ client.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span>Inbox</span>
+      </nav>
+      <h1>{{ client.name }} inbox</h1>
+      <p class="page-subtitle">Filter, inspect, and open purchase invoices for GST review.</p>
+    </div>
+    <nav class="subnav" aria-label="Client workspace">
+      <a href="/clients/{{ client.id }}">Upload</a>
+      <a href="/clients/{{ client.id }}/inbox" aria-current="page">Inbox</a>
+      <a href="/clients/{{ client.id }}/dashboard">Dashboard</a>
+    </nav>
+  </div>
+
+  <form method="get" action="/clients/{{ client.id }}/inbox" class="filter-bar">
+    <label>Status
+      <select name="status">
+        <option value="">All statuses</option>
+        {% for value in ['queued','processing','needs_review','ready','failed','approved','rejected','exported'] %}
+          <option value="{{ value }}" {% if filters.get('status') == value %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Supplier
+      <input name="supplier" placeholder="Supplier name or GSTIN" value="{{ filters.get('supplier','') }}">
+    </label>
+    <label>From
+      <input type="date" name="date_from" value="{{ filters.get('date_from','') }}">
+    </label>
+    <label>To
+      <input type="date" name="date_to" value="{{ filters.get('date_to','') }}">
+    </label>
+    <label>Rule code
+      <input name="rule_code" placeholder="e.g. TAX_SUM" value="{{ filters.get('rule_code','') }}">
+    </label>
+    <label>Sort
+      <select name="sort">
+        <option value="created_at" {% if filters.get('sort','created_at') == 'created_at' %}selected{% endif %}>created_at</option>
+        <option value="status" {% if filters.get('sort') == 'status' %}selected{% endif %}>status</option>
+        <option value="supplier" {% if filters.get('sort') == 'supplier' %}selected{% endif %}>supplier</option>
+        <option value="invoice_date" {% if filters.get('sort') == 'invoice_date' %}selected{% endif %}>invoice_date</option>
+      </select>
+    </label>
+    <div class="filter-actions">
+      <button type="submit">Filter</button>
+      <a class="btn btn-secondary" href="/clients/{{ client.id }}/inbox">Reset</a>
+    </div>
+  </form>
+
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+  <div id="inbox-table"
+       hx-get="/clients/{{ client.id }}/inbox?{{ request.url.query }}"
+       hx-trigger="every 5s"
+       hx-swap="innerHTML"
+       hx-indicator="#inbox-sync-indicator">
+    {% include "inbox_rows.html" %}
+  </div>
+  <p id="inbox-sync-indicator" class="htmx-indicator" aria-live="polite" style="margin-top: 0.6rem;">Refreshing inbox…</p>
 {% endblock %}

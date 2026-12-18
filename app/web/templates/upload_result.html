@@ -1,22 +1,36 @@
 {% extends "base.html" %}
 {% block title %}Upload result · GST Invoice Inbox{% endblock %}
 {% block content %}
-<h1>Upload received</h1>
-<p>Client: {{ client.name }}</p>
-<p>File: {{ document.original_name }} ({{ document.size }} bytes)</p>
-<p>Status: {{ document.status.value }}</p>
-{% if document.error %}<p class="flash" role="alert">{{ document.error }}</p>{% endif %}
-<p><a href="/clients/{{ client.id }}/documents/{{ document.id }}/file">View uploaded file</a></p>
-{% if document.status.value in ["queued", "processing"] %}
-  <p>The document is queued for extraction and validation.</p>
-{% elif document.ocr_text %}
-  <h2>Extracted text</h2><pre>{{ document.ocr_text }}</pre>
-{% endif %}
-{% if document.status.value == "failed" %}
-  <form method="post" action="/clients/{{ client.id }}/documents/{{ document.id }}/retry">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <button type="submit">Retry processing</button>
-  </form>
-{% endif %}
-<p><a href="/clients/{{ client.id }}">Upload another invoice</a></p>
+  <section class="card narrow-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+      <h1 style="margin: 0;">Upload received</h1>
+      <span class="badge badge--{{ document.status.value }}">{{ document.status.value }}</span>
+    </div>
+    <p class="page-subtitle" style="margin-bottom: 1rem;">Client: <strong>{{ client.name }}</strong></p>
+    <p>File: <strong>{{ document.original_name }}</strong> <span class="muted mono">({{ document.size }} bytes)</span></p>
+    <p>Status: {{ document.status.value }}</p>
+
+    {% if document.error %}
+      <p class="error" role="alert">{{ document.error }}</p>
+    {% endif %}
+
+    {% if document.status.value in ["queued", "processing"] %}
+      <p class="alert alert-info">The document is queued for extraction and validation.</p>
+    {% elif document.ocr_text %}
+      <h2 style="margin-top: 1rem;">Extracted text</h2>
+      <pre class="ocr-preview">{{ document.ocr_text }}</pre>
+    {% endif %}
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1rem;">
+      <a class="btn btn-secondary" href="/clients/{{ client.id }}/documents/{{ document.id }}/file">View uploaded file</a>
+      <a class="btn btn-secondary" href="/clients/{{ client.id }}/inbox">Open inbox</a>
+      <a class="btn" href="/clients/{{ client.id }}">Upload another invoice</a>
+      {% if document.status.value == "failed" %}
+        <form method="post" action="/clients/{{ client.id }}/documents/{{ document.id }}/retry" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit">Retry processing</button>
+        </form>
+      {% endif %}
+    </div>
+  </section>
 {% endblock %}

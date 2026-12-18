@@ -1,3 +1,58 @@
-{% extends "base.html" %}{% block title %}Audit log · {{ client.name }}{% endblock %}{% block content %}
-<h1>{{ client.name }} audit log</h1>
-{% if entries %}<table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Entity</th><th>Field</th><th>Old value</th><th>New value</th></tr></thead><tbody>{% for entry in entries %}<tr><td>{{ entry.ts }}</td><td>{{ entry.user_id or 'System' }}</td><td>{{ entry.action }}</td><td>{{ entry.entity }} {{ entry.entity_id }}</td><td>{{ entry.field or '—' }}</td><td>{{ entry.old_value or '—' }}</td><td>{{ entry.new_value or '—' }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>No audit activity for this client yet.</p>{% endif %}{% endblock %}
+{% extends "base.html" %}
+{% block title %}Audit log · {{ client.name }}{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/clients">All clients</a>
+        <span aria-hidden="true">/</span>
+        <a href="/clients/{{ client.id }}">{{ client.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span>Audit log</span>
+      </nav>
+      <h1>{{ client.name }} audit log</h1>
+      <p class="page-subtitle">Immutable trail of edits, validations, approvals, and exports.</p>
+    </div>
+    <nav class="subnav" aria-label="Client workspace">
+      <a href="/clients/{{ client.id }}">Upload</a>
+      <a href="/clients/{{ client.id }}/inbox">Inbox</a>
+      <a href="/clients/{{ client.id }}/dashboard">Dashboard</a>
+    </nav>
+  </div>
+
+  {% if entries %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Actor</th>
+            <th>Action</th>
+            <th>Entity</th>
+            <th>Field</th>
+            <th>Old value</th>
+            <th>New value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in entries %}
+            <tr>
+              <td class="mono muted">{{ entry.ts }}</td>
+              <td>{{ entry.user_id or 'System' }}</td>
+              <td><span class="badge">{{ entry.action }}</span></td>
+              <td class="mono">{{ entry.entity }} {{ entry.entity_id }}</td>
+              <td class="mono">{{ entry.field or '—' }}</td>
+              <td class="mono">{{ entry.old_value or '—' }}</td>
+              <td class="mono">{{ entry.new_value or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>No audit activity yet</h2>
+      <p>No audit activity for this client yet.</p>
+    </div>
+  {% endif %}
+{% endblock %}

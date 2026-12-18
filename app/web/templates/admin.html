@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Administration · GST Invoice Inbox{% endblock %}
 {% block content %}
-  <section class="card">
+  <section class="card narrow-card">
     <h1>Administration</h1>
-    <p>Signed in as {{ user.username }}.</p>
+    <p class="page-subtitle" style="margin-bottom: 1rem;">Signed in as <strong>{{ user.username }}</strong>.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a class="btn" href="/admin/system">System status</a>
+      <a class="btn btn-secondary" href="/clients">Client workspaces</a>
+    </div>
   </section>
 {% endblock %}

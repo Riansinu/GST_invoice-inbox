@@ -1,12 +1,34 @@
 {% extends "base.html" %}
 {% block title %}Clients · GST Invoice Inbox{% endblock %}
 {% block content %}
-<h1>Your clients</h1>
-{% if clients %}
-  <section class="card"><ul class="client-list">
-  {% for client in clients %}<li><a href="/clients/{{ client.id }}">{{ client.name }}</a><span>GSTIN {{ client.gstin }}</span></li>{% endfor %}
-  </ul></section>
-{% else %}
-  <p>No client workspaces are assigned to your account.</p>
-{% endif %}
+  <div class="page-header">
+    <div>
+      <h1>Your clients</h1>
+      <p class="page-subtitle">Select a client workspace to upload invoices, review exceptions, or export monthly registers.</p>
+    </div>
+  </div>
+  {% if clients %}
+    <ul class="client-grid client-list">
+      {% for client in clients %}
+        <li class="client-card">
+          <div>
+            <a class="client-card-title" href="/clients/{{ client.id }}">{{ client.name }}</a>
+            <p class="muted mono" style="margin: 0.25rem 0 0;">GSTIN {{ client.gstin }}</p>
+          </div>
+          <div class="client-card-links">
+            <a href="/clients/{{ client.id }}/inbox">Inbox</a>
+            <span class="muted" aria-hidden="true">·</span>
+            <a href="/clients/{{ client.id }}/dashboard">Dashboard</a>
+            <span class="muted" aria-hidden="true">·</span>
+            <a href="/clients/{{ client.id }}">Upload</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <section class="empty-state">
+      <h2>No client workspaces assigned</h2>
+      <p>No client workspaces are assigned to your account. Contact an administrator to grant access.</p>
+    </section>
+  {% endif %}
 {% endblock %}

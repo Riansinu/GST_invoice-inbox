@@ -1,22 +1,49 @@
 {% extends "base.html" %}
 {% block title %}{{ client.name }} · GST Invoice Inbox{% endblock %}
 {% block content %}
-<p><a href="/clients">All clients</a></p>
-<h1>{{ client.name }}</h1>
-<p>GSTIN {{ client.gstin }}</p>
-<p><a href="/clients/{{ client.id }}/inbox">Open invoice inbox</a> · <a href="/clients/{{ client.id }}/dashboard">Dashboard</a></p>
-{% if financial_years %}
-<form method="post" action="/clients/{{ client.id }}/upload/bulk" enctype="multipart/form-data">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-  <label for="fy_id">Financial year</label>
-  <select id="fy_id" name="fy_id" required>
-    {% for fy in financial_years %}<option value="{{ fy.id }}">{{ fy.label }}</option>{% endfor %}
-  </select>
-  <label for="uploads">Invoice files (PDF, JPEG, PNG, or TIFF)</label>
-  <input id="uploads" name="uploads" type="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" multiple required>
-  <button type="submit">Upload invoices</button>
-</form>
-{% else %}
-<p>No financial years are configured for this client yet.</p>
-{% endif %}
+  <div class="page-header">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/clients">All clients</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ client.name }}</span>
+      </nav>
+      <h1>{{ client.name }}</h1>
+      <p class="page-subtitle">GSTIN <span class="mono">{{ client.gstin }}</span></p>
+    </div>
+    <nav class="subnav" aria-label="Client workspace">
+      <a href="/clients/{{ client.id }}" aria-current="page">Upload</a>
+      <a href="/clients/{{ client.id }}/inbox">Inbox</a>
+      <a href="/clients/{{ client.id }}/dashboard">Dashboard</a>
+    </nav>
+  </div>
+
+  <section class="card narrow-card">
+    <h2>Upload purchase invoices</h2>
+    <p class="page-subtitle" style="margin-bottom: 1rem;">Accepted formats: PDF, JPEG, PNG, or TIFF. Uploaded files enter the extraction and GST validation queue automatically.</p>
+    {% if financial_years %}
+      <form method="post" action="/clients/{{ client.id }}/upload/bulk" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="fy_id">Financial year
+          <select id="fy_id" name="fy_id" required>
+            {% for fy in financial_years %}<option value="{{ fy.id }}">{{ fy.label }}</option>{% endfor %}
+          </select>
+        </label>
+        <div class="upload-box">
+          <label for="uploads">Invoice files (PDF, JPEG, PNG, or TIFF)
+            <input id="uploads" name="uploads" type="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" multiple required>
+          </label>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+          <button type="submit">Upload invoices</button>
+          <a class="btn btn-secondary" href="/clients/{{ client.id }}/inbox">Open invoice inbox</a>
+        </div>
+      </form>
+    {% else %}
+      <div class="empty-state">
+        <h3>No financial years configured</h3>
+        <p>No financial years are configured for this client yet.</p>
+      </div>
+    {% endif %}
+  </section>
 {% endblock %}
